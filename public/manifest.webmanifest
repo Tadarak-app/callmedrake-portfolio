@@ -1,0 +1,18 @@
+{
+  "id": "/",
+  "name": "Call Me Drake — Zohaib Qaiser",
+  "short_name": "Drake",
+  "description": "Portfolio command center for Zohaib Qaiser.",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0b131a",
+  "theme_color": "#0b131a",
+  "categories": ["portfolio", "business", "education"],
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
