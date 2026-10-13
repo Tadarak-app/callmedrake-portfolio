@@ -1,1 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#0b131a"/><circle cx="256" cy="256" r="184" fill="none" stroke="#d4af37" stroke-opacity=".68" stroke-width="8"/><circle cx="256" cy="256" r="150" fill="none" stroke="#d4af37" stroke-opacity=".24" stroke-width="2"/><path d="M256 90 288 230 422 256 288 282 256 422 224 282 90 256 224 230z" fill="#d4af37"/><circle cx="256" cy="256" r="23" fill="#0b131a"/><path d="M256 116v78M396 256h-78M256 396v-78M116 256h78" stroke="#f4e8c0" stroke-width="7" stroke-linecap="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">Ottoman-inspired Tughra mark</title>
+  <desc id="desc">A gold calligraphic monogram with the sweeping loops and tall strokes of an Ottoman imperial tughra.</desc>
+  <defs>
+    <linearGradient id="gold" x1="50" y1="170" x2="464" y2="340" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F0D77C"/>
+      <stop offset=".22" stop-color="#D4AF37"/>
+      <stop offset=".52" stop-color="#F6E6A7"/>
+      <stop offset=".78" stop-color="#C49A24"/>
+      <stop offset="1" stop-color="#E7CA67"/>
+    </linearGradient>
+    <filter id="soft-glow" x="-10%" y="-25%" width="120%" height="150%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="2.2" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+  <g stroke="url(#gold)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" filter="url(#soft-glow)">
+    <!-- The long imperial flourish and enclosing left-hand loop. -->
+    <path d="M477 238H254C220 238 191 236 162 230C132 223 106 211 78 211C49 211 27 229 25 253C22 281 44 301 75 302C107 303 139 287 170 270C199 255 222 246 258 246"/>
+    <path d="M29 254C31 276 51 290 76 290C103 290 131 276 158 261C189 244 215 232 255 232"/>
+    <!-- Tall, tapered calligraphic ascenders. -->
+    <path d="M171 243C174 220 178 186 176 157C175 144 180 132 190 125C199 119 206 125 205 137C203 161 193 191 190 221C188 236 192 249 205 257"/>
+    <path d="M205 248C210 222 215 184 211 153C209 137 215 126 225 122C235 119 241 127 239 141C236 169 225 199 224 226C223 244 231 254 243 258"/>
+    <path d="M239 247C245 218 250 182 247 151C245 134 251 123 261 121C271 119 277 128 274 143C269 170 260 199 259 226C258 243 265 252 278 257"/>
+    <path d="M270 246C278 219 284 190 285 164C286 149 293 140 302 142C312 145 313 157 308 174C301 199 292 221 292 241C292 254 300 262 312 262"/>
+    <!-- Interlaced central calligraphy, rings, and terminal strokes. -->
+    <path d="M149 259C163 247 174 245 186 252C198 259 198 274 186 282C173 290 159 285 157 273C155 262 166 256 178 260C192 265 203 276 220 276H309C326 276 339 269 341 258C344 247 334 240 322 242C309 244 300 255 302 265C305 279 322 285 341 282C362 278 375 264 381 247"/>
+    <path d="M156 270C172 266 191 266 212 266H306C324 266 343 260 360 249C375 239 388 234 404 234H477"/>
+    <path d="M181 252C200 239 221 236 241 243C257 249 266 263 262 276C259 288 247 294 235 289C225 285 222 275 228 267C236 256 253 256 272 262C293 269 312 284 337 289C359 294 377 287 386 273C392 263 387 252 377 251"/>
+    <path d="M194 231C207 216 223 211 237 217C249 222 253 234 247 245M229 220C242 204 258 200 270 206C281 212 284 225 276 236M264 217C278 202 292 198 303 205C313 211 314 223 307 234"/>
+    <path d="M216 286C222 302 235 311 251 311C267 311 279 300 278 287M279 278C292 296 308 304 327 302C343 300 353 290 355 278"/>
+    <!-- Fine terminal lines echo the signature's extended horizontal sweep. -->
+    <path d="M341 238H477M357 247H477" stroke-width="4"/>
+  </g>
+</svg>

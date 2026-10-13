@@ -16,3 +16,78 @@
 /* Primary photo and concise CV credibility strip */
 .hero-photo-art{padding:68px 30px 63px;min-height:500px;background:radial-gradient(ellipse at 50% 45%,rgba(212,175,55,.11),transparent 62%),linear-gradient(150deg,rgba(22,34,47,.94),rgba(8,21,29,.54))}.portrait-frame{position:relative;width:min(330px,76%);height:min(470px,calc(100% - 24px));min-height:365px;overflow:hidden;border:1px solid rgba(212,175,55,.68);clip-path:polygon(0 0,88% 0,100% 9%,100% 100%,12% 100%,0 91%);box-shadow:0 22px 70px #0008}.portrait-frame img{width:100%;height:100%;object-fit:cover;object-position:center 45%;display:block;filter:saturate(.86) contrast(1.02)}.portrait-frame:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,15,20,.08) 45%,rgba(7,15,20,.8));pointer-events:none}.portrait-corner{position:absolute;z-index:1;width:38px;height:38px;border-color:#f1d67d}.portrait-top-left{left:9px;top:9px;border-top:1px solid;border-left:1px solid}.portrait-bottom-right{right:9px;bottom:54px;border-right:1px solid;border-bottom:1px solid}.portrait-caption{position:absolute;z-index:2;left:22px;right:17px;bottom:19px;display:flex;flex-direction:column;gap:7px}.portrait-caption b{color:#f4e7c5;font:11px var(--serif);letter-spacing:.09em}.portrait-caption span{color:#d6bd74;font-size:8px;letter-spacing:.18em}.photo-compass{position:absolute;z-index:3;top:85px;right:clamp(25px,9%,66px);display:grid;place-items:center;width:49px;height:49px;border:1px solid rgba(212,175,55,.55);border-radius:50%;background:#0b131ae8;color:var(--gold)}.photo-compass svg{width:31px;fill:none;stroke:currentColor;stroke-width:1.3}.hero-photo-art .chart-stamp{z-index:2;top:25px;left:27px}.hero-photo-art .chart-caption{left:27px;right:27px;bottom:19px}.credential-band{display:grid;grid-template-columns:.8fr 1.2fr;gap:22px;margin:18px 0 14px;padding:20px;border:1px solid var(--line);background:rgba(17,31,40,.7)}.credential-lead .eyebrow{margin:0 0 10px;font-size:8px}.credential-lead>b{font:18px var(--serif);color:#e8dfbd}.credential-lead>p{margin:8px 0 0;color:#9ca9a3;font-size:10px}.credential-list{display:grid;grid-template-columns:1fr 1fr;gap:9px 16px}.credential-list>div{padding-left:11px;border-left:1px solid rgba(212,175,55,.4)}.credential-list b,.credential-list span{display:block}.credential-list b{color:#d6cfae;font-size:10px;font-weight:500}.credential-list span{margin-top:4px;color:#8c9a94;font-size:9px}.impact-note{display:flex;align-items:center;gap:20px;justify-content:space-between;margin:0 0 18px;padding:13px 16px;background:rgba(15,76,58,.16);border-left:2px solid #287659}.impact-note>span{color:#8aa48f;font-size:8px;letter-spacing:.12em;white-space:nowrap}.impact-note p{max-width:450px;margin:0;color:#a7b5ad;font-size:10px;line-height:1.6}.impact-note p b{color:#d7d6c1}
 @media(max-width:720px){.hero-photo-art{min-height:420px;padding:61px 18px 54px}.portrait-frame{width:min(310px,77%);min-height:330px;height:100%}.photo-compass{top:76px;right:9%}.hero-photo-art .chart-stamp{top:19px;left:17px}.hero-photo-art .chart-caption{left:17px;right:17px;bottom:14px;font-size:7px}.credential-band{grid-template-columns:1fr;gap:16px;padding:16px}.credential-list{gap:10px}.impact-note{align-items:flex-start;flex-direction:column;gap:7px}.impact-note>span{white-space:normal}}
+
+
+/* Tughra identity and lightweight moving ocean-current chart. */
+.brand-mark{overflow:hidden;background:rgba(11,19,26,.88);box-shadow:inset 0 0 18px rgba(212,175,55,.05)}
+.brand-mark img{display:block;width:35px;height:35px;object-fit:contain}
+.footer-compass img{display:block;width:19px;height:19px;object-fit:contain}
+.ocean-lines{overflow:hidden;background:radial-gradient(ellipse at 85% 68%,rgba(14,68,73,.2),transparent 30%),radial-gradient(ellipse at 5% 24%,rgba(15,76,58,.14),transparent 27%);animation:none}
+.ocean-lines::before{content:"";position:absolute;inset:-15%;pointer-events:none;opacity:.62;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 520'%3E%3Cg fill='none' stroke='%239ab7aa' stroke-opacity='.22' stroke-width='1'%3E%3Cpath d='M-80 88C35 22 148 24 248 82s194 60 288 3 193-74 369-16M-90 126C27 60 141 62 240 120s190 58 289 1 200-72 381-12M-100 164C16 100 128 102 230 158s194 59 295 2 205-69 397-8M-110 202C4 140 117 141 220 197s198 60 301 3 212-66 411-4M-90 280C20 222 130 223 230 278s194 59 296 2 204-65 391-6M-70 322C39 266 145 266 246 320s195 57 294 1 194-63 369-5M-90 364C17 310 123 309 224 362s200 59 306 3 201-60 389-2M-100 406C5 352 111 350 211 404s203 59 312 3 211-59 397-1M-80 448C26 396 130 394 231 446s207 60 316 4 210-58 394 2'/%3E%3C/g%3E%3C/svg%3E");background-repeat:repeat;background-size:760px 440px;transform:translate3d(0,0,0);animation:ocean-current-drift 54s ease-in-out infinite alternate;will-change:transform}
+@keyframes ocean-current-drift{from{transform:translate3d(-1.2%,-.8%,0)}to{transform:translate3d(1.2%,.8%,0)}}
+
+/* Conference notes and read-only research library. */
+.place-modal{max-height:min(86svh,760px);overflow-y:auto}
+.paper-open{padding:10px 12px;border:1px solid rgba(212,175,55,.25);background:rgba(212,175,55,.05);cursor:pointer;transition:background .2s,border-color .2s}
+.paper-open:hover{background:rgba(212,175,55,.13);border-color:rgba(212,175,55,.55)}
+.paper-backdrop{z-index:12;padding:clamp(10px,3vw,34px)}
+.paper-modal{position:relative;display:flex;flex-direction:column;width:min(1120px,100%);height:min(88svh,900px);padding:0;border:1px solid rgba(212,175,55,.45);background:#101c25;box-shadow:0 30px 100px #000a;overflow:hidden}
+.paper-modal-header{position:relative;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:17px 58px 15px 22px;border-bottom:1px solid rgba(212,175,55,.2)}
+.paper-modal-header .eyebrow{margin:0 0 5px;font-size:8px}
+.paper-modal-header h2{margin:0;color:#eee6cb;font:18px var(--serif)}
+.paper-modal-actions{display:flex;align-items:center;gap:18px}
+.paper-modal-actions>a{color:var(--gold-pale);font-size:10px;white-space:nowrap}
+.paper-modal-header .modal-close{top:12px;right:14px}
+.paper-viewer{flex:1;width:100%;min-height:0;border:0;background:#fff}
+.empty-library{margin-top:20px}
+.filter-hint{letter-spacing:.05em}
+
+/* Football milestones and precision VS Recon build. */
+.milestone-panel,.loadout-panel,.drake-story{margin-top:20px;padding:clamp(20px,3vw,32px);border:1px solid var(--line);background:linear-gradient(145deg,rgba(22,34,47,.88),rgba(11,19,26,.8))}
+.milestone-panel{display:grid;grid-template-columns:.8fr 1.2fr;gap:24px;align-items:center}
+.panel-heading .eyebrow,.loadout-heading .eyebrow{margin:0 0 10px;font-size:8px}
+.panel-heading h2,.loadout-heading h2,.drake-story h2{margin:0;font:clamp(24px,3vw,34px) var(--serif);color:#e7dfc5}
+.panel-heading h2 em,.loadout-heading h2 em,.drake-story h2 em{color:var(--gold-pale);font-weight:400}
+.milestone-list{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.milestone-list li{display:flex;gap:12px;align-items:flex-start;color:#aeb9b2;font-size:12px;line-height:1.7}
+.milestone-mark{flex:none;color:var(--gold);font-size:12px}
+.loadout-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:25px;margin-bottom:20px;padding-bottom:18px;border-bottom:1px solid rgba(212,175,55,.17)}
+.loadout-heading>p{max-width:370px;margin:0;color:#9eaaa4;font-size:11px;line-height:1.7}
+.loadout-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.loadout-item{display:grid;grid-template-columns:35px 1fr;gap:12px;padding:15px;border:1px solid rgba(212,175,55,.14);background:rgba(7,17,23,.46)}
+.loadout-index{color:var(--gold);font:12px var(--serif)}
+.loadout-slot{color:#9d936b;font-size:8px;letter-spacing:.14em;text-transform:uppercase}
+.loadout-item h3{margin:5px 0;color:#e5dec7;font:14px var(--serif)}
+.loadout-item p{margin:0;color:#95a29c;font-size:10px;line-height:1.65}
+.loadout-highlights{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin-top:16px;padding-top:15px;border-top:1px solid rgba(212,175,55,.17)}
+.loadout-highlights>span{margin-right:6px;color:#9d936b;font-size:8px;letter-spacing:.13em}
+.loadout-highlights>b{padding:7px 9px;border:1px solid rgba(212,175,55,.22);color:#e7d99f;font-size:9px;font-weight:500}
+
+/* Hall of Fame: historical references and the personal Drake narrative. */
+.figure-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.figure-card{position:relative;min-height:210px;padding:22px 24px;border:1px solid var(--line);background:linear-gradient(145deg,rgba(22,34,47,.9),rgba(11,19,26,.78));overflow:hidden}
+.figure-card::after{content:"";position:absolute;right:-65px;bottom:-95px;width:180px;height:180px;border:1px solid rgba(212,175,55,.1);border-radius:50%;box-shadow:0 0 0 15px rgba(212,175,55,.025),0 0 0 32px rgba(212,175,55,.02);pointer-events:none}
+.figure-topline{display:flex;justify-content:space-between;color:#9d936b;font-size:8px;letter-spacing:.14em}
+.figure-topline span:last-child{color:var(--gold)}
+.figure-epithet{margin:20px 0 7px;color:#b7a96e;font-size:9px;letter-spacing:.12em;text-transform:uppercase}
+.figure-card h2{margin:0 0 10px;color:#e9e2cc;font:clamp(19px,2.1vw,26px) var(--serif)}
+.figure-card>p:last-of-type{max-width:560px;margin:0;color:#a3afa9;font-size:11px;line-height:1.75}
+.figure-rule{position:absolute;bottom:0;left:24px;width:48px;height:2px;background:var(--gold)}
+.drake-story{margin-top:18px;padding:clamp(22px,4vw,42px);background:radial-gradient(ellipse at 80% 20%,rgba(212,175,55,.08),transparent 55%),linear-gradient(145deg,rgba(22,34,47,.9),rgba(11,19,26,.8))}
+.drake-story .eyebrow{margin-bottom:11px}
+.drake-story blockquote{display:grid;gap:4px;max-width:880px;margin:22px 0 0;padding-left:18px;border-left:2px solid var(--gold);color:#d0c9b1;font:clamp(14px,1.8vw,18px)/1.8 var(--serif)}
+
+@media(max-width:720px){
+  .milestone-panel{grid-template-columns:1fr;gap:17px}
+  .loadout-heading{align-items:flex-start;flex-direction:column;gap:10px}
+  .loadout-list{grid-template-columns:1fr}
+  .figure-grid{grid-template-columns:1fr}
+  .figure-card{min-height:185px;padding:19px}
+  .figure-epithet{margin-top:15px}
+  .paper-modal{height:min(90svh,900px)}
+  .paper-modal-header{align-items:flex-start;flex-direction:column;padding:16px 54px 15px 17px}
+  .paper-modal-actions{align-self:flex-end}
+  .paper-modal-header h2{font-size:15px}
+  .paper-open{white-space:normal;text-align:left}
+}
+@media(prefers-reduced-motion:reduce){.ocean-lines::before{animation:none;transform:none;will-change:auto}}

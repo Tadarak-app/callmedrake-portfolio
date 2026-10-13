@@ -1,5 +1,15 @@
-export type ViewId = "home" | "map" | "societies" | "legal" | "contact";
-export type Paper = { title: string; category: string; date: string; summary: string; pdf: string; featured?: boolean };
+export type ViewId = "home" | "map" | "societies" | "legal" | "hall" | "contact";
+export type PaperCategory = "#DisasterReduction" | "#HumanRights" | "#MaritimeLaw";
+export type Paper = {
+  title: string;
+  category: PaperCategory;
+  date: string;
+  summary: string;
+  pdf: string;
+  featured?: boolean;
+};
+
+export const paperCategories: PaperCategory[] = ["#DisasterReduction", "#HumanRights", "#MaritimeLaw"];
 
 export const profile = {
   name: "Zohaib Qaiser",
@@ -15,7 +25,6 @@ export const profile = {
   ],
   links: {
     tadarak: "https://tadarak-app.vercel.app",
-    github: "", // Add the direct Tadarak repository URL when available.
     mymun: "https://mymun.com/profile/391153/cv",
     x: "https://x.com/Bravo7116",
     linkedin: "https://www.linkedin.com/in/drake-qaiser/",
@@ -23,20 +32,74 @@ export const profile = {
   }
 };
 
-// Cities named in the supplied CV's conference/seminar record (Nov 2025–Apr 2026).
-// Event-level roles and dates are omitted unless the CV explicitly identifies them.
+// City-centre WGS84 coordinates. The hand-drawn map artwork is calibrated separately.
 export const locations = [
-  { id: "bonn", city: "Bonn", country: "Germany", coordinates: [50.7374, 7.0982] as [number, number], role: "Secretary-General & Patron · MMUNS 2026", contribution: "Directed summit planning, Secretariat operations, committee management, and delegate affairs for MMUNS 2026.", motivation: "The summit was designed as a place for delegates to practice multilateral diplomacy. The work focused on thoughtful planning, clear operations, and meaningful committee experiences.", featured: true },
-  { id: "new-york", city: "New York City", country: "United States", coordinates: [40.7128, -74.006] as [number, number], role: "Conference / seminar record · details to add", contribution: "The CV lists New York City in the 2025–26 conferences and seminars record. Add a specific event or role when verified.", motivation: "Use this note to describe the relevant regional policy question once the event record is confirmed." },
-  { id: "boston", city: "Boston", country: "United States", coordinates: [42.3601, -71.0589] as [number, number], role: "Conference / seminar record · details to add", contribution: "The CV lists Boston in the 2025–26 conferences and seminars record. Add a specific event or role when verified.", motivation: "Use this note to describe the relevant regional policy question once the event record is confirmed." },
-  { id: "ankara", city: "Ankara", country: "Türkiye", coordinates: [39.9334, 32.8597] as [number, number], role: "Conference / seminar record · details to add", contribution: "The CV lists Ankara in the 2025–26 conferences and seminars record. Add a specific event or role when verified.", motivation: "Use this note to describe the relevant regional policy question once the event record is confirmed." },
-  { id: "dubai", city: "Dubai", country: "United Arab Emirates", coordinates: [25.2048, 55.2708] as [number, number], role: "Conference / seminar record · details to add", contribution: "The CV lists Dubai in the 2025–26 conferences and seminars record. Add a specific event or role when verified.", motivation: "Use this note to describe the relevant regional policy question once the event record is confirmed." },
-  { id: "ajman", city: "Ajman", country: "United Arab Emirates", coordinates: [25.4052, 55.5136] as [number, number], role: "Conference / seminar record · details to add", contribution: "The CV lists Ajman in the 2025–26 conferences and seminars record. Add a specific event or role when verified.", motivation: "Use this note to describe the relevant regional policy question once the event record is confirmed." },
-  { id: "yongin", city: "Yongin", country: "South Korea", coordinates: [37.2411, 127.1776] as [number, number], role: "Conference / seminar record · details to add", contribution: "The CV lists Yongin in the 2025–26 conferences and seminars record. Add a specific event or role when verified.", motivation: "Use this note to describe the relevant regional policy question once the event record is confirmed." },
-  { id: "berlin", city: "Berlin", country: "Germany", coordinates: [52.52, 13.405] as [number, number], role: "Conference / seminar record · details to add", contribution: "The CV lists Berlin in the 2025–26 conferences and seminars record. Add a specific event or role when verified.", motivation: "Use this note to describe the relevant regional policy question once the event record is confirmed." },
-  { id: "lahore", city: "Lahore", country: "Pakistan", coordinates: [31.5204, 74.3587] as [number, number], role: "Home base · education & advocacy", contribution: "Based in Lahore, where Zohaib studies and contributes to youth-led civic initiatives.", motivation: "Local experience grounds international dialogue in the everyday realities of communities and young people." },
-  { id: "london", city: "London", country: "United Kingdom", coordinates: [51.5072, -0.1276] as [number, number], role: "Conference / seminar record · details to add", contribution: "The CV lists London in the 2025–26 conferences and seminars record. Add a specific event or role when verified.", motivation: "Use this note to describe the relevant regional policy question once the event record is confirmed." },
-  { id: "maastricht", city: "Maastricht", country: "Netherlands", coordinates: [50.8514, 5.691] as [number, number], role: "Conference / seminar record · details to add", contribution: "The CV lists Maastricht in the 2025–26 conferences and seminars record. Add a specific event or role when verified.", motivation: "Use this note to describe the relevant regional policy question once the event record is confirmed." }
+  {
+    id: "bonn", city: "Bonn", country: "Germany", coordinates: [50.7374, 7.0982] as [number, number],
+    role: "Secretary-General & Patron · MMUNS 2026",
+    contribution: "Directed summit planning, Secretariat operations, committee management, and delegate affairs for MMUNS 2026.",
+    context: "The summit created a structured space for delegates to practice multilateral diplomacy through careful preparation, clear operations, and purposeful committee work.", featured: true
+  },
+  {
+    id: "new-york", city: "New York City", country: "United States", coordinates: [40.7128, -74.0060] as [number, number],
+    role: "International conference & seminar engagement · 2025–26",
+    contribution: "Conference and seminar participation in New York City forms part of Zohaib’s wider MUN record, grounded in youth policy, structured debate, and cross-border cooperation.",
+    context: "His diplomatic practice brings preparation, negotiation, and a youth perspective into international policy conversations."
+  },
+  {
+    id: "boston", city: "Boston", country: "United States", coordinates: [42.3601, -71.0588] as [number, number],
+    role: "International conference & seminar engagement · 2025–26",
+    contribution: "Boston is recorded among Zohaib’s conference and seminar stops, extending a practice built around informed debate, coalition-building, and international exchange.",
+    context: "The focus is on translating careful research and discussion into clear, practical policy ideas."
+  },
+  {
+    id: "ankara", city: "Ankara", country: "Türkiye", coordinates: [39.9334, 32.8597] as [number, number],
+    role: "International conference & seminar engagement · 2025–26",
+    contribution: "Conference activity in Ankara adds a regional perspective to Zohaib’s international MUN experience and ongoing work in youth advocacy.",
+    context: "His approach to diplomacy centers respectful negotiation, close listening, and solutions that account for different national perspectives."
+  },
+  {
+    id: "dubai", city: "Dubai", country: "United Arab Emirates", coordinates: [25.2048, 55.2708] as [number, number],
+    role: "International conference & seminar engagement · 2025–26",
+    contribution: "Dubai is part of Zohaib’s international conference record, strengthening his experience in cross-cultural dialogue and policy-focused exchange.",
+    context: "The work connects a youth perspective with the shared questions that bring delegates and institutions into the same room."
+  },
+  {
+    id: "ajman", city: "Ajman", country: "United Arab Emirates", coordinates: [25.4052, 55.5136] as [number, number],
+    role: "International conference & seminar engagement · 2025–26",
+    contribution: "Participation in conference and seminar activity in Ajman forms part of a broader record of international dialogue and civic engagement.",
+    context: "Zohaib’s MUN practice emphasizes clear argument, collaboration across perspectives, and constructive outcomes."
+  },
+  {
+    id: "yongin", city: "Yongin", country: "South Korea", coordinates: [37.2411, 127.1776] as [number, number],
+    role: "International conference & seminar engagement · 2025–26",
+    contribution: "Yongin appears in Zohaib’s conference and seminar record, reflecting a commitment to cross-cultural exchange and international policy learning.",
+    context: "Engagement across different settings broadens the perspectives he brings to debate, research, and youth-led initiatives."
+  },
+  {
+    id: "berlin", city: "Berlin", country: "Germany", coordinates: [52.5200, 13.4050] as [number, number],
+    role: "International conference & seminar engagement · 2025–26",
+    contribution: "Berlin is one of the international conference and seminar locations in Zohaib’s 2025–26 record, complementing his wider work in diplomacy and youth advocacy.",
+    context: "His contribution is rooted in researched positions, purposeful debate, and the search for common ground."
+  },
+  {
+    id: "lahore", city: "Lahore", country: "Pakistan", coordinates: [31.5204, 74.3587] as [number, number],
+    role: "Home base · education & advocacy",
+    contribution: "Lahore is home: the base for Zohaib’s studies, youth-led civic initiatives, and independent digital projects.",
+    context: "Local experience keeps international dialogue connected to the everyday realities of communities and young people.", featured: true
+  },
+  {
+    id: "london", city: "London", country: "United Kingdom", coordinates: [51.5074, -0.1278] as [number, number],
+    role: "International conference & seminar engagement · 2025–26",
+    contribution: "London is recorded among Zohaib’s conference and seminar stops, extending his experience in formal debate and international exchange.",
+    context: "He approaches diplomacy as a practice of preparation, listening, and building workable agreement across perspectives."
+  },
+  {
+    id: "maastricht", city: "Maastricht", country: "Netherlands", coordinates: [50.8514, 5.6910] as [number, number],
+    role: "International conference & seminar engagement · 2025–26",
+    contribution: "Conference and seminar activity in Maastricht is part of Zohaib’s wider international record and policy-learning journey.",
+    context: "Each MUN experience strengthens a research-led approach to negotiation, public service, and constructive multilateral dialogue."
+  }
 ];
 
 export const credentials = [
@@ -49,10 +112,36 @@ export const credentials = [
 ];
 
 export const societies = [
-  { id: "programming", eyebrow: "01 / Build", title: "Programming", accent: "Systems that serve people", text: "A builder's practice: ship clear interfaces, reduce friction, and keep the useful parts fast.", tags: ["Tadarak", "Product thinking", "Web engineering"], href: profile.links.tadarak, label: "Explore Tadarak" },
-  { id: "esports", eyebrow: "02 / Compete", title: "Esports", accent: "Composure under pressure", text: "Competitive Call of Duty: a second-place silver medal and consecutive top-three finishes.", tags: ["Call of Duty", "2nd place", "Top 3 finishes"] },
-  { id: "sports", eyebrow: "03 / Play", title: "Sports", accent: "Endurance is a practice", text: "Club football milestones with SA Gardens FC and Rising Stars FC, including Best Player and Player of the Month recognitions.", tags: ["SA Gardens FC", "Rising Stars FC", "Best Player"] }
+  { id: "programming", eyebrow: "01 / Build", title: "Programming", accent: "Systems that serve people", text: "A builder’s practice: ship clear interfaces, reduce friction, and keep the useful parts fast.", tags: ["Tadarak", "Product thinking", "Web engineering"], href: profile.links.tadarak, label: "Explore Tadarak" },
+  { id: "esports", eyebrow: "02 / Compete", title: "Esports", accent: "One shot. One decision.", text: "A precision one-shot, one-kill marksman: patient sightlines, controlled aim, and decisive execution.", tags: ["VS Recon", "7.62 NATO", "Long-range precision"] },
+  { id: "sports", eyebrow: "03 / Play", title: "Football", accent: "Endurance is a practice", text: "Club football milestones with SA Gardens FC and Rising Stars FC, including Best Player and Player of the Month recognition.", tags: ["SA Gardens FC", "Rising Stars FC", "International trials"] }
 ];
 
-// Put PDFs in public/papers, then add one entry per document below.
+export const footballMilestones = [
+  "Received an offer to play with PSG Academy in Qatar.",
+  "Received trial and contract offers from clubs and programs in Malaysia and Thailand.",
+  "Received direct call-ups and trial invitations from LFL and Division C teams.",
+  "Recognized with Best Player and Player of the Month honors at club level."
+];
+
+export const reconLoadout = [
+  { slot: "Muzzle", name: "Monolithic Suppressor", effect: "Boosts bullet damage range and velocity." },
+  { slot: "Barrel", name: "23\" G-Force Barrel", effect: "Improves time-to-kill and long-range penetration." },
+  { slot: "Underbarrel", name: "MFS R-Stop Handguard", effect: "Enhances hold breath, rechamber stabilization, recoil sway, ADS speed, and sprint-to-fire speed." },
+  { slot: "Rear grip", name: "R-1 Shelf Grip", effect: "Improves ADS and jumping ADS speeds." },
+  { slot: "Ammunition", name: "7.62 NATO Overpressured Rounds", effect: "Significantly boosts bullet velocity above 1,300 m/s." }
+];
+
+export const reconHighlights = ["Infinite one-tap headshot range", "Ultra-fast bullet velocity"];
+
+export const historicalFigures = [
+  { name: "Sultan Mehmed the Conqueror", epithet: "Fatih", era: "1432–1481", text: "The visionary strategist who conquered Constantinople and reshaped Eastern Mediterranean geopolitics." },
+  { name: "Sir Francis Drake", epithet: "Navigator · Privateer", era: "c. 1540–1596", text: "The daring navigator and privateer whose high-seas maritime exploits redefined naval mobility." },
+  { name: "Oruç Reis", epithet: "Barbarossa Aruj", era: "c. 1474–1518", text: "The corsair ruler of Algiers who defended Ottoman maritime frontiers." },
+  { name: "Khizr Reis", epithet: "Hayreddin Barbarossa", era: "c. 1478–1546", text: "Grand Admiral of the Ottoman Navy who established Ottoman naval dominance across the Mediterranean." }
+];
+
+export const drakeNarrative = "Inspired by the relentless spirit of exploration and high-seas naval agility embodied by Sir Francis Drake, I adopted the name ‘Drake’ as a testament to charting bold, uncharted courses across technology and international policy.";
+
+// Publish a PDF in public/papers/ and add one record with title, date, category, a two-sentence summary, and its /papers/ URL.
 export const papers: Paper[] = [];
