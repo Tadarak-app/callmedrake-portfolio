@@ -144,4 +144,13 @@ export const historicalFigures = [
 export const drakeNarrative = "Inspired by the relentless spirit of exploration and high-seas naval agility embodied by Sir Francis Drake, I adopted the name ‘Drake’ as a testament to charting bold, uncharted courses across technology and international policy.";
 
 // Publish a PDF in public/papers/ and add one record with title, date, category, a two-sentence summary, and its /papers/ URL.
-export const papers: Paper[] = [];
+export const papers: Paper[] = [
+  {
+    title: "The Treaty of Islamabad: Bilateral Frameworks on Indus Waters, Kashmir, and Counter-Terrorism",
+    category: "#HumanRights",
+    date: "2026",
+    summary: "A bilateral diplomatic treaty simulation analyzing legal frameworks, water security, and counter-terrorism mandates between Pakistani and Indian representatives.",
+    pdf: "/papers/treaty-of-islamabad.pdf",
+    featured: true
+  }
+];
