@@ -1,5 +1,5 @@
 export type ViewId = "home" | "map" | "societies" | "legal" | "hall" | "contact";
-export type PaperCategory = "#DisasterReduction" | "#HumanRights" | "#MaritimeLaw";
+export type PaperCategory = "#DisasterReduction" | "#HumanRights" | "#MaritimeLaw" | "#ModelUN";
 export type Paper = {
   title: string;
   category: PaperCategory;
@@ -7,17 +7,19 @@ export type Paper = {
   summary: string;
   pdf: string;
   featured?: boolean;
+  author?: string;
+  source?: string;
 };
 
-export const paperCategories: PaperCategory[] = ["#DisasterReduction", "#HumanRights", "#MaritimeLaw"];
+export const paperCategories: PaperCategory[] = ["#DisasterReduction", "#HumanRights", "#MaritimeLaw", "#ModelUN"];
 
 export const profile = {
   name: "Zohaib Qaiser",
   alias: "Drake",
   email: "czarzohaib@gmail.com",
   tagline: "My course is set for an uncharted sea.",
-  roles: ["Independent developer", "Policy researcher", "MUN leader"],
-  introduction: "I am a Lahore-based Cambridge student, independent builder, and youth advocate. Across 26+ Model UN conferences and global civic campaigns, I work where policy meets practice—then bring the same curiosity to useful digital products.",
+  roles: ["Independent Software Developer", "International Policy Researcher", "Founder and CEO, Tadarak", "Owner, Vista Royal", "MUN leader"],
+  introduction: "I am a Lahore-based Cambridge student, independent software developer, and international policy researcher, known online as Drake Qaiser, Drake, and Call Me Drake. I am the founder and CEO of Tadarak and owner of Vista Royal. Through 26+ Model UN conferences and global civic campaigns, I work where policy meets practice—and build useful digital products.",
   metrics: [
     { value: "26+", label: "MUN conferences chaired & attended" },
     { value: "10", label: "countries" },
@@ -28,7 +30,8 @@ export const profile = {
     mymun: "https://mymun.com/profile/391153/cv",
     x: "https://x.com/Bravo7116",
     linkedin: "https://www.linkedin.com/in/drake-qaiser/",
-    facebook: "https://www.facebook.com/share/1DGdVUi8xD/"
+    facebook: "https://www.facebook.com/share/1DGdVUi8xD/",
+    github: "https://github.com/Tadarak-app/callmedrake-portfolio"
   }
 };
 
@@ -143,14 +146,20 @@ export const historicalFigures = [
 
 export const drakeNarrative = "Inspired by the relentless spirit of exploration and high-seas naval agility embodied by Sir Francis Drake, I adopted the name ‘Drake’ as a testament to charting bold, uncharted courses across technology and international policy.";
 
-// Publish a PDF in public/papers/ and add one record with title, date, category, a two-sentence summary, and its /papers/ URL.
+// Add a PDF under public/papers/ and a record here; set author only when the source identifies the author(s).
 export const papers: Paper[] = [
   {
-    title: "The Treaty of Islamabad: Bilateral Frameworks on Indus Waters, Kashmir, and Counter-Terrorism",
-    category: "#HumanRights",
+    title: "Treaty of Islamabad: Kashmir, the Indus Waters, and Counter-Terrorism Cooperation",
+    category: "#ModelUN",
     date: "2026",
-    summary: "A bilateral diplomatic treaty simulation analyzing legal frameworks, water security, and counter-terrorism mandates between Pakistani and Indian representatives.",
+    summary: "A Model United Nations simulation treaty prepared under the MMUN 2026 Pakistan–India Bilateral Track. It proposes a negotiated framework addressing Kashmir, Indus water governance, and counter-terrorism cooperation; it is a simulation document, not an official treaty between governments.",
     pdf: "/papers/treaty-of-islamabad.pdf",
+    source: "MMUN 2026 — Pakistan–India Bilateral Track",
     featured: true
   }
 ];
+
+export function paperSlug(paper: Paper): string {
+  const filename = paper.pdf.split("/").pop() ?? "";
+  return filename.replace(/\.pdf$/i, "").toLowerCase().replace(/[^a-z0-9-]+/g, "-").replace(/-{2,}/g, "-").replace(/^-|-$/g, "");
+}

@@ -1,16 +1,35 @@
-const CACHE = "callmedrake-shell-v2";
+const CACHE = "callmedrake-shell-v4";
 const SHELL = [
   "/",
+  "/experience",
+  "/societies",
+  "/research",
+  "/hall-of-fame",
+  "/contact",
   "/manifest.webmanifest",
   "/icon.svg",
   "/icon-192.png",
   "/icon-512.png",
+  "/favicon.ico",
+  "/ottoman-fleet.webp",
   "/zohaib-matchday.webp",
   "/reis.webp"
 ];
 
 self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(SHELL)).then(() => self.skipWaiting()));
+  event.waitUntil(
+    caches.open(CACHE).then(async (cache) => {
+      await Promise.all(SHELL.map(async (path) => {
+        try {
+          const response = await fetch(path);
+          if (response.ok) await cache.put(path, response);
+        } catch {
+          // A single optional shell asset must not prevent PWA installation.
+        }
+      }));
+      await self.skipWaiting();
+    })
+  );
 });
 
 self.addEventListener("activate", (event) => {

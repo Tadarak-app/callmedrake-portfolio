@@ -1,10 +1,20 @@
 import type { Metadata, Viewport } from "next";
+import { PwaRegistration } from "@/components/pwa-registration";
+import { HOME_DESCRIPTION, HOME_TITLE, SEO_KEYWORDS, SITE_NAME, SITE_URL } from "@/lib/seo";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Call Me Drake | Zohaib Qaiser",
-  description: "The portfolio command center of Zohaib Qaiser — independent developer, policy researcher, and navigator of uncharted ideas.",
-  applicationName: "Call Me Drake",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: HOME_TITLE,
+    template: '%s | Zohaib Qaiser — Call Me Drake'
+  },
+  description: HOME_DESCRIPTION,
+  keywords: SEO_KEYWORDS,
+  applicationName: SITE_NAME,
+  authors: [{ name: "Zohaib Qaiser", url: SITE_URL }],
+  creator: "Zohaib Qaiser",
+  publisher: "Zohaib Qaiser",
   manifest: "/manifest.webmanifest",
   appleWebApp: { capable: true, title: "Drake", statusBarStyle: "black-translucent" },
   icons: {
@@ -13,13 +23,44 @@ export const metadata: Metadata = {
       { url: "/icon-192.png", sizes: "192x192", type: "image/png" }
     ],
     shortcut: "/icon.svg",
-    apple: "/icon-192.png"
+    apple: [{ url: "/icon-192.png", sizes: "192x192", type: "image/png" }]
   },
-  openGraph: { title: "Call Me Drake — Zohaib Qaiser", description: "My course is set for an uncharted sea.", type: "website" }
+  alternates: { canonical: SITE_URL },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1
+    }
+  },
+  openGraph: {
+    type: "website",
+    siteName: SITE_NAME,
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+    url: SITE_URL,
+    locale: "en_US",
+    images: [{ url: "/zohaib-matchday.webp", width: 1200, height: 630, alt: "Zohaib Qaiser, known as Drake, in Lahore, Pakistan" }]
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+    images: ["/zohaib-matchday.webp"]
+  }
 };
 
-export const viewport: Viewport = { themeColor: "#0b131a", width: "device-width", initialScale: 1, maximumScale: 5 };
+export const viewport: Viewport = {
+  themeColor: "#0b131a",
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5
+};
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body>{children}</body></html>;
+  return <html lang="en"><body><PwaRegistration />{children}</body></html>;
 }

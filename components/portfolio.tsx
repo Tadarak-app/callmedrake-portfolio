@@ -1,12 +1,15 @@
 "use client";
 
 import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
+import { SiteFooter } from "@/components/site-footer";
 import {
   credentials,
   drakeNarrative,
   footballMilestones,
   historicalFigures,
   locations,
+  paperSlug,
   papers,
   paperCategories,
   profile,
@@ -25,6 +28,15 @@ const nav: { id: ViewId; label: string; roman: string }[] = [
   { id: "hall", label: "Hall of Fame", roman: "V" },
   { id: "contact", label: "Contact", roman: "VI" }
 ];
+
+const routeForView: Record<ViewId, string> = {
+  home: "/",
+  map: "/experience",
+  societies: "/societies",
+  legal: "/research",
+  hall: "/hall-of-fame",
+  contact: "/contact"
+};
 
 const quotes = [
   "A good route begins with a better question.",
@@ -122,8 +134,9 @@ function Reis() {
   </div>;
 }
 
-export function Portfolio() {
-  const [active, setActive] = useState<ViewId>("home");
+export function Portfolio({ initialView = "home" }: { initialView?: ViewId }) {
+  const [active, setActive] = useState<ViewId>(initialView);
+  useEffect(() => setActive(initialView), [initialView]);
   const [installPrompt, setInstallPrompt] = useState<any>(null);
   const [selectedPlace, setSelectedPlace] = useState<string | null>(null);
   const [selectedPaper, setSelectedPaper] = useState<Paper | null>(null);
@@ -179,12 +192,12 @@ export function Portfolio() {
   return <main className="site-shell">
     <div className="ocean-lines" aria-hidden="true" />
     <header className="topbar">
-      <button className="wordmark" onClick={() => setActive("home")} aria-label="Call Me Drake home">
+      <Link className="wordmark" href="/" aria-label="Call Me Drake home">
         <span className="brand-mark"><img src="/icon.svg" alt=""/></span>
         <span>CALL ME <b>DRAKE</b><small>THE PERSONAL LOGBOOK OF ZOHAIB QAISER</small></span>
-      </button>
+      </Link>
       <nav className="main-nav" aria-label="Main navigation">
-        {nav.map((item) => <button key={item.id} className={active === item.id ? "active" : ""} onClick={() => setActive(item.id)}><span className="nav-roman">{item.roman}</span>{item.label}</button>)}
+        {nav.map((item) => <Link key={item.id} href={routeForView[item.id]} className={active === item.id ? "active" : ""} aria-current={active === item.id ? "page" : undefined}><span className="nav-roman">{item.roman}</span>{item.label}</Link>)}
       </nav>
       {installPrompt && <button className="install-cta" onClick={install}>Install app <span>↓</span></button>}
       {!installPrompt && <span className="top-status"><i/> FIELD NOTES · 2026</span>}
@@ -197,7 +210,7 @@ export function Portfolio() {
           <p className="eyebrow"><span className="eyebrow-line"/> INDEPENDENT DEVELOPER · POLICY RESEARCHER</p>
           <h1>{profile.tagline.split(" ").slice(0, 5).join(" ")}<br/><em>{profile.tagline.split(" ").slice(5).join(" ")}</em></h1>
           <p className="hero-description">{profile.introduction}</p>
-          <div className="hero-actions"><button className="button-gold" onClick={() => setActive("map")}>Trace my course <Icon name="arrow"/></button><button className="button-quiet" onClick={() => setActive("contact")}>Send a message <span>↗</span></button></div>
+          <div className="hero-actions"><Link className="button-gold" href="/experience">Trace my course <Icon name="arrow"/></Link><Link className="button-quiet" href="/contact">Send a message <span>↗</span></Link></div>
           <div className="metric-row">{profile.metrics.map((metric) => <div key={metric.label}><b>{metric.value}</b><span>{metric.label}</span></div>)}</div>
         </div>
         <div className="hero-art hero-photo-art"><div className="chart-stamp">ZOHAIB QAISER<br/><span>LAHORE · PAKISTAN</span></div><div className="portrait-frame"><img src="/zohaib-matchday.webp" alt="Zohaib Qaiser's shirt displayed in the Paris Saint-Germain locker room" fetchPriority="high"/><span className="portrait-corner portrait-top-left"/><span className="portrait-corner portrait-bottom-right"/><div className="portrait-caption"><b>THE GAME IS A GLOBAL LANGUAGE.</b><span>01 / ON THE FIELD</span></div></div><div className="photo-compass"><Icon name="compass"/></div><div className="chart-caption"><span>LEADERSHIP · SPORT · SERVICE</span><span>LAHORE → THE WORLD</span></div></div>
@@ -222,7 +235,7 @@ export function Portfolio() {
         <div className="credential-band"><div className="credential-lead"><span className="eyebrow">FIELD OF PRACTICE</span><b>Youth, peace &amp; human security.</b><p>UNICEF · UNITAR · UNSSC · Amnesty International</p></div><div className="credential-list">{credentials.slice(0, 4).map((item) => <div key={item.title}><b>{item.title}</b><span>{item.organization}</span></div>)}</div></div>
         <div className="impact-note"><span>CLIMATE &amp; CIVIC ACTION</span><p>Greenpeace volunteer with the <b>“Protect the Oceans”</b> campaign; petition drives contributed to a global mobilization that secured 5.5 million additional supporters.</p><span>THINK TANK ENGAGEMENT · HUDSON INSTITUTE · ATLANTIC COUNCIL · FREEDOM HOUSE</span></div>
         <div className="paper-controls"><span className="library-count">{String(visiblePapers.length).padStart(2, "0")} DOCUMENTS</span><div className="filter-list" role="group" aria-label="Filter papers by category">{categories.map((item) => <button type="button" className={category === item ? "selected" : ""} key={item} onClick={() => setCategory(item)}>{item}</button>)}</div></div>
-        {visiblePapers.length ? <div className="paper-list">{visiblePapers.map((paper, index) => <article className="paper-row" key={`${paper.title}-${index}`}><span className="paper-index">{String(index + 1).padStart(2, "0")}</span><div className="paper-meta"><span>{paper.category} · {paper.date}</span><h2>{paper.title}</h2><p>{paper.summary}</p></div><button className="paper-open" type="button" onClick={() => setSelectedPaper(paper)}>Read Full PDF / Policy Brief <Icon name="arrow"/></button></article>)}</div> : <div className="empty-library"><span className="empty-icon">⌑</span><h2>No briefs have been published yet.</h2><p>The reading room is quiet for now. Published research papers and policy briefs will appear here when available.</p><div className="filter-hint">LIBRARY CATEGORIES {paperCategories.map((item) => <span key={item}>{item}</span>)}</div></div>}
+        {visiblePapers.length ? <div className="paper-list">{visiblePapers.map((paper, index) => <article className="paper-row" key={`${paper.title}-${index}`}><span className="paper-index">{String(index + 1).padStart(2, "0")}</span><div className="paper-meta"><span>{paper.category} · {paper.date}</span><h2>{paper.title}</h2><p>{paper.summary}</p></div><div className="paper-cta"><Link className="paper-open" href={`/research/${paperSlug(paper)}`}>Read Full PDF / Policy Brief <Icon name="arrow"/></Link><button className="paper-preview" type="button" onClick={() => setSelectedPaper(paper)}>Quick preview</button></div></article>)}</div> : <div className="empty-library"><span className="empty-icon">⌑</span><h2>No briefs have been published yet.</h2><p>The reading room is quiet for now. Published research papers and policy briefs will appear here when available.</p><div className="filter-hint">LIBRARY CATEGORIES {paperCategories.map((item) => <span key={item}>{item}</span>)}</div></div>}
         {selectedPaper && <div className="modal-backdrop paper-backdrop" role="presentation" onClick={() => setSelectedPaper(null)}><section className="paper-modal" role="dialog" aria-modal="true" aria-label={`Reading ${selectedPaper.title}`} onClick={(event) => event.stopPropagation()}><header className="paper-modal-header"><div><p className="eyebrow">{selectedPaper.category} · {selectedPaper.date}</p><h2>{selectedPaper.title}</h2></div><div className="paper-modal-actions"><a href={selectedPaper.pdf} target="_blank" rel="noreferrer">Open PDF ↗</a><button className="modal-close" onClick={() => setSelectedPaper(null)} aria-label="Close reader">×</button></div></header><iframe className="paper-viewer" src={`${selectedPaper.pdf}#toolbar=0&navpanes=0`} title={`PDF reader: ${selectedPaper.title}`}/></section></div>}
       </section>}
 
@@ -237,7 +250,7 @@ export function Portfolio() {
       </section>}
     </div>
 
-    <footer className="site-footer"><span>© {new Date().getFullYear()} · ZOHAIB QAISER</span><span className="footer-compass"><img src="/icon.svg" alt=""/> BUILT TO FIND THE WAY</span><button onClick={() => setActive("home")}>BACK TO THE BEGINNING ↑</button></footer>
+    <SiteFooter />
     <Reis />
   </main>;
 }

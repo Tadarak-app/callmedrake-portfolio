@@ -1,0 +1,68 @@
+import { HOME_DESCRIPTION, SITE_NAME, SITE_URL, SOCIAL_SAME_AS } from "@/lib/seo";
+
+type Props = {
+  path: string;
+  title: string;
+  description: string;
+  article?: { title: string; summary: string; datePublished: string; url: string; author?: string };
+};
+
+export function StructuredData({ path, title, description, article }: Props) {
+  const pageUrl = new URL(path, SITE_URL).toString();
+  const personId = `${SITE_URL}/#zohaib-qaiser`;
+  const graph: Record<string, unknown>[] = [
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      url: SITE_URL,
+      name: SITE_NAME,
+      description: HOME_DESCRIPTION,
+      inLanguage: "en",
+      publisher: { "@id": personId }
+    },
+    {
+      "@type": "Person",
+      "@id": personId,
+      name: "Zohaib Qaiser",
+      alternateName: ["Drake Qaiser", "Drake", "Call Me Drake", "Zohaib ‘Drake’ Qaiser"],
+      url: SITE_URL,
+      image: `${SITE_URL}/zohaib-matchday.webp`,
+      jobTitle: "Independent Software Developer & International Policy Researcher",
+      description: "Zohaib Qaiser is a Lahore-based independent software developer and international policy researcher. Also known as Drake Qaiser, Drake, Call Me Drake, and Zohaib ‘Drake’ Qaiser, he is the founder and CEO of Tadarak, owner of Vista Royal, and an active Model United Nations participant.",
+      homeLocation: {
+        "@type": "Place",
+        name: "Lahore, Pakistan",
+        address: { "@type": "PostalAddress", addressLocality: "Lahore", addressCountry: "Pakistan" }
+      },
+      sameAs: SOCIAL_SAME_AS,
+      knowsAbout: ["Software development", "International policy research", "Model United Nations", "Youth advocacy", "Maritime law", "Tadarak", "Vista Royal"]
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": `${pageUrl}#profile-page`,
+      url: pageUrl,
+      name: title,
+      description,
+      inLanguage: "en",
+      isPartOf: { "@id": `${SITE_URL}/#website` },
+      mainEntity: { "@id": personId }
+    }
+  ];
+
+  if (article) {
+    graph.push({
+      "@type": "ScholarlyArticle",
+      "@id": `${pageUrl}#article`,
+      url: article.url,
+      headline: article.title,
+      description: article.summary,
+      datePublished: article.datePublished,
+      ...(article.author ? { author: article.author } : {}),
+      isAccessibleForFree: true,
+      mainEntityOfPage: pageUrl
+    });
+  }
+
+  const json = JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c");
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: json }} />;
+}

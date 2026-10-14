@@ -1,2 +1,12 @@
 import { Portfolio } from "@/components/portfolio";
-export default function HomePage() { return <Portfolio />; }
+import { StructuredData } from "@/components/structured-data";
+import { HOME_DESCRIPTION, HOME_TITLE, pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata(HOME_TITLE, HOME_DESCRIPTION, "/");
+
+export default function HomePage() {
+  return <>
+    <StructuredData path="/" title={HOME_TITLE} description={HOME_DESCRIPTION} />
+    <Portfolio initialView="home" />
+  </>;
+}

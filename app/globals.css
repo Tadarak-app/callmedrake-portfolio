@@ -91,3 +91,47 @@
   .paper-open{white-space:normal;text-align:left}
 }
 @media(prefers-reduced-motion:reduce){.ocean-lines::before{animation:none;transform:none;will-change:auto}}
+
+
+/* Ottoman corsair fleet, floating currents, and accessible route-wide footer. */
+.ocean-lines{z-index:-1;opacity:1;mask-image:none;background:linear-gradient(180deg,rgba(5,12,19,.77) 0%,rgba(5,12,19,.43) 42%,rgba(5,12,19,.8) 100%),linear-gradient(90deg,rgba(5,12,19,.18),rgba(5,12,19,.04) 52%,rgba(5,12,19,.28)),url('/ottoman-fleet.webp') center 63%/cover no-repeat}
+.ocean-lines::before{opacity:.36;animation-duration:62s;background-size:820px 475px}
+.main-nav a{height:100%;position:relative;display:flex;align-items:center;gap:8px;color:#aab2b3;font-size:12px;letter-spacing:.035em;white-space:nowrap;transition:color .22s}
+.main-nav a:hover,.main-nav a.active{color:var(--gold-pale)}
+.main-nav a.active:after{content:'';position:absolute;height:2px;bottom:-1px;left:0;right:0;background:var(--gold);box-shadow:0 0 16px #d4af3766}
+.main-nav a.active .nav-roman{color:var(--gold)}
+.footer-socials{display:flex;align-items:center;gap:8px}
+.footer-socials a{width:34px;height:34px;display:grid;place-items:center;border:1px solid rgba(212,175,55,.3);background:rgba(8,18,25,.72);color:#ded6bf;transition:transform .2s,border-color .2s,color .2s,background .2s}
+.footer-socials a:hover{transform:translateY(-2px);border-color:var(--gold);background:rgba(212,175,55,.12);color:var(--gold-pale)}
+.footer-socials svg{width:16px;height:16px;display:block}
+.footer-home{color:#a9a17f;font-size:8px;letter-spacing:.13em;white-space:nowrap}
+.footer-home:hover{color:var(--gold-pale)}
+.paper-cta{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.paper-preview{padding:10px 12px;border:1px solid rgba(212,175,55,.18);background:transparent;color:#a9a17f;font-size:10px;cursor:pointer}
+.paper-preview:hover{border-color:rgba(212,175,55,.48);color:var(--gold-pale)}
+.paper-reader-page{position:relative;isolation:isolate;min-height:100svh;padding:0 clamp(20px,6vw,96px);overflow:hidden;background:var(--sea)}
+.paper-reader-page:before{content:'';position:fixed;z-index:-1;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(5,12,19,.82),rgba(5,12,19,.53) 48%,rgba(5,12,19,.88)),url('/ottoman-fleet.webp') center 63%/cover no-repeat}
+.reader-header{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.reader-back{color:#b6aa7a;font-size:9px;letter-spacing:.14em}
+.reader-brand{display:flex;align-items:center;gap:8px;font:12px var(--serif);letter-spacing:.12em}
+.reader-brand b{color:var(--gold);font-weight:500}
+.reader-brand img{width:30px;height:30px}
+.reader-article{width:min(100%,1050px);margin:52px auto 64px;padding:clamp(22px,4vw,42px);border:1px solid var(--line);background:rgba(10,21,29,.91);box-shadow:0 24px 90px #0005}
+.reader-article>.eyebrow{margin-bottom:12px;color:var(--gold)}
+.reader-article h1{max-width:850px;margin:0 0 13px;font:500 clamp(30px,4vw,52px)/1.15 var(--serif);letter-spacing:-.035em}
+.reader-author{margin:0 0 22px;color:#a99e70;font-size:11px}
+.reader-summary{max-width:850px;color:#c1c7c0;font-size:14px;line-height:1.85}
+.reader-actions{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin:24px 0}
+.reader-open{color:var(--gold-pale);font-size:11px}
+.reader-pdf{display:block;width:100%;height:min(78svh,950px);min-height:540px;border:1px solid rgba(212,175,55,.28);background:#fff}
+.paper-reader-page .site-footer{max-width:1050px;margin:0 auto}
+@media(max-width:1080px){.main-nav a{height:42px;font-size:11px}}
+@media(max-width:720px){.main-nav a{font-size:10px}.site-footer{justify-content:center;gap:12px}.footer-socials{order:3;width:100%;justify-content:center}.footer-home{margin-left:auto}.reader-header{height:70px}.reader-article{margin:28px auto 42px;padding:19px}.reader-pdf{height:70svh;min-height:460px}.reader-author{line-height:1.6}.paper-cta{justify-content:flex-start}.paper-reader-page{padding:0 16px}}
+@media(prefers-reduced-motion:reduce){.ocean-lines::before{animation:none;transform:none;will-change:auto}.footer-socials a{transition:none}}
+
+.brand-mark img{display:block;width:27px;height:27px;object-fit:contain}
+.footer-compass img{display:block;width:19px;height:19px;object-fit:contain}
+.paper-cta .paper-open{display:inline-flex;align-items:center;gap:8px}
+.paper-cta .paper-preview{white-space:nowrap}
+
+.ocean-lines{background:linear-gradient(180deg,rgba(5,12,19,.78) 0%,rgba(5,12,19,.62) 44%,rgba(5,12,19,.86) 100%),linear-gradient(90deg,rgba(5,12,19,.2),rgba(5,12,19,.1) 55%,rgba(5,12,19,.24)),url('/ottoman-fleet.webp') center 63%/cover no-repeat}

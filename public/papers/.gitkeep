@@ -1,0 +1,1 @@
+Drop PDF publications in this folder, then add each entry to the `papers` array in `../../lib/content.ts`.
