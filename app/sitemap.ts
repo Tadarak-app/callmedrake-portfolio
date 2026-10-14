@@ -4,7 +4,7 @@ import type { MetadataRoute } from "next";
 import { paperSlug, papers } from "@/lib/content";
 import { SITE_URL } from "@/lib/seo";
 
-const sectionPaths = ["/", "/experience", "/societies", "/research", "/hall-of-fame", "/contact"];
+const sectionPaths = ["/", "/services", "/experience", "/societies", "/research", "/hall-of-fame", "/contact"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const builtAt = new Date();
