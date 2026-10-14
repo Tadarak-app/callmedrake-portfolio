@@ -1,4 +1,4 @@
-export type ViewId = "home" | "map" | "societies" | "legal" | "hall" | "contact";
+export type ViewId = "home" | "services" | "map" | "societies" | "legal" | "hall" | "contact";
 export type PaperCategory = "#DisasterReduction" | "#HumanRights" | "#MaritimeLaw" | "#ModelUN";
 export type Paper = {
   title: string;
@@ -33,6 +33,29 @@ export const profile = {
     facebook: "https://www.facebook.com/share/1DGdVUi8xD/"
   }
 };
+
+export const serviceOffers = [
+  {
+    id: "portfolios",
+    title: "Executive & Personal Portfolios",
+    description: "Custom Next.js command centers, dark-mode design, clean UX, mobile-optimized, custom domains."
+  },
+  {
+    id: "registration-portals",
+    title: "Event & Institutional Registration Portals",
+    description: "Registration hubs for MUNs, academies, schools, and workshops with custom dynamic forms and automated data handling."
+  },
+  {
+    id: "storefronts",
+    title: "E-Commerce & Retail Storefronts",
+    description: "Product showcases, structured catalogs, and direct checkout/order workflows."
+  },
+  {
+    id: "web-applications",
+    title: "Web Applications & PWA Solutions",
+    description: "Progressive Web Applications, installable on mobile devices, server routes, webhooks, and cloud hosting setup."
+  }
+] as const;
 
 // City-centre WGS84 coordinates. The hand-drawn map artwork is calibrated separately.
 export const locations = [
