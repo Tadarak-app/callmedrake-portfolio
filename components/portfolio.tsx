@@ -13,6 +13,7 @@ import {
   papers,
   paperCategories,
   profile,
+  serviceOffers,
   reconHighlights,
   reconLoadout,
   societies,
@@ -22,15 +23,16 @@ import {
 
 const nav: { id: ViewId; label: string; roman: string }[] = [
   { id: "home", label: "Home", roman: "I" },
-  { id: "map", label: "Experience map", roman: "II" },
+  { id: "services", label: "Services I offer", roman: "II" },
   { id: "societies", label: "Societies", roman: "III" },
-  { id: "legal", label: "Legal & policy", roman: "IV" },
+  { id: "legal", label: "Legal & Policy", roman: "IV" },
   { id: "hall", label: "Hall of Fame", roman: "V" },
   { id: "contact", label: "Contact", roman: "VI" }
 ];
 
 const routeForView: Record<ViewId, string> = {
   home: "/",
+  services: "/services",
   map: "/experience",
   societies: "/societies",
   legal: "/research",
@@ -47,6 +49,7 @@ const quotes = [
 
 function Icon({ name }: { name: string }) {
   if (name === "arrow") return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>;
+  if (name === "briefcase") return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="1"/><path d="M8 7V4h8v3M3 12h18M10 12v2h4v-2"/></svg>;
   if (name === "compass") return <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12"/><path d="m20.8 11.2-3.4 7.4-7.4 3.4 3.4-7.4z"/><circle cx="16" cy="16" r="1"/></svg>;
   return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19c5-8 11-8 16 0M6 14c4-5 8-5 12 0M9 9c2-2 4-2 6 0"/><circle cx="12" cy="5" r="1"/></svg>;
 }
@@ -141,12 +144,19 @@ export function Portfolio({ initialView = "home" }: { initialView?: ViewId }) {
   const [selectedPlace, setSelectedPlace] = useState<string | null>(null);
   const [selectedPaper, setSelectedPaper] = useState<Paper | null>(null);
   const [category, setCategory] = useState("All notes");
+  const [selectedServices, setSelectedServices] = useState<string[]>([]);
   const [copied, setCopied] = useState(false);
   const [sending, setSending] = useState(false);
   const [formStatus, setFormStatus] = useState("");
   const selected = locations.find((place) => place.id === selectedPlace);
   const categories = useMemo(() => ["All notes", ...paperCategories], []);
   const visiblePapers = papers.filter((paper) => category === "All notes" || paper.category === category);
+  const selectedServiceNames = serviceOffers.filter((offer) => selectedServices.includes(offer.id)).map((offer) => offer.title);
+  const quoteBody = `Hello Zohaib,\n\nI am interested in getting a budget quote for the following selected service(s):\n${selectedServiceNames.map((name) => `- ${name}`).join("\n")}\n\nMy Details:\n- Name: (Optional)\n- Email / Contact: (Optional)\n- Project Message / Details: (Optional)`;
+  const quoteMailto = `mailto:${profile.email}?subject=${encodeURIComponent("Project Inquiry / Budget Quote Request - Drake Digital Labs")}&body=${encodeURIComponent(quoteBody)}`;
+  const toggleService = (id: string) => setSelectedServices((current) => current.includes(id) ? current.filter((item) => item !== id) : [...current, id]);
+  const navActiveView: ViewId = active === "map" ? "home" : active;
+  const activeNavItem = nav.find((item) => item.id === navActiveView);
 
   useEffect(() => {
     if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => undefined);
@@ -197,13 +207,13 @@ export function Portfolio({ initialView = "home" }: { initialView?: ViewId }) {
         <span>CALL ME <b>DRAKE</b><small>THE PERSONAL LOGBOOK OF ZOHAIB QAISER</small></span>
       </Link>
       <nav className="main-nav" aria-label="Main navigation">
-        {nav.map((item) => <Link key={item.id} href={routeForView[item.id]} className={active === item.id ? "active" : ""} aria-current={active === item.id ? "page" : undefined}><span className="nav-roman">{item.roman}</span>{item.label}</Link>)}
+        {nav.map((item) => <Link key={item.id} href={routeForView[item.id]} className={navActiveView === item.id ? "active" : ""} aria-current={navActiveView === item.id ? "page" : undefined}><span className="nav-roman">{item.roman}</span>{item.label}</Link>)}
       </nav>
       {installPrompt && <button className="install-cta" onClick={install}>Install app <span>↓</span></button>}
       {!installPrompt && <span className="top-status"><i/> FIELD NOTES · 2026</span>}
     </header>
 
-    <div className="section-indicator"><span>0{nav.findIndex((item) => item.id === active) + 1}</span><i/>{nav.find((item) => item.id === active)?.label.toUpperCase()}</div>
+    <div className="section-indicator"><span>0{nav.findIndex((item) => item.id === navActiveView) + 1}</span><i/>{active === "map" ? "EXPERIENCE MAP" : activeNavItem?.label.toUpperCase()}</div>
     <div className="view-stage" key={active}>
       {active === "home" && <section className="hero-view">
         <div className="hero-copy">
@@ -211,9 +221,28 @@ export function Portfolio({ initialView = "home" }: { initialView?: ViewId }) {
           <h1>{profile.tagline.split(" ").slice(0, 5).join(" ")}<br/><em>{profile.tagline.split(" ").slice(5).join(" ")}</em></h1>
           <p className="hero-description">{profile.introduction}</p>
           <div className="hero-actions"><Link className="button-gold" href="/experience">Trace my course <Icon name="arrow"/></Link><Link className="button-quiet" href="/contact">Send a message <span>↗</span></Link></div>
+          <Link className="client-cta" href="/services"><Icon name="briefcase"/>Are You a Client??</Link>
           <div className="metric-row">{profile.metrics.map((metric) => <div key={metric.label}><b>{metric.value}</b><span>{metric.label}</span></div>)}</div>
         </div>
         <div className="hero-art hero-photo-art"><div className="chart-stamp">ZOHAIB QAISER<br/><span>LAHORE · PAKISTAN</span></div><div className="portrait-frame"><img src="/zohaib-matchday.webp" alt="Zohaib Qaiser's shirt displayed in the Paris Saint-Germain locker room" fetchPriority="high"/><span className="portrait-corner portrait-top-left"/><span className="portrait-corner portrait-bottom-right"/><div className="portrait-caption"><b>THE GAME IS A GLOBAL LANGUAGE.</b><span>01 / ON THE FIELD</span></div></div><div className="photo-compass"><Icon name="compass"/></div><div className="chart-caption"><span>LEADERSHIP · SPORT · SERVICE</span><span>LAHORE → THE WORLD</span></div></div>
+      </section>}
+
+      {active === "services" && <section className="content-view services-view">
+        <div className="section-heading"><div><p className="eyebrow"><span className="eyebrow-line"/> DRAKE DIGITAL LABS · CLIENT SERVICES</p><h1>Services I <em>offer.</em></h1></div><p className="services-intro">Select the service areas that match your project. Your selections will be included in a ready-to-send quote request.</p></div>
+        <div className="services-grid" role="group" aria-label="Select one or more services">
+          {serviceOffers.map((offer, index) => {
+            const isSelected = selectedServices.includes(offer.id);
+            return <button key={offer.id} type="button" className={`service-option ${isSelected ? "is-selected" : ""}`} aria-pressed={isSelected} onClick={() => toggleService(offer.id)}>
+              <span className="service-option-top"><span>0{index + 1} / 04</span><span>{isSelected ? "SELECTED" : "SERVICE"}</span></span>
+              <span className="service-check" aria-hidden="true">✓</span>
+              <h2>{offer.title}</h2><p>{offer.description}</p>
+            </button>;
+          })}
+        </div>
+        <div className="services-quote-row">
+          <p><b>{selectedServices.length ? `${selectedServices.length} service${selectedServices.length === 1 ? "" : "s"} selected.` : "Choose a service to begin."}</b><br/>Your selected services will be listed in a pre-filled email draft.</p>
+          {selectedServices.length > 0 && <a className="button-gold" href={quoteMailto}>Get Budget Quote <Icon name="arrow"/></a>}
+        </div>
       </section>}
 
       {active === "map" && <section className="content-view map-view">
@@ -232,6 +261,7 @@ export function Portfolio({ initialView = "home" }: { initialView?: ViewId }) {
 
       {active === "legal" && <section className="content-view">
         <div className="section-heading"><div><p className="eyebrow"><span className="eyebrow-line"/> RESEARCH LIBRARY · 01</p><h1>Law, policy <em>& the public good.</em></h1></div><p className="section-intro">A read-only library of research papers and policy briefs. Open a title to read its full PDF.</p></div>
+        <a className="columnist-link" href="https://www.pakistantoday.com.pk/author/cmu0368is016pmsi7x1z9t9b1" target="_blank" rel="noopener noreferrer"><strong>Columnist in Pakistan Today</strong><span aria-hidden="true">↗</span></a>
         <div className="credential-band"><div className="credential-lead"><span className="eyebrow">FIELD OF PRACTICE</span><b>Youth, peace &amp; human security.</b><p>UNICEF · UNITAR · UNSSC · Amnesty International</p></div><div className="credential-list">{credentials.slice(0, 4).map((item) => <div key={item.title}><b>{item.title}</b><span>{item.organization}</span></div>)}</div></div>
         <div className="impact-note"><span>CLIMATE &amp; CIVIC ACTION</span><p>Greenpeace volunteer with the <b>“Protect the Oceans”</b> campaign; petition drives contributed to a global mobilization that secured 5.5 million additional supporters.</p><span>THINK TANK ENGAGEMENT · HUDSON INSTITUTE · ATLANTIC COUNCIL · FREEDOM HOUSE</span></div>
         <div className="paper-controls"><span className="library-count">{String(visiblePapers.length).padStart(2, "0")} DOCUMENTS</span><div className="filter-list" role="group" aria-label="Filter papers by category">{categories.map((item) => <button type="button" className={category === item ? "selected" : ""} key={item} onClick={() => setCategory(item)}>{item}</button>)}</div></div>
