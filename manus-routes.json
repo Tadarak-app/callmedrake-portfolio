@@ -1,0 +1,1 @@
+{"routes":[{"path":"/","title":"Home"},{"path":"/services","title":"Services I offer"},{"path":"/experience","title":"Experience map"},{"path":"/societies","title":"Societies"},{"path":"/research","title":"Legal & Policy"},{"path":"/research/:slug","title":"Policy brief"},{"path":"/hall-of-fame","title":"Hall of Fame"},{"path":"/contact","title":"Contact"}]}
