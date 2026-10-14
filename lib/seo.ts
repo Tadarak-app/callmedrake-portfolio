@@ -22,8 +22,7 @@ export const SEO_KEYWORDS = [
 export const SOCIAL_SAME_AS = [
   "https://www.linkedin.com/in/drake-qaiser/",
   "https://x.com/Bravo7116",
-  "https://www.facebook.com/share/1DGdVUi8xD/",
-  "https://github.com/Tadarak-app/callmedrake-portfolio"
+  "https://www.facebook.com/share/1DGdVUi8xD/"
 ];
 
 export function pageMetadata(title: string, description: string, path: string): Metadata {

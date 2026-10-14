@@ -1,4 +1,4 @@
-const CACHE = "callmedrake-shell-v4";
+const CACHE = "callmedrake-shell-v5";
 const SHELL = [
   "/",
   "/experience",
@@ -8,9 +8,11 @@ const SHELL = [
   "/contact",
   "/manifest.webmanifest",
   "/icon.svg",
+  "/turban-mark-v2.svg",
   "/icon-192.png",
   "/icon-512.png",
   "/favicon.ico",
+  "/favicon-callmedrake-v2.ico",
   "/ottoman-fleet.webp",
   "/zohaib-matchday.webp",
   "/reis.webp"

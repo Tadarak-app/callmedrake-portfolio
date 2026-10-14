@@ -30,8 +30,7 @@ export const profile = {
     mymun: "https://mymun.com/profile/391153/cv",
     x: "https://x.com/Bravo7116",
     linkedin: "https://www.linkedin.com/in/drake-qaiser/",
-    facebook: "https://www.facebook.com/share/1DGdVUi8xD/",
-    github: "https://github.com/Tadarak-app/callmedrake-portfolio"
+    facebook: "https://www.facebook.com/share/1DGdVUi8xD/"
   }
 };
 

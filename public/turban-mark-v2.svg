@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Call Me Drake Ottoman Turban Mark</title>
+  <desc id="desc">A gold-edged ivory Ottoman turban with layered wrap folds and a deep red cap on a midnight-blue field.</desc>
+  <defs>
+    <radialGradient id="night" cx="45%" cy="35%" r="80%"><stop offset="0" stop-color="#172a35"/><stop offset="1" stop-color="#0b131a"/></radialGradient>
+    <linearGradient id="cloth" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff2cf"/><stop offset=".46" stop-color="#e8d8b4"/><stop offset="1" stop-color="#ae9469"/></linearGradient>
+    <linearGradient id="fold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c9b58c"/><stop offset=".5" stop-color="#fff0c8"/><stop offset="1" stop-color="#b49b6f"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e3a1"/><stop offset=".5" stop-color="#d4af37"/><stop offset="1" stop-color="#9b7421"/></linearGradient>
+    <linearGradient id="fez" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a92e42"/><stop offset="1" stop-color="#54131f"/></linearGradient>
+    <clipPath id="wrap"><path d="M102 257c0-72 42-130 97-151 34-13 80-13 114 0 56 21 97 79 97 151 0 72-61 111-153 116-94-5-155-44-155-116Z"/></clipPath>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#night)"/>
+  <circle cx="256" cy="256" r="218" fill="none" stroke="url(#gold)" stroke-width="2.5" opacity=".72"/>
+  <circle cx="256" cy="256" r="205" fill="none" stroke="#d4af37" stroke-width="1" opacity=".22"/>
+  <path d="M189 125c1-37 27-61 67-64 40 3 66 27 67 64-36-12-98-12-134 0Z" fill="url(#fez)" stroke="url(#gold)" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M102 257c0-72 42-130 97-151 34-13 80-13 114 0 56 21 97 79 97 151 0 72-61 111-153 116-94-5-155-44-155-116Z" fill="url(#cloth)" stroke="url(#gold)" stroke-width="7" stroke-linejoin="round"/>
+  <g clip-path="url(#wrap)" fill="none" stroke-linecap="round">
+    <path d="M105 205c57-31 150-45 294-10" stroke="#fff7e1" stroke-width="14" opacity=".82"/>
+    <path d="M99 238c66-31 176-41 317-4" stroke="url(#gold)" stroke-width="4" opacity=".78"/>
+    <path d="M98 266c79-31 198-35 326 2" stroke="#fff5dc" stroke-width="13" opacity=".8"/>
+    <path d="M104 296c78-29 184-29 302 6" stroke="url(#gold)" stroke-width="4" opacity=".75"/>
+    <path d="M124 325c70-25 158-22 253 9" stroke="#fff3d5" stroke-width="11" opacity=".74"/>
+    <path d="M143 352c57-19 124-15 199 8" stroke="url(#gold)" stroke-width="3.5" opacity=".72"/>
+    <path d="M140 183c51-41 106-54 164-41" stroke="#fff7e1" stroke-width="7" opacity=".65"/>
+    <path d="M166 151c49-24 94-28 134-11" stroke="url(#gold)" stroke-width="3" opacity=".7"/>
+  </g>
+  <path d="M354 257c35 12 53 43 46 83-7 43-29 81-57 111-12 13-32 14-45 2-13-12-14-31-2-46 25-31 43-61 46-90 3-23-3-43-14-58Z" fill="url(#fold)" stroke="url(#gold)" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M360 280c18 25 15 60 1 91-9 19-22 39-37 58" fill="none" stroke="#fff6dc" stroke-width="8" stroke-linecap="round" opacity=".82"/>
+  <path d="M376 296c9 24 4 52-8 77" fill="none" stroke="#9a7d4f" stroke-width="4" stroke-linecap="round" opacity=".65"/>
+  <path d="M208 111c30-8 66-8 96 0" fill="none" stroke="#f5d878" stroke-width="3" stroke-linecap="round" opacity=".85"/>
+</svg>

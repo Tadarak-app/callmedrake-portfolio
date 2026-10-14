@@ -19,10 +19,11 @@ export const metadata: Metadata = {
   appleWebApp: { capable: true, title: "Drake", statusBarStyle: "black-translucent" },
   icons: {
     icon: [
-      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/favicon-callmedrake-v2.ico", sizes: "any", type: "image/x-icon" },
+      { url: "/turban-mark-v2.svg", sizes: "any", type: "image/svg+xml" },
       { url: "/icon-192.png", sizes: "192x192", type: "image/png" }
     ],
-    shortcut: "/icon.svg",
+    shortcut: "/favicon-callmedrake-v2.ico",
     apple: [{ url: "/icon-192.png", sizes: "192x192", type: "image/png" }]
   },
   alternates: { canonical: SITE_URL },
