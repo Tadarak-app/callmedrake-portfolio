@@ -47,6 +47,12 @@ const quotes = [
   "Keep your compass. Change your course when the facts do."
 ];
 
+const digitalProducts = [
+  { number: "01", title: "Economics Companion", detail: "Cambridge GCE Economics syllabus", domain: "faiconomics.vercel.app", href: "https://faiconomics.vercel.app" },
+  { number: "02", title: "Tadarak Qadah Tracker", detail: "Track Qadah fasts with Tadarak", domain: "tadarak-app.vercel.app", href: "https://tadarak-app.vercel.app" },
+  { number: "03", title: "Penzo Mart", detail: "Visit the Penzo Mart storefront", domain: "penzo-lovat.vercel.app", href: "https://penzo-lovat.vercel.app" }
+];
+
 function Icon({ name }: { name: string }) {
   if (name === "arrow") return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>;
   if (name === "briefcase") return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="1"/><path d="M8 7V4h8v3M3 12h18M10 12v2h4v-2"/></svg>;
@@ -148,6 +154,8 @@ export function Portfolio({ initialView = "home" }: { initialView?: ViewId }) {
   const [copied, setCopied] = useState(false);
   const [sending, setSending] = useState(false);
   const [formStatus, setFormStatus] = useState("");
+  const [productsOpen, setProductsOpen] = useState(false);
+  const productsWidgetRef = useRef<HTMLDivElement>(null);
   const selected = locations.find((place) => place.id === selectedPlace);
   const categories = useMemo(() => ["All notes", ...paperCategories], []);
   const visiblePapers = papers.filter((paper) => category === "All notes" || paper.category === category);
@@ -166,13 +174,29 @@ export function Portfolio({ initialView = "home" }: { initialView?: ViewId }) {
   }, []);
 
   useEffect(() => {
-    if (!selectedPlace && !selectedPaper) return;
+    if (!selectedPlace && !selectedPaper && !productsOpen) return;
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") { setSelectedPlace(null); setSelectedPaper(null); }
+      if (event.key === "Escape") {
+        setSelectedPlace(null);
+        setSelectedPaper(null);
+        if (productsOpen) {
+          setProductsOpen(false);
+          window.requestAnimationFrame(() => document.getElementById("digital-products-trigger")?.focus());
+        }
+      }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [selectedPlace, selectedPaper]);
+  }, [selectedPlace, selectedPaper, productsOpen]);
+
+  useEffect(() => {
+    if (!productsOpen) return;
+    const closeOnOutsideClick = (event: PointerEvent) => {
+      if (event.target instanceof Node && !productsWidgetRef.current?.contains(event.target)) setProductsOpen(false);
+    };
+    document.addEventListener("pointerdown", closeOnOutsideClick);
+    return () => document.removeEventListener("pointerdown", closeOnOutsideClick);
+  }, [productsOpen]);
 
   const install = async () => { if (!installPrompt) return; await installPrompt.prompt(); setInstallPrompt(null); };
   const copyEmail = async () => {
@@ -221,7 +245,27 @@ export function Portfolio({ initialView = "home" }: { initialView?: ViewId }) {
           <h1>{profile.tagline.split(" ").slice(0, 5).join(" ")}<br/><em>{profile.tagline.split(" ").slice(5).join(" ")}</em></h1>
           <p className="hero-description">{profile.introduction}</p>
           <div className="hero-actions"><Link className="button-gold" href="/experience">Trace my course <Icon name="arrow"/></Link><Link className="button-quiet" href="/contact">Send a message <span>↗</span></Link></div>
-          <Link className="client-cta" href="/services"><Icon name="briefcase"/>Are You a Client??</Link>
+          <div className="hero-secondary-actions">
+            <Link className="client-cta" href="/services"><Icon name="briefcase"/>Are You a Client??</Link>
+            <div className="products-widget" ref={productsWidgetRef}>
+              <button id="digital-products-trigger" className="products-trigger" type="button" aria-expanded={productsOpen} aria-controls="digital-products-panel" onClick={() => setProductsOpen((open) => !open)}>
+                <span>See my digital products</span><span className="products-count">03 PRODUCTS</span><Icon name="arrow"/>
+              </button>
+              {productsOpen && <div className="products-panel" id="digital-products-panel" role="region" aria-label="Digital products">
+                <div className="products-panel-header">
+                  <div><p className="products-panel-eyebrow">THE DIGITAL SHELF · 03</p><h2>Find your next useful tool.</h2></div>
+                  <button className="products-close" type="button" aria-label="Close digital products" onClick={() => setProductsOpen(false)}>×</button>
+                </div>
+                <div className="products-list">
+                  {digitalProducts.map((product) => <a className="product-link" key={product.href} href={product.href} target="_blank" rel="noopener noreferrer">
+                    <span className="product-index">{product.number}</span>
+                    <span className="product-copy"><strong>{product.title}</strong><small>{product.detail}</small><small className="product-domain">{product.domain}</small></span>
+                    <span className="product-arrow" aria-hidden="true">↗</span>
+                  </a>)}
+                </div>
+              </div>}
+            </div>
+          </div>
           <div className="metric-row">{profile.metrics.map((metric) => <div key={metric.label}><b>{metric.value}</b><span>{metric.label}</span></div>)}</div>
         </div>
         <div className="hero-art hero-photo-art"><div className="chart-stamp">ZOHAIB QAISER<br/><span>LAHORE · PAKISTAN</span></div><div className="portrait-frame"><img src="/zohaib-matchday.webp" alt="Zohaib Qaiser's shirt displayed in the Paris Saint-Germain locker room" fetchPriority="high"/><span className="portrait-corner portrait-top-left"/><span className="portrait-corner portrait-bottom-right"/><div className="portrait-caption"><b>THE GAME IS A GLOBAL LANGUAGE.</b><span>01 / ON THE FIELD</span></div></div><div className="photo-compass"><Icon name="compass"/></div><div className="chart-caption"><span>LEADERSHIP · SPORT · SERVICE</span><span>LAHORE → THE WORLD</span></div></div>
