@@ -114,13 +114,16 @@ function Reis() {
     const move = (event: MouseEvent) => {
       const eyes = eyeRef.current;
       if (eyes) {
-        const rect = eyes.getBoundingClientRect();
-        const dx = event.clientX - (rect.left + rect.width / 2);
-        const dy = event.clientY - (rect.top + rect.height / 2);
-        const angle = Math.atan2(dy, dx);
-        const radius = Math.min(3.2, Math.hypot(dx, dy) / 75);
-        const transform = `translate(${Math.cos(angle) * radius}px, ${Math.sin(angle) * radius}px)`;
-        eyes.querySelectorAll<HTMLElement>("i").forEach((pupil) => { pupil.style.transform = transform; });
+        eyes.querySelectorAll<HTMLElement>("i span").forEach((pupil) => {
+          const eye = pupil.parentElement;
+          if (!eye) return;
+          const rect = eye.getBoundingClientRect();
+          const dx = event.clientX - (rect.left + rect.width / 2);
+          const dy = event.clientY - (rect.top + rect.height / 2);
+          const angle = Math.atan2(dy, dx);
+          const radius = Math.min(2.25, Math.hypot(dx, dy) / 85);
+          pupil.style.transform = `translate(${Math.cos(angle) * radius}px, ${Math.sin(angle) * radius}px)`;
+        });
       }
       resetIdle();
     };
@@ -137,7 +140,7 @@ function Reis() {
   return <div className={`reis-dock ${sleeping ? "is-sleeping" : ""}`}>
     {bubble && <div className="reis-bubble" role="status">{bubble}</div>}
     <button className={`reis-button ${flip ? "reis-spin" : ""}`} aria-label="Talk to Reis the navigator owl" onClick={() => { setSleeping(false); setFlip(!flip); say(); }}>
-      <img src="/reis.webp" alt=""/><span className="reis-orbit"/><span className="reis-eyes" ref={eyeRef}><i/><i/></span>
+      <img src="/reis.webp" alt=""/><span className="reis-orbit"/><span className="reis-eyes" ref={eyeRef} aria-hidden="true"><i><span/></i><i><span/></i></span>
       <span className="reis-beak"/><span className="reis-name">REIS</span>
     </button>
   </div>;
@@ -244,6 +247,14 @@ export function Portfolio({ initialView = "home" }: { initialView?: ViewId }) {
           <p className="eyebrow"><span className="eyebrow-line"/> INDEPENDENT DEVELOPER · POLICY RESEARCHER</p>
           <h1>{profile.tagline.split(" ").slice(0, 5).join(" ")}<br/><em>{profile.tagline.split(" ").slice(5).join(" ")}</em></h1>
           <p className="hero-description">{profile.introduction}</p>
+          <a className="award-note" href="https://www.harvardmun.org/" target="_blank" rel="noopener noreferrer" aria-label="Harvard IRC official distinction for HMUN Online 2026 Wave II. Open the official Harvard Model United Nations website in a new tab.">
+            <img className="award-note-logo" src="/harvard-mun-official-logo.png" alt="" aria-hidden="true"/>
+            <div className="award-note-copy">
+              <p className="award-note-kicker">AWARDED WAVE II</p>
+              <h2>HARVARD IRC · OFFICIAL DISTINCTION</h2>
+              <p>Selected by the Harvard International Relations Council Secretariat for financial aid following review of my submitted documentation and demonstrated financial need.</p>
+            </div>
+          </a>
           <div className="hero-actions"><Link className="button-gold" href="/experience">Trace my course <Icon name="arrow"/></Link><Link className="button-quiet" href="/contact">Send a message <span>↗</span></Link></div>
           <div className="hero-secondary-actions">
             <Link className="client-cta" href="/services"><Icon name="briefcase"/>Are You a Client??</Link>
@@ -268,7 +279,7 @@ export function Portfolio({ initialView = "home" }: { initialView?: ViewId }) {
           </div>
           <div className="metric-row">{profile.metrics.map((metric) => <div key={metric.label}><b>{metric.value}</b><span>{metric.label}</span></div>)}</div>
         </div>
-        <div className="hero-art hero-photo-art"><div className="chart-stamp">ZOHAIB QAISER<br/><span>LAHORE · PAKISTAN</span></div><div className="portrait-frame"><img src="/zohaib-matchday.webp" alt="Zohaib Qaiser's shirt displayed in the Paris Saint-Germain locker room" fetchPriority="high"/><span className="portrait-corner portrait-top-left"/><span className="portrait-corner portrait-bottom-right"/><div className="portrait-caption"><b>THE GAME IS A GLOBAL LANGUAGE.</b><span>01 / ON THE FIELD</span></div></div><div className="photo-compass"><Icon name="compass"/></div><div className="chart-caption"><span>LEADERSHIP · SPORT · SERVICE</span><span>LAHORE → THE WORLD</span></div></div>
+        <div className="hero-art hero-photo-art"><div className="chart-stamp">ZOHAIB QAISER<br/><span>LAHORE · PAKISTAN</span></div><div className="portrait-frame"><img src="/zohaib-matchday.webp" alt="Zohaib Qaiser's shirt displayed in the Paris Saint-Germain locker room" fetchPriority="high"/><span className="portrait-corner portrait-top-left"/><span className="portrait-corner portrait-bottom-right"/><div className="portrait-caption"><b>What are your choices when someone puts a gun to your head? You take the gun, or you pull out a bigger one. <em>Or, you call their bluff</em></b><span>01 / ON THE FIELD</span></div></div><div className="photo-compass"><Icon name="compass"/></div><div className="chart-caption"><span>LEADERSHIP · SPORT · SERVICE</span><span>LAHORE → THE WORLD</span></div></div>
       </section>}
 
       {active === "services" && <section className="content-view services-view">

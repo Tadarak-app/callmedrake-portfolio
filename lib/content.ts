@@ -19,7 +19,7 @@ export const profile = {
   email: "czarzohaib@gmail.com",
   tagline: "My course is set for an uncharted sea.",
   roles: ["Independent Software Developer", "International Policy Researcher", "Founder and CEO, Tadarak", "Owner, Vista Royal", "MUN leader"],
-  introduction: "I am a Lahore-based Cambridge student, independent software developer, and international policy researcher, known online as Drake Qaiser, Drake, and Call Me Drake. I am the founder and CEO of Tadarak and owner of Vista Royal. Through 26+ Model UN conferences and global civic campaigns, I work where policy meets practice—and build useful digital products.",
+  introduction: "I am a Lahore-based Cambridge student, independent software developer, and international policy researcher, known online as Drake Qaiser, Drake, and Call Me Drake. I am the founder and CEO of Tadarak and owner of Vista Royal. Through engagement with Harvard IRC, 26+ Model UN conferences and global civic campaigns, I work where policy meets practice and build useful digital products.",
   metrics: [
     { value: "26+", label: "MUN conferences chaired & attended" },
     { value: "10", label: "countries" },
