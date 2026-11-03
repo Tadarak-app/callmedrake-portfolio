@@ -3,11 +3,11 @@
 import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { SiteFooter } from "@/components/site-footer";
+import { HallOfFameScene } from "@/components/hall-of-fame-scene";
 import {
   credentials,
   drakeNarrative,
   footballMilestones,
-  historicalFigures,
   locations,
   paperSlug,
   papers,
@@ -326,7 +326,7 @@ export function Portfolio({ initialView = "home" }: { initialView?: ViewId }) {
 
       {active === "hall" && <section className="content-view hall-view">
         <div className="section-heading"><div><p className="eyebrow"><span className="eyebrow-line"/> HISTORY · NAVIGATION · INSPIRATION</p><h1>Hall of Fame <em>& the name Drake.</em></h1></div><p className="section-intro">Four figures whose lives crossed strategy, exploration, and command of the sea.</p></div>
-        <div className="figure-grid">{historicalFigures.map((figure, index) => <article className="figure-card" key={figure.name}><div className="figure-topline"><span>0{index + 1} · MARITIME LEGACY</span><span>✦</span></div><p className="figure-epithet">{figure.epithet}</p><h2>{figure.name}</h2><p>{figure.text}</p><span className="figure-rule"/></article>)}</div>
+        <HallOfFameScene/>
         <section className="drake-story"><p className="eyebrow">THE NAME · DRAKE</p><h2>A course of <em>bold exploration.</em></h2><blockquote><span>“{drakeNarrative.slice(0, drakeNarrative.indexOf(", I adopted"))},</span><span>I adopted{drakeNarrative.split(", I adopted")[1]}”</span></blockquote></section>
       </section>}
 

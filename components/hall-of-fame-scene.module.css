@@ -1,0 +1,433 @@
+.scene {
+  margin: 8px 0 34px;
+}
+
+.sceneGuide {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 18px;
+  margin: 0 0 12px;
+  color: #a8aaa0;
+  font-size: 9px;
+  letter-spacing: .13em;
+}
+
+.sceneEyebrow {
+  color: #d1bd7a;
+  font-family: var(--serif);
+}
+
+.sceneHint {
+  color: #8d9a96;
+  font-size: 10px;
+  letter-spacing: .035em;
+  text-align: right;
+}
+
+.stage {
+  position: relative;
+  min-height: 730px;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid rgba(212, 175, 55, .34);
+  background:
+    radial-gradient(ellipse at 51% 49%, rgba(25, 66, 78, .58), transparent 43%),
+    radial-gradient(ellipse at 50% 100%, rgba(22, 83, 91, .28), transparent 49%),
+    linear-gradient(165deg, #0b1822 0%, #101e28 43%, #08131c 100%);
+  box-shadow: inset 0 0 80px rgba(0, 0, 0, .42), 0 24px 70px rgba(0, 0, 0, .2);
+}
+
+.stage::before,
+.stage::after {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  content: "";
+}
+
+.stage::before {
+  inset: 0;
+  opacity: .38;
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(241, 223, 170, .58) 0 1px, transparent 1.8px),
+    radial-gradient(circle at 82% 29%, rgba(241, 223, 170, .55) 0 1px, transparent 1.8px),
+    radial-gradient(circle at 62% 80%, rgba(241, 223, 170, .36) 0 1px, transparent 1.8px),
+    repeating-linear-gradient(173deg, transparent 0 62px, rgba(172, 204, 199, .055) 63px 64px, transparent 65px 97px);
+  background-size: 170px 155px, 220px 190px, 190px 230px, auto;
+}
+
+.stage::after {
+  right: -6%;
+  bottom: 5%;
+  left: -6%;
+  height: 22%;
+  border-top: 1px solid rgba(152, 195, 197, .18);
+  border-radius: 50%;
+  box-shadow: 0 -14px 0 -13px rgba(152, 195, 197, .13), 0 -29px 0 -28px rgba(152, 195, 197, .11), 0 -44px 0 -43px rgba(152, 195, 197, .08);
+  transform: rotate(-2deg);
+}
+
+.stageMark,
+.stageCoordinates {
+  position: absolute;
+  z-index: 1;
+  color: rgba(223, 203, 142, .68);
+  font: 9px var(--serif);
+  letter-spacing: .16em;
+  pointer-events: none;
+}
+
+.stageMark {
+  top: 18px;
+  left: 20px;
+}
+
+.stageCoordinates {
+  right: 20px;
+  bottom: 15px;
+  color: rgba(182, 197, 190, .58);
+  font: 8px var(--sans);
+}
+
+.ship {
+  position: absolute;
+  z-index: 2;
+  margin: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 12px 14px rgba(0, 0, 0, .38));
+}
+
+.ship svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.goldenHind {
+  top: 29%;
+  left: 38%;
+  width: clamp(205px, 22vw, 285px);
+  animation: hind-swell 10s ease-in-out infinite;
+}
+
+.ottomanGalley {
+  bottom: 18%;
+  left: 35%;
+  width: clamp(220px, 23vw, 300px);
+  animation: galley-run 13s ease-in-out infinite;
+}
+
+.cardFloat {
+  position: absolute;
+  z-index: 3;
+  width: clamp(172px, 18vw, 220px);
+  aspect-ratio: .77;
+  perspective: 1200px;
+  will-change: transform;
+}
+
+.floatDrake {
+  top: 7%;
+  left: 4%;
+  animation: drift-left 18s ease-in-out 0s infinite;
+}
+
+.floatMehmed {
+  top: 8%;
+  right: 4%;
+  animation: drift-right 18s ease-in-out 0s infinite;
+}
+
+.floatKhizr {
+  bottom: 7%;
+  left: 4%;
+  animation: drift-bottom-left 21s ease-in-out 0s infinite;
+}
+
+.floatOruc {
+  right: 4%;
+  bottom: 7%;
+  animation: drift-bottom-right 21s ease-in-out 0s infinite;
+}
+
+.cardFloat:hover,
+.cardFloat:focus-within {
+  z-index: 6;
+  animation-play-state: paused;
+}
+
+.flipButton {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.flipButton:focus-visible {
+  outline: 2px solid #f1dfaa;
+  outline-offset: 5px;
+}
+
+.cardInner {
+  position: absolute;
+  inset: 0;
+  display: block;
+  transform-style: preserve-3d;
+  transition: transform .78s cubic-bezier(.2, .78, .19, 1);
+}
+
+.isFlipped {
+  transform: rotateY(180deg);
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  overflow: hidden;
+  flex-direction: column;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border: 1px solid rgba(241, 223, 170, .78);
+  box-shadow: 0 16px 34px rgba(0, 0, 0, .42), 0 0 0 5px rgba(11, 19, 26, .54), 0 0 0 6px rgba(212, 175, 55, .28);
+}
+
+.front {
+  justify-content: flex-end;
+  background: #1b2222;
+}
+
+.front::before,
+.back::before {
+  position: absolute;
+  z-index: 2;
+  inset: 7px;
+  border: 1px solid rgba(241, 223, 170, .3);
+  content: "";
+  pointer-events: none;
+}
+
+.portrait {
+  object-fit: cover;
+  object-position: center 31%;
+  transform: scale(1.01);
+  transition: transform .65s ease, filter .65s ease;
+}
+
+.flipButton:hover .portrait {
+  filter: saturate(1.08) brightness(1.04);
+  transform: scale(1.055);
+}
+
+.portraitShade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(8, 14, 17, .06) 35%, rgba(5, 10, 13, .94) 100%);
+}
+
+.cardIndex {
+  position: absolute;
+  top: 17px;
+  left: 17px;
+  z-index: 2;
+  color: #f1dfaa;
+  font: 8px var(--sans);
+  letter-spacing: .16em;
+  text-shadow: 0 2px 7px #000;
+}
+
+.frontLabel {
+  position: relative;
+  z-index: 2;
+  display: block;
+  padding: 42px 17px 17px;
+}
+
+.frontName,
+.frontMeta {
+  display: block;
+}
+
+.frontName {
+  color: #f5e9c5;
+  font: 500 clamp(13px, 1.15vw, 16px)/1.25 var(--serif);
+  text-shadow: 0 2px 8px #000;
+}
+
+.frontMeta {
+  margin-top: 7px;
+  color: #ddc879;
+  font-size: 8px;
+  letter-spacing: .1em;
+  text-shadow: 0 2px 7px #000;
+}
+
+.back {
+  justify-content: center;
+  padding: 23px 19px;
+  color: #17212a;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(255, 255, 255, .58), transparent 47%),
+    linear-gradient(150deg, #f0e5cd, #d8c79f 100%);
+  transform: rotateY(180deg);
+  text-align: left;
+}
+
+.back::before {
+  border-color: rgba(116, 86, 39, .32);
+}
+
+.backKicker,
+.backName,
+.backEra,
+.backCopy,
+.backAction {
+  position: relative;
+  z-index: 3;
+  display: block;
+}
+
+.backKicker {
+  margin-bottom: 13px;
+  color: #795f2a;
+  font: 8px var(--sans);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.backName {
+  color: #1a2227;
+  font: 600 clamp(14px, 1.2vw, 17px)/1.3 var(--serif);
+}
+
+.backEra {
+  margin-top: 5px;
+  color: #786b4f;
+  font: 10px var(--sans);
+}
+
+.backCopy {
+  margin-top: 17px;
+  color: #293237;
+  font: 12px/1.72 var(--sans);
+}
+
+.backAction {
+  margin-top: auto;
+  padding-top: 14px;
+  color: #79612e;
+  font: 7px var(--sans);
+  letter-spacing: .13em;
+}
+
+@keyframes drift-left {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-3deg); }
+  18% { transform: translate3d(12px, -17px, 0) rotate(-1deg); }
+  39% { transform: translate3d(8vw, 11px, 0) rotate(1deg); }
+  46% { transform: translate3d(24vw, 26px, 0) rotate(4deg); }
+  49% { transform: translate3d(22vw, 18px, 0) rotate(0deg); }
+  53% { transform: translate3d(15vw, 2px, 0) rotate(-2deg); }
+  73% { transform: translate3d(-8px, 16px, 0) rotate(-4deg); }
+}
+
+@keyframes drift-right {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(3deg); }
+  18% { transform: translate3d(-12px, -14px, 0) rotate(1deg); }
+  39% { transform: translate3d(-8vw, 13px, 0) rotate(-1deg); }
+  46% { transform: translate3d(-30vw, 27px, 0) rotate(-4deg); }
+  49% { transform: translate3d(-28vw, 18px, 0) rotate(0deg); }
+  53% { transform: translate3d(-18vw, 3px, 0) rotate(2deg); }
+  73% { transform: translate3d(8px, 14px, 0) rotate(4deg); }
+}
+
+@keyframes drift-bottom-left {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-3deg); }
+  18% { transform: translate3d(10px, -15px, 0) rotate(-1deg); }
+  39% { transform: translate3d(4vw, 10px, 0) rotate(1deg); }
+  46% { transform: translate3d(12vw, 17px, 0) rotate(3deg); }
+  49% { transform: translate3d(11vw, 9px, 0) rotate(0deg); }
+  53% { transform: translate3d(7vw, 0, 0) rotate(-2deg); }
+  73% { transform: translate3d(-7px, 14px, 0) rotate(-4deg); }
+}
+
+@keyframes drift-bottom-right {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(3deg); }
+  18% { transform: translate3d(-10px, -13px, 0) rotate(1deg); }
+  39% { transform: translate3d(-4vw, 11px, 0) rotate(-1deg); }
+  46% { transform: translate3d(-12vw, 18px, 0) rotate(-3deg); }
+  49% { transform: translate3d(-11vw, 9px, 0) rotate(0deg); }
+  53% { transform: translate3d(-7vw, 1px, 0) rotate(2deg); }
+  73% { transform: translate3d(7px, 13px, 0) rotate(4deg); }
+}
+
+@keyframes hind-swell {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-1deg); }
+  50% { transform: translate3d(14px, -16px, 0) rotate(1deg); }
+}
+
+@keyframes galley-run {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(1deg); }
+  34% { transform: translate3d(21px, -10px, 0) rotate(-1deg); }
+  67% { transform: translate3d(-17px, -19px, 0) rotate(1.5deg); }
+}
+
+@media (max-width: 900px) and (min-width: 721px) {
+  .stage { min-height: 690px; }
+  .cardFloat { width: clamp(164px, 19vw, 190px); }
+  .goldenHind { left: 34%; top: 31%; }
+  .ottomanGalley { left: 30%; bottom: 18%; }
+  .back { padding: 20px 16px; }
+  .backCopy { font-size: 11px; line-height: 1.6; }
+}
+
+@media (max-width: 720px) {
+  .sceneGuide { align-items: flex-start; flex-direction: column; gap: 6px; }
+  .sceneHint { text-align: left; }
+  .stage { min-height: 940px; }
+  .cardFloat { width: min(43vw, 190px); }
+  .floatDrake { top: 5%; left: 3%; }
+  .floatMehmed { top: 5%; right: 3%; }
+  .floatKhizr { top: 51%; bottom: auto; left: 3%; }
+  .floatOruc { top: 51%; right: 3%; bottom: auto; }
+  .floatKhizr { animation-name: drift-left; }
+  .floatOruc { animation-name: drift-right; }
+  .goldenHind { top: 29%; left: 29%; width: 43%; animation-name: hind-swell; }
+  .ottomanGalley { top: 79%; right: 16%; bottom: auto; left: 16%; width: 68%; animation-name: galley-run; }
+  .frontLabel { padding: 35px 12px 13px; }
+  .frontName { font-size: 12px; }
+  .frontMeta { font-size: 7px; }
+  .back { padding: 17px 13px; }
+  .backKicker { margin-bottom: 9px; font-size: 7px; }
+  .backName { font-size: 13px; }
+  .backCopy { margin-top: 12px; font-size: 10px; line-height: 1.55; }
+  .backAction { padding-top: 9px; font-size: 6px; }
+  .stageCoordinates { right: 12px; bottom: 10px; font-size: 7px; }
+  @keyframes drift-left {
+    0%, 100% { transform: translate3d(0, 0, 0) rotate(-2deg); }
+    44% { transform: translate3d(3vw, 9px, 0) rotate(1deg); }
+    49% { transform: translate3d(4vw, 4px, 0) rotate(0deg); }
+    54% { transform: translate3d(1vw, -3px, 0) rotate(-1deg); }
+  }
+  @keyframes drift-right {
+    0%, 100% { transform: translate3d(0, 0, 0) rotate(2deg); }
+    44% { transform: translate3d(-3vw, 9px, 0) rotate(-1deg); }
+    49% { transform: translate3d(-4vw, 4px, 0) rotate(0deg); }
+    54% { transform: translate3d(-1vw, -3px, 0) rotate(1deg); }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cardFloat,
+  .ship { animation: none !important; }
+  .cardInner,
+  .portrait { transition-duration: .01ms; }
+}
