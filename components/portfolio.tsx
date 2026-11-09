@@ -4,19 +4,16 @@ import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { SiteFooter } from "@/components/site-footer";
 import { HallOfFameScene } from "@/components/hall-of-fame-scene";
+import { SocietiesExperience } from "@/components/societies-experience";
 import {
   credentials,
   drakeNarrative,
-  footballMilestones,
   locations,
   paperSlug,
   papers,
   paperCategories,
   profile,
   serviceOffers,
-  reconHighlights,
-  reconLoadout,
-  societies,
   type Paper,
   type ViewId
 } from "@/lib/content";
@@ -307,11 +304,8 @@ export function Portfolio({ initialView = "home" }: { initialView?: ViewId }) {
         {selected && <div className="modal-backdrop" role="presentation" onClick={() => setSelectedPlace(null)}><article className="place-modal" role="dialog" aria-modal="true" aria-label={`${selected.city}, ${selected.country} conference note`} onClick={(event) => event.stopPropagation()}><button className="modal-close" onClick={() => setSelectedPlace(null)} aria-label="Close">×</button><p className="eyebrow">{selected.city.toUpperCase()} · {selected.country.toUpperCase()}</p><h2>{selected.city}<em>, {selected.country}</em></h2><p className="place-role">{selected.role}</p><h3>Contribution</h3><p>{selected.contribution}</p><h3>Diplomatic focus</h3><p>{selected.context}</p></article></div>}
       </section>}
 
-      {active === "societies" && <section className="content-view">
-        <div className="section-heading"><div><p className="eyebrow"><span className="eyebrow-line"/> PEOPLE · PRACTICE · PLAY</p><h1>The societies <em>that shape us.</em></h1></div><p className="section-intro">Different arenas. The same instinct to build, compete, and show up for the team.</p></div>
-        <div className="society-grid">{societies.map((item, index) => <article className={`society-card society-${item.id}`} key={item.id}><div className="card-topline"><span>{item.eyebrow}</span><span>0{index + 1} / 03</span></div><div className="society-emblem">{item.id === "programming" ? <Icon name="compass"/> : item.id === "esports" ? <span>✳</span> : <span>◈</span>}</div><p className="eyebrow">{item.accent}</p><h2>{item.title}</h2><p className="card-copy">{item.text}</p><div className="tag-row">{item.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>{item.href && <a className="text-link" href={item.href} target="_blank" rel="noreferrer">{item.label}<Icon name="arrow"/></a>}</article>)}</div>
-        <section className="milestone-panel" aria-labelledby="football-milestones-title"><div className="panel-heading"><p className="eyebrow">FOOTBALL · CLUB & INTERNATIONAL OPPORTUNITIES</p><h2 id="football-milestones-title">A record of <em>opportunity.</em></h2></div><ul className="milestone-list">{footballMilestones.map((milestone) => <li key={milestone}><span className="milestone-mark">✦</span><span>{milestone}</span></li>)}</ul></section>
-        <section className="loadout-panel" aria-labelledby="recon-loadout-title"><div className="loadout-heading"><div><p className="eyebrow">ESPORTS · PRECISION MARKSMANSHIP</p><h2 id="recon-loadout-title">VS Recon <em>loadout.</em></h2></div><p>One shot, one kill: a long-range build tuned for decisive aim, fast follow-up handling, and high bullet velocity.</p></div><div className="loadout-list">{reconLoadout.map((part, index) => <article className="loadout-item" key={part.slot}><span className="loadout-index">0{index + 1}</span><div><span className="loadout-slot">{part.slot}</span><h3>{part.name}</h3><p>{part.effect}</p></div></article>)}</div><div className="loadout-highlights"><span>BUILD HIGHLIGHTS</span>{reconHighlights.map((highlight) => <b key={highlight}>{highlight}</b>)}</div></section>
+      {active === "societies" && <section className="content-view societies-view">
+        <SocietiesExperience/>
       </section>}
 
       {active === "legal" && <section className="content-view">

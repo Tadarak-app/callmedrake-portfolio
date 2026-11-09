@@ -1,0 +1,262 @@
+"use client";
+
+import { useEffect, useMemo, useRef, useState } from "react";
+import { footballMilestones, reconHighlights, reconLoadout, societies } from "@/lib/content";
+
+type Project = {
+  id: string;
+  name: string;
+  slug: string;
+  domain: string;
+  href: string;
+  description: string;
+  previewImage: string;
+};
+
+type FootballImage = {
+  id: string;
+  name: string;
+  label: string;
+  image: string;
+  alt: string;
+};
+
+const projects: Project[] = [
+  { id: "tadarak", name: "Tadarak", slug: "tadarak", domain: "tadarak-app.vercel.app", href: "https://tadarak-app.vercel.app", description: "Modern Qadha prayer tracker", previewImage: "/societies/project-tadarak.webp" },
+  { id: "faiconomics", name: "Faiconomics.edu", slug: "faiconomics", domain: "faiconomics.vercel.app", href: "https://faiconomics.vercel.app", description: "Cambridge and Edexcel economics mentorship", previewImage: "/societies/project-faiconomics.webp" },
+  { id: "penzo-lovat", name: "Penzo Mart", slug: "penzo-lovat", domain: "penzo-lovat.vercel.app", href: "https://penzo-lovat.vercel.app", description: "Neighbourhood grocery storefront and delivery", previewImage: "/societies/project-penzo-mart.webp" }
+];
+
+const footballImages: FootballImage[] = [
+  { id: "potm", name: "Player of the Month", label: "MONTHLY HONOUR", image: "/societies/football-potm.webp", alt: "SA Gardens FC Player of the Month graphic for Zohaib" },
+  { id: "best-player", name: "Best Player", label: "PLAYER RECOGNITION", image: "/societies/football-best-player.webp", alt: "SA Gardens FC Best Player recognition graphic for Zohaib" }
+];
+
+const teamImages: FootballImage[] = [
+  { id: "club-team", name: "SA Gardens FC · squad", label: "CLUB · TEAM PHOTO", image: "/societies/football-team.webp", alt: "Zohaib with teammates at a SA Gardens FC team event" },
+  { id: "winning-team", name: "SA Gardens FC · winning team", label: "CLUB · WINNING TEAM", image: "/societies/football-winning-team.webp", alt: "SA Gardens FC winning team graphic featuring Zohaib and teammates" }
+];
+
+const tacticalImageAvailable = false;
+const rifleImageAvailable = false;
+
+function Arrow() {
+  return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>;
+}
+
+function ProjectTerminal() {
+  const [selectedId, setSelectedId] = useState(projects[0].id);
+  const project = projects.find((item) => item.id === selectedId) ?? projects[0];
+  const log = useMemo(() => [
+    `drake@field-kit:~/projects/${project.slug} $ connect --target ${project.domain}`,
+    "[route] matching supplied live-project address",
+    `[host] ${project.domain}`,
+    `[surface] ${project.description}`,
+    "[source] repository manifest is not mirrored in this portfolio",
+    "[action] external project link armed"
+  ].join("\n"), [project]);
+  const [typedLog, setTypedLog] = useState("");
+
+  useEffect(() => {
+    setTypedLog("");
+    let cursor = 0;
+    const timer = window.setInterval(() => {
+      cursor += 1;
+      setTypedLog(log.slice(0, cursor));
+      if (cursor >= log.length) window.clearInterval(timer);
+    }, 13);
+    return () => window.clearInterval(timer);
+  }, [log]);
+
+  return <section className="society-module build-module" aria-labelledby="build-title">
+    <div className="module-heading">
+      <div><p className="hud-kicker"><span/> 01 / BUILD · PROJECT DIRECTORY</p><h2 id="build-title">Programming <em>society.</em></h2></div>
+      <p>Three live builds. Select a directory to inspect its route, then open the deployed project.</p>
+    </div>
+    <div className="ide-frame">
+      <aside className="ide-sidebar" aria-label="Programming project directory">
+        <div className="ide-sidebar-top"><span>EXPLORER</span><span>03 TARGETS</span></div>
+        <p className="ide-folder">⌄ &nbsp; /root/projects</p>
+        <div className="project-tree">
+          {projects.map((item, index) => <button key={item.id} type="button" className={`project-tree-item ${item.id === project.id ? "is-selected" : ""}`} aria-pressed={item.id === project.id} onClick={() => setSelectedId(item.id)}>
+            <span className="tree-index">0{index + 1}</span><span className="tree-name">{item.slug}<small>{item.domain}</small></span><span className="tree-caret">›</span>
+          </button>)}
+        </div>
+        <div className="ide-sidebar-foot"><i/> CONNECTION READY <span>HTTPS</span></div>
+      </aside>
+      <div className="ide-main">
+        <div className="ide-tabs"><span><i/> {project.slug} / deploy.log</span><span>READ ONLY</span></div>
+        <div className="terminal-window" aria-label={`Connection log for ${project.name}`}>
+          <div className="terminal-bar"><span>FIELD TERMINAL <b>·</b> SESSION 01</span><span className="terminal-live"><i/> LIVE LINK</span></div>
+          <pre aria-hidden="true"><code>{typedLog}<span className="terminal-caret"/></code></pre>
+          <p className="terminal-note" role="status">Selected target: <b>{project.name}</b>. The portfolio links to the live deployment; project source details are not assumed.</p>
+        </div>
+        <div className="project-preview">
+          <div className="preview-screenshot"><img src={project.previewImage} alt={`Live homepage preview of ${project.name}`} loading="lazy"/></div>
+          <div className="preview-copy"><span>DEPLOYED PROJECT · {project.id.toUpperCase()}</span><h3>{project.name}</h3><p>{project.description}</p><p className="preview-domain">{project.domain}</p></div>
+          <a className="preview-open" href={project.href} target="_blank" rel="noopener noreferrer" aria-label={`Open ${project.name} in a new tab`}>OPEN LIVE <Arrow/></a>
+        </div>
+      </div>
+    </div>
+  </section>;
+}
+
+function FootballBoard() {
+  const [activeAward, setActiveAward] = useState(footballImages[0].id);
+  const [expandedTeam, setExpandedTeam] = useState(teamImages[0].id);
+  const activeAwardImage = footballImages.find((image) => image.id === activeAward) ?? footballImages[0];
+
+  return <section className="society-module football-module" aria-labelledby="football-title">
+    <div className="module-heading">
+      <div><p className="hud-kicker"><span/> 02 / PLAY · SCOUTING BOARD</p><h2 id="football-title">Football <em>in formation.</em></h2></div>
+      <p>Club milestones, team moments, and player recognition from SA Gardens FC.</p>
+    </div>
+    <div className="football-board">
+      <div className="pitch-panel">
+        <div className="pitch-topline"><span>SA GARDENS FC · MATCH ANALYSIS</span><span>BURKI / PK</span></div>
+        <div className="pitch" role="group" aria-label="Football recognition markers">
+          <div className="pitch-half-line"/><div className="pitch-center-circle"/><div className="pitch-box pitch-box-top"/><div className="pitch-box pitch-box-bottom"/>
+          <svg className="passing-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M18 70 C35 58 40 48 52 42 S72 30 82 27"/><path d="M52 42 C61 49 66 59 73 72"/></svg>
+          <button className={`pitch-node node-potm ${activeAward === "potm" ? "is-active" : ""}`} type="button" onClick={() => setActiveAward("potm")} aria-pressed={activeAward === "potm"}><span>01</span><b>POTM</b></button>
+          <button className={`pitch-node node-best ${activeAward === "best-player" ? "is-active" : ""}`} type="button" onClick={() => setActiveAward("best-player")} aria-pressed={activeAward === "best-player"}><span>02</span><b>BEST PLAYER</b></button>
+          <button className="pitch-node node-team" type="button" onClick={() => setExpandedTeam(teamImages[1].id)}><span>03</span><b>TEAM</b></button>
+          <div className="pitch-trophy" aria-hidden="true">✦</div>
+        </div>
+        <div className="pitch-legend"><span><i/> RECOGNITION MARKER</span><span>SELECT A NODE TO REVIEW</span></div>
+      </div>
+      <article className="award-display" aria-live="polite">
+        <div className="award-display-head"><span>{activeAwardImage.label}</span><span>SA GARDENS FC</span></div>
+        <button type="button" className="award-image-button" onClick={() => setActiveAward(activeAward === "potm" ? "best-player" : "potm")} aria-label={`Switch recognition image from ${activeAwardImage.name}`}>
+          <img src={activeAwardImage.image} alt={activeAwardImage.alt} loading="lazy"/>
+          <span className="award-image-scan" aria-hidden="true"/>
+        </button>
+        <div className="award-display-foot"><div><span>RECOGNITION FILE</span><h3>{activeAwardImage.name}</h3></div><span>0{footballImages.findIndex((image) => image.id === activeAwardImage.id) + 1} / 02</span></div>
+      </article>
+    </div>
+    <div className="team-accordion" aria-label="Football team photo gallery">
+      <div className="team-accordion-heading"><span>THE SQUAD · CLUB PHOTO FILES</span><span>FOCUS OR SELECT TO EXPAND</span></div>
+      <div className="team-photo-list">
+        {teamImages.map((image, index) => <button type="button" key={image.id} className={`team-photo-card ${expandedTeam === image.id ? "is-expanded" : ""}`} aria-pressed={expandedTeam === image.id} onMouseEnter={() => setExpandedTeam(image.id)} onFocus={() => setExpandedTeam(image.id)} onClick={() => setExpandedTeam(image.id)}>
+          <img src={image.image} alt={image.alt} loading="lazy"/>
+          <span className="team-photo-shade"/>
+          <span className="team-photo-meta"><small>0{index + 1} · {image.label}</small><b>{image.name}</b></span>
+          <span className="team-photo-expand" aria-hidden="true">↗</span>
+        </button>)}
+      </div>
+    </div>
+  </section>;
+}
+
+function OpportunityHorizon() {
+  const railRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const rail = railRef.current;
+    if (!rail) return;
+    const cards = rail.querySelectorAll<HTMLElement>(".opportunity-card");
+    if (!("IntersectionObserver" in window)) {
+      cards.forEach((card) => card.classList.add("is-visible"));
+      return;
+    }
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.14 });
+    cards.forEach((card) => observer.observe(card));
+    return () => observer.disconnect();
+  }, []);
+
+  return <section className="society-module opportunity-module" aria-labelledby="opportunity-title">
+    <div className="module-heading">
+      <div><p className="hud-kicker"><span/> 03 / PROGRESS · OPPORTUNITY HORIZON</p><h2 id="opportunity-title">A record of <em>opportunity.</em></h2></div>
+      <p>Four markers on the sporting course so far. Scroll naturally; each milestone comes into focus as it enters view.</p>
+    </div>
+    <div className="opportunity-rail" ref={railRef}>
+      {footballMilestones.map((milestone, index) => <article className="opportunity-card" key={milestone}>
+        <div className="opportunity-orbit"><span>0{index + 1}</span><i/></div>
+        <div className="opportunity-copy"><span>FIELD NOTE · {String(index + 1).padStart(2, "0")}</span><p>{milestone}</p></div>
+        <span className="opportunity-forward" aria-hidden="true">↗</span>
+      </article>)}
+    </div>
+  </section>;
+}
+
+function LoadoutBench({ onOpenTactical }: { onOpenTactical: () => void }) {
+  const [activePart, setActivePart] = useState(0);
+  const part = reconLoadout[activePart];
+
+  return <section className="society-module loadout-module" aria-labelledby="loadout-title">
+    <div className="module-heading">
+      <div><p className="hud-kicker"><span/> 04 / COMPETE · VS RECON LOADOUT</p><h2 id="loadout-title">The customization <em>bench.</em></h2></div>
+      <p>Precision equipment notes for the existing 7.62 NATO build. Asset slots are ready for the screenshot and rifle image you’ll send later.</p>
+    </div>
+    <div className="loadout-workbench">
+      <div className="weapon-stage">
+        <div className="weapon-stage-grid" aria-hidden="true"/>
+        <div className="weapon-ring weapon-ring-one" aria-hidden="true"/><div className="weapon-ring weapon-ring-two" aria-hidden="true"/>
+        {rifleImageAvailable ? <img className="weapon-render" src="/societies/vs-recon-rifle.png" alt="VS Recon rifle build"/> : <div className="weapon-pending"><span className="pending-crosshair" aria-hidden="true">⌖</span><small>VISUAL ASSET SLOT</small><b>RIFLE CUTOUT<br/>AWAITING UPLOAD</b><span>TRANSPARENT PNG PREFERRED</span></div>}
+        <div className="weapon-stage-corner weapon-corner-top">VS RECON / 7.62 NATO</div><div className="weapon-stage-corner weapon-corner-bottom">BLUEPRINT BAY · 01</div>
+        <div className="weapon-stage-scan" aria-hidden="true"/>
+      </div>
+      <div className="attachment-console">
+        <div className="attachment-console-head"><span>ATTACHMENT CONFIGURATION</span><span>05 PARTS</span></div>
+        <div className="attachment-list" role="tablist" aria-label="VS Recon loadout parts">
+          {reconLoadout.map((attachment, index) => <button className={`attachment-option ${activePart === index ? "is-active" : ""}`} key={attachment.slot} type="button" role="tab" aria-selected={activePart === index} onClick={() => setActivePart(index)}>
+            <span className="attachment-index">0{index + 1}</span><span className="attachment-copy"><small>{attachment.slot}</small><b>{attachment.name}</b></span><span className="attachment-arrow">›</span>
+          </button>)}
+        </div>
+        <div className="attachment-detail" role="tabpanel"><span>SELECTED COMPONENT · {part.slot.toUpperCase()}</span><h3>{part.name}</h3><p>{part.effect}</p></div>
+        <div className="loadout-highlights"><span>BUILD HIGHLIGHTS</span>{reconHighlights.map((highlight) => <b key={highlight}>{highlight}</b>)}</div>
+      </div>
+    </div>
+    <div className="tactical-access-row"><div><span>SEALED RECORD · ESPORTS</span><p>Unlock the high-kill capture when its image is added.</p></div><button type="button" className="tactical-access-button" onClick={onOpenTactical}>[ ACCESS_TACTICAL_DATA ] <Arrow/></button></div>
+  </section>;
+}
+
+function TacticalDialog({ open, onClose }: { open: boolean; onClose: () => void }) {
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (event: KeyboardEvent) => { if (event.key === "Escape") onClose(); };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open, onClose]);
+  if (!open) return null;
+
+  return <div className="tactical-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
+    <section className="tactical-dialog" role="dialog" aria-modal="true" aria-labelledby="tactical-dialog-title">
+      <button type="button" className="tactical-close" aria-label="Close tactical file" onClick={onClose}>×</button>
+      <p className="tactical-alert"><i/> CRITICAL PERFORMANCE DETECTED</p>
+      <h2 id="tactical-dialog-title">Tactical data <em>sealed.</em></h2>
+      {tacticalImageAvailable ? <img className="tactical-screenshot" src="/societies/highest-kills.webp" alt="Highest-kills gaming screenshot"/> : <div className="tactical-image-pending"><span>IMAGE SLOT · 01</span><b>HIGH-KILL SCREENSHOT<br/>AWAITING UPLOAD</b><small>The reveal animation is ready; your capture will complete this file.</small></div>}
+      <button type="button" className="tactical-dismiss" onClick={onClose}>CLOSE FILE <span>ESC</span></button>
+    </section>
+  </div>;
+}
+
+export function SocietiesExperience() {
+  const [tacticalOpen, setTacticalOpen] = useState(false);
+  const onCloseTactical = () => setTacticalOpen(false);
+
+  return <div className="societies-command" onPointerMove={(event) => {
+    if (event.pointerType === "touch") return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    event.currentTarget.style.setProperty("--pointer-x", `${((event.clientX - rect.left) / rect.width) * 100}%`);
+    event.currentTarget.style.setProperty("--pointer-y", `${((event.clientY - rect.top) / rect.height) * 100}%`);
+  }} onPointerLeave={(event) => {
+    event.currentTarget.style.setProperty("--pointer-x", "50%");
+    event.currentTarget.style.setProperty("--pointer-y", "15%");
+  }}>
+    <div className="societies-ambient-grid" aria-hidden="true"/><div className="societies-scanlines" aria-hidden="true"/>
+    <div className="section-heading societies-heading"><div><p className="eyebrow"><span className="eyebrow-line"/> PEOPLE · PRACTICE · PLAY</p><h1>The societies <em>that shape us.</em></h1></div><p className="section-intro">Different arenas. The same instinct to build, compete, and show up for the team.</p></div>
+    <div className="societies-status-strip"><span><i/> FIELD SYSTEM ONLINE</span><span>LAHORE · PAKISTAN</span><span>03 ARENAS / 01 COURSE</span></div>
+    <div className="society-grid society-overview">{societies.map((item, index) => <article className={`society-card society-${item.id}`} key={item.id}><div className="card-topline"><span>{item.eyebrow}</span><span>0{index + 1} / 03</span></div><div className="society-emblem">{item.id === "programming" ? <span>⌘</span> : item.id === "esports" ? <span>✳</span> : <span>◈</span>}</div><p className="eyebrow">{item.accent}</p><h2>{item.title}</h2><p className="card-copy">{item.text}</p><div className="tag-row">{item.tags.map((tag) => <span key={tag}>{tag}</span>)}</div></article>)}</div>
+    <ProjectTerminal/>
+    <FootballBoard/>
+    <OpportunityHorizon/>
+    <LoadoutBench onOpenTactical={() => setTacticalOpen(true)}/>
+    <TacticalDialog open={tacticalOpen} onClose={onCloseTactical}/>
+  </div>;
+}
