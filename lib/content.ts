@@ -57,52 +57,58 @@ export const serviceOffers = [
   }
 ] as const;
 
-// City-centre WGS84 coordinates. The hand-drawn map artwork is calibrated separately.
+// City-centre WGS84 coordinates. HMUN Online uses Harvard Yard only as an institutional reference point.
 export const locations = [
   {
-    id: "bonn", city: "Bonn", country: "Germany", coordinates: [50.7374, 7.0982] as [number, number],
+    id: "bonn", city: "Bonn", country: "Germany", coordinates: [50.735262, 7.102463] as [number, number],
     role: "Secretary-General & Patron · MMUNS 2026",
     contribution: "Directed summit planning, Secretariat operations, committee management, and delegate affairs for MMUNS 2026.",
     context: "The summit created a structured space for delegates to practice multilateral diplomacy through careful preparation, clear operations, and purposeful committee work.", featured: true
   },
   {
-    id: "new-york", city: "New York City", country: "United States", coordinates: [40.7128, -74.0060] as [number, number],
+    id: "new-york", city: "New York City", country: "United States", coordinates: [40.712728, -74.006015] as [number, number],
     role: "International conference & seminar engagement · 2025–26",
     contribution: "Conference and seminar participation in New York City forms part of Zohaib’s wider MUN record, grounded in youth policy, structured debate, and cross-border cooperation.",
     context: "His diplomatic practice brings preparation, negotiation, and a youth perspective into international policy conversations."
   },
   {
-    id: "boston", city: "Boston", country: "United States", coordinates: [42.3601, -71.0588] as [number, number],
+    id: "boston", city: "Boston", country: "United States", coordinates: [42.358834, -71.057830] as [number, number],
     role: "International conference & seminar engagement · 2025–26",
     contribution: "Boston is recorded among Zohaib’s conference and seminar stops, extending a practice built around informed debate, coalition-building, and international exchange.",
     context: "The focus is on translating careful research and discussion into clear, practical policy ideas."
   },
   {
-    id: "ankara", city: "Ankara", country: "Türkiye", coordinates: [39.9334, 32.8597] as [number, number],
+    id: "hmun-online-2026", city: "Cambridge · Harvard Yard", country: "United States", coordinates: [42.374090, -71.116716] as [number, number], featured: true,
+    role: "Harvard MUN Online 2026 · virtual participation",
+    contribution: "Participated in Harvard Model United Nations Online 2026 through its virtual conference format. The Cambridge pin marks Harvard Yard as the institutional reference point; it does not indicate an in-person event or visit.",
+    context: "HMUN Online is a remote conference organized in the Harvard MUN program. This map entry records the online conference while using Harvard Yard in Cambridge, Massachusetts only as a geographic reference."
+  },
+  {
+    id: "ankara", city: "Ankara", country: "Türkiye", coordinates: [39.920776, 32.854050] as [number, number],
     role: "International conference & seminar engagement · 2025–26",
     contribution: "Conference activity in Ankara adds a regional perspective to Zohaib’s international MUN experience and ongoing work in youth advocacy.",
     context: "His approach to diplomacy centers respectful negotiation, close listening, and solutions that account for different national perspectives."
   },
   {
-    id: "dubai", city: "Dubai", country: "United Arab Emirates", coordinates: [25.2048, 55.2708] as [number, number],
+    id: "dubai", city: "Dubai", country: "United Arab Emirates", coordinates: [25.194843, 55.278195] as [number, number],
     role: "International conference & seminar engagement · 2025–26",
     contribution: "Dubai is part of Zohaib’s international conference record, strengthening his experience in cross-cultural dialogue and policy-focused exchange.",
     context: "The work connects a youth perspective with the shared questions that bring delegates and institutions into the same room."
   },
   {
-    id: "ajman", city: "Ajman", country: "United Arab Emirates", coordinates: [25.4052, 55.5136] as [number, number],
+    id: "ajman", city: "Ajman", country: "United Arab Emirates", coordinates: [25.406462, 55.555504] as [number, number],
     role: "International conference & seminar engagement · 2025–26",
     contribution: "Participation in conference and seminar activity in Ajman forms part of a broader record of international dialogue and civic engagement.",
     context: "Zohaib’s MUN practice emphasizes clear argument, collaboration across perspectives, and constructive outcomes."
   },
   {
-    id: "yongin", city: "Yongin", country: "South Korea", coordinates: [37.2411, 127.1776] as [number, number],
+    id: "yongin", city: "Yongin", country: "South Korea", coordinates: [37.240574, 127.178557] as [number, number],
     role: "International conference & seminar engagement · 2025–26",
     contribution: "Yongin appears in Zohaib’s conference and seminar record, reflecting a commitment to cross-cultural exchange and international policy learning.",
     context: "Engagement across different settings broadens the perspectives he brings to debate, research, and youth-led initiatives."
   },
   {
-    id: "berlin", city: "Berlin", country: "Germany", coordinates: [52.5200, 13.4050] as [number, number],
+    id: "berlin", city: "Berlin", country: "Germany", coordinates: [52.517389, 13.395131] as [number, number],
     role: "International conference & seminar engagement · 2025–26",
     contribution: "Berlin is one of the international conference and seminar locations in Zohaib’s 2025–26 record, complementing his wider work in diplomacy and youth advocacy.",
     context: "His contribution is rooted in researched positions, purposeful debate, and the search for common ground."
@@ -114,13 +120,13 @@ export const locations = [
     context: "Local experience keeps international dialogue connected to the everyday realities of communities and young people.", featured: true
   },
   {
-    id: "london", city: "London", country: "United Kingdom", coordinates: [51.5074, -0.1278] as [number, number],
+    id: "london", city: "London", country: "United Kingdom", coordinates: [51.507446, -0.127765] as [number, number],
     role: "International conference & seminar engagement · 2025–26",
     contribution: "London is recorded among Zohaib’s conference and seminar stops, extending his experience in formal debate and international exchange.",
     context: "He approaches diplomacy as a practice of preparation, listening, and building workable agreement across perspectives."
   },
   {
-    id: "maastricht", city: "Maastricht", country: "Netherlands", coordinates: [50.8514, 5.6910] as [number, number],
+    id: "maastricht", city: "Maastricht", country: "Netherlands", coordinates: [50.851244, 5.690977] as [number, number],
     role: "International conference & seminar engagement · 2025–26",
     contribution: "Conference and seminar activity in Maastricht is part of Zohaib’s wider international record and policy-learning journey.",
     context: "Each MUN experience strengthens a research-led approach to negotiation, public service, and constructive multilateral dialogue."

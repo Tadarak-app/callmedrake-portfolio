@@ -2,7 +2,9 @@
 
 import { FormEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
+import { createPortal } from "react-dom";
 import { SiteFooter } from "@/components/site-footer";
 import { HallOfFameScene } from "@/components/hall-of-fame-scene";
 import { SocietiesExperience } from "@/components/societies-experience";
@@ -59,42 +61,35 @@ function Icon({ name }: { name: string }) {
   return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19c5-8 11-8 16 0M6 14c4-5 8-5 12 0M9 9c2-2 4-2 6 0"/><circle cx="12" cy="5" r="1"/></svg>;
 }
 
-function CoordinatesMap({ onSelect }: { onSelect: (id: string) => void }) {
-  const point = (lat: number, lon: number) => ({
-    x: ((lon + 180) / 360) * 900,
-    y: 56 + ((82 - lat) / 140) * 360
-  });
+const CoordinatesMap = dynamic(
+  () => import("@/components/coordinates-map").then((module) => module.CoordinatesMap),
+  {
+    ssr: false,
+    loading: () => <div className="map-frame map-frame-loading">
+      <div className="map-topline"><span>WORLD MAP · OPENSTREETMAP</span><span className="map-live">LOADING</span></div>
+      <div className="map-loading" role="status">Loading the real-world conference map…</div>
+    </div>
+  }
+);
 
-  return <div className="map-frame">
-    <div className="map-topline"><span>INTERNATIONAL CONFERENCE CIRCUIT</span><span className="map-live"><i /> {String(locations.length).padStart(2, "0")} COORDINATES MARKED</span></div>
-    <svg className="world-map" viewBox="0 0 900 416" role="img" aria-label="World map with conference locations">
-      <defs>
-        <pattern id="grid" width="45" height="45" patternUnits="userSpaceOnUse"><path d="M45 0H0V45" fill="none" stroke="#d4af37" strokeOpacity=".07" strokeWidth=".6"/></pattern>
-        <radialGradient id="sea"><stop stopColor="#153040"/><stop offset="1" stopColor="#0c1720"/></radialGradient>
-      </defs>
-      <rect width="900" height="416" fill="url(#sea)"/><rect width="900" height="416" fill="url(#grid)"/>
-      <g fill="#18302f" stroke="#b89638" strokeOpacity=".48" strokeWidth="1.2">
-        <path d="m71 91 38-24 40 4 21 16 41-1 22 20-14 18-31 7-12 24-28 1-9 22-34 3-9-25-22-12-21-25 9-28 18-12zm91 73 30 12 18 29-9 38-23 28-8 45-23 30-13-14 2-41-14-28 14-28-5-37 20-34zm102-92 34-19 47 4 24 21-6 21-38 4-19 17-37-10-22-20zm114 5 41-15 65 5 39 18 42 1 18 16 49-9 31 20-8 16-51 0-18 14-44-6-21 18-28-5-20-31-34-1-17-23-33 2-24-15zm87 77 31-13 40 12 9 25-16 32-23 14-6 31-29 14-25-29-17-39 15-28zm132-46 24-10 28 13 9 23-20 13-27-10zm-58 138 40-13 36 19 6 22-33 18-34-14z"/>
-        <path d="m695 92 36-18 40 5 26 19-10 17-32 2-23 15-33-9z"/>
-      </g>
-      {/* The base illustration is a decorative chart; these subtle shore extensions align it with the true WGS84 city coordinates. */}
-      <g className="map-shoreline-corrections" fill="#18302f" stroke="#b89638" strokeOpacity=".48" strokeWidth="1.2">
-        <path d="M176 126C196 125 211 131 228 139C243 146 256 153 267 157C276 161 280 166 271 171C262 175 250 171 237 167C219 162 198 160 176 155Z"/>
-        <path d="M505 145C517 140 530 141 542 147C553 153 562 161 571 171L580 183 576 192 565 188 555 177 542 170 529 165 515 160Z"/>
-        <path d="M536 158C550 151 563 155 573 165C582 175 591 188 596 200C599 209 592 219 582 221C570 216 562 206 556 196C549 184 541 171 536 158Z"/>
-        <path d="M620 149C634 152 647 160 655 171C663 182 662 195 653 207C645 199 640 188 633 179C626 170 620 160 620 149Z"/>
-        <path d="M654 118C676 115 698 120 719 130C739 139 755 150 769 160C780 168 786 176 777 181C766 181 759 172 749 165C737 157 724 154 711 148C692 142 677 136 665 129Z"/>
-      </g>
-      <g className="map-lines"><path d="M0 208H900M450 0V416"/><ellipse cx="450" cy="208" rx="310" ry="100"/><ellipse cx="450" cy="208" rx="150" ry="205"/></g>
-      {locations.map((item) => {
-        const p = point(item.coordinates[0], item.coordinates[1]);
-        return <g key={item.id} className="map-pin" role="button" tabIndex={0} aria-label={`Show ${item.city}, ${item.country}`} onClick={() => onSelect(item.id)} onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") onSelect(item.id); }}>
-          <circle className="pin-ring" cx={p.x} cy={p.y} r="13"/><circle className="pin-dot" cx={p.x} cy={p.y} r="4"/><text x={p.x + 13} y={p.y - 10}>{item.city.toUpperCase()}</text>
-        </g>;
-      })}
-    </svg>
-    <div className="map-legend"><span><b className="legend-dot" /> Conference / mission coordinates</span><span>Select a pin to read the conference note</span></div>
-  </div>;
+function PlaceModal({ place, onClose }: { place: (typeof locations)[number]; onClose: () => void }) {
+  if (typeof document === "undefined") return null;
+
+  return createPortal(<div className="modal-backdrop place-detail-backdrop" role="presentation" onClick={onClose}>
+    <article className="place-modal place-modal-fullscreen" role="dialog" aria-modal="true" aria-labelledby="place-detail-title" onClick={(event) => event.stopPropagation()}>
+      <button className="modal-close" type="button" onClick={onClose} aria-label="Close conference details">×</button>
+      <div className="place-card-kicker"><span>CONFERENCE RECORD · {place.country.toUpperCase()}</span><span>{place.id === "hmun-online-2026" ? "ONLINE · HARVARD REFERENCE" : "MUN FIELD NOTE"}</span></div>
+      <p className="eyebrow">{place.city.toUpperCase()} · {place.country.toUpperCase()}</p>
+      <h2 id="place-detail-title">{place.city}<em>, {place.country}</em></h2>
+      {place.id === "hmun-online-2026" && <p className="place-online-note">HARVARD MUN ONLINE 2026 · VIRTUAL CONFERENCE · HARVARD YARD, CAMBRIDGE REFERENCE PIN</p>}
+      <p className="place-role">{place.role}</p>
+      <div className="place-modal-details">
+        <section><h3>Contribution</h3><p>{place.contribution}</p></section>
+        <section><h3>Diplomatic focus</h3><p>{place.context}</p></section>
+      </div>
+      <p className="place-card-footer">Press Escape or click outside the card to return to the map.</p>
+    </article>
+  </div>, document.body);
 }
 
 function Reis() {
@@ -260,7 +255,11 @@ export function Portfolio({ initialView = "home" }: { initialView?: ViewId }) {
               <p>Selected by the Harvard International Relations Council Secretariat for financial aid following review of my submitted documentation and demonstrated financial need.</p>
             </div>
           </a>
-          <div className="hero-actions"><button className="button-gold" type="button" onClick={() => setMapRadarActive(true)}>Map my MUNs <Icon name="arrow"/></button><Link className="button-quiet" href="/contact">Send a message <span>↗</span></Link></div>
+          <div className="hero-actions"><button className="map-cta-button" type="button" onClick={() => setMapRadarActive(true)} aria-label="Explore the interactive map of my 27-plus Model UN conferences">
+            <span className="map-cta-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="12"/><path d="M4 16h24M16 4a18 18 0 0 1 0 24M16 4a18 18 0 0 0 0 24M7.5 8.5c5.7 3.6 11.3 3.6 17 0M7.5 23.5c5.7-3.6 11.3-3.6 17 0"/></svg></span>
+            <span className="map-cta-copy"><strong>Map my MUNs</strong><small>Explore the interactive conference globe</small></span>
+            <span className="map-cta-stat"><b>27+</b><small>MUNs</small><Icon name="arrow"/></span>
+          </button><Link className="button-quiet" href="/contact">Send a message <span>↗</span></Link></div>
           <div className="hero-secondary-actions">
             <Link className="client-cta" href="/services"><Icon name="briefcase"/>Are You a Client??</Link>
             <div className="products-widget" ref={productsWidgetRef}>
@@ -306,10 +305,10 @@ export function Portfolio({ initialView = "home" }: { initialView?: ViewId }) {
       </section>}
 
       {active === "map" && <section className="content-view map-view">
-        <div className="section-heading"><div><p className="eyebrow"><span className="eyebrow-line"/> LOGBOOK · 01</p><h1>Coordinates <em>of experience.</em></h1></div><p className="section-intro">Twenty-seven-plus Model UN conferences, including Harvard MUN Online 2026 (HMUN Wave II), across ten countries and four continents. The map marks recorded locations.</p></div>
+        <div className="section-heading"><div><p className="eyebrow"><span className="eyebrow-line"/> LOGBOOK · 01</p><h1>Coordinates <em>of experience.</em></h1></div><p className="section-intro">Twenty-seven-plus Model UN conferences, including Harvard MUN Online 2026 (HMUN Wave II), across ten countries and four continents. The map shows real city-centre points; HMUN Online is pinned at Harvard Yard only as a Cambridge reference.</p></div>
         <CoordinatesMap onSelect={setSelectedPlace}/>
         <div className="location-list">{locations.map((place, index) => <button key={place.id} className="location-row" onClick={() => setSelectedPlace(place.id)}><span className="row-number">{String(index + 1).padStart(2, "0")}</span><span className="row-city">{place.city}<small>{place.country}</small></span><span className="row-role">{place.role}</span><span className="row-arrow">↗</span></button>)}</div>
-        {selected && <div className="modal-backdrop" role="presentation" onClick={() => setSelectedPlace(null)}><article className="place-modal" role="dialog" aria-modal="true" aria-label={`${selected.city}, ${selected.country} conference note`} onClick={(event) => event.stopPropagation()}><button className="modal-close" onClick={() => setSelectedPlace(null)} aria-label="Close">×</button><p className="eyebrow">{selected.city.toUpperCase()} · {selected.country.toUpperCase()}</p><h2>{selected.city}<em>, {selected.country}</em></h2><p className="place-role">{selected.role}</p><h3>Contribution</h3><p>{selected.contribution}</p><h3>Diplomatic focus</h3><p>{selected.context}</p></article></div>}
+        {selected && <PlaceModal place={selected} onClose={() => setSelectedPlace(null)}/>}
       </section>}
 
       {active === "societies" && <section className="content-view societies-view">

@@ -73,6 +73,7 @@ function LiveCodeCard() {
   }, []);
 
   return <div className="live-code-card">
+    <div className="card-topline"><span>01 / Build</span><span>01 / 03</span></div>
     <h2>Programming</h2>
     <div className="live-code-terminal" aria-label="Python code typing animation">
       <pre aria-hidden="true"><code>{typed}<span className="live-code-cursor"/></code></pre>
@@ -212,17 +213,13 @@ function LifeAtLacas() {
 function BestGoalTrajectory() {
   return <section className="society-module goal-module" aria-labelledby="goal-title">
     <div className="module-heading">
-      <div><p className="hud-kicker"><span/> 04 / PLAY · HEIGHT VS DISTANCE</p><h2 id="goal-title">My Best Goal <em>Ever Recorded.</em></h2></div>
-      <p>A lob over the defender, a mid-air volley at three metres, and the finish into the goal.</p>
+      <div><p className="hud-kicker"><span/> 04 / PLAY · GOAL RECONSTRUCTION</p><h2 id="goal-title">Drake’s <em>Insane Goal.</em></h2></div>
+      <p>My own futsal-goal reconstruction: a lob over the defender, a mid-air volley, and the finish into the goal.</p>
     </div>
     <div className="goal-visuals">
-      <figure className="goal-graph">
-        <figcaption>RICARDINHO’S IMPOSSIBLE FUTSAL GOAL · TRAJECTORY</figcaption>
-        <img src="/societies/best-goal-trajectory.png" alt="Ball-height-versus-distance trajectory graph showing the lob clearing a 1.8-metre defender at 1.5 metres, dropping to a mid-air volley strike at 3.0 metres, then rising into the goal" loading="lazy"/>
-      </figure>
       <figure className="goal-pitch-figure">
-        <figcaption>FIELD RECONSTRUCTION · SIDE VIEW</figcaption>
-        <svg className="goal-pitch" viewBox="0 0 760 300" role="img" aria-label="Futsal pitch side view: the ball rises over a 1.8 metre defender at 1.5 metres, drops to a mid-air volley at 3 metres, and travels into the goal">
+        <figcaption>DRAKE’S INSANE GOAL · FIELD RECONSTRUCTION</figcaption>
+        <svg className="goal-pitch" viewBox="0 0 760 300" role="img" aria-label="Drake’s futsal goal reconstruction: a lob clears the defender, drops to a mid-air volley, then travels into the goal">
           <defs>
             <linearGradient id="goalField" x1="0" x2="1"><stop stopColor="#12392f"/><stop offset="1" stopColor="#0a241f"/></linearGradient>
             <linearGradient id="goalPath" x1="0" x2="1"><stop stopColor="#f0d788"/><stop offset="1" stopColor="#df825f"/></linearGradient>
