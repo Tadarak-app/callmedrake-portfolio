@@ -1,4 +1,4 @@
-import { HOME_DESCRIPTION, SITE_NAME, SITE_URL, SOCIAL_SAME_AS } from "@/lib/seo";
+import { HOME_DESCRIPTION, PERSON_IMAGE_URL, SITE_NAME, SITE_URL, SOCIAL_SAME_AS } from "@/lib/seo";
 
 type Props = {
   path: string;
@@ -26,7 +26,7 @@ export function StructuredData({ path, title, description, article }: Props) {
       name: "Zohaib Qaiser",
       alternateName: ["Drake Qaiser", "Drake", "Call Me Drake", "Zohaib ‘Drake’ Qaiser"],
       url: SITE_URL,
-      image: `${SITE_URL}/zohaib-matchday.webp`,
+      image: PERSON_IMAGE_URL,
       jobTitle: "Independent Software Developer & International Policy Researcher",
       description: "Zohaib Qaiser is a Lahore-based independent software developer and international policy researcher. Also known as Drake Qaiser, Drake, Call Me Drake, and Zohaib ‘Drake’ Qaiser, he is the founder and CEO of Tadarak, owner of Vista Royal, and an active Model United Nations participant.",
       homeLocation: {
@@ -43,6 +43,15 @@ export function StructuredData({ path, title, description, article }: Props) {
       url: pageUrl,
       name: title,
       description,
+      ...(path === "/about" ? {
+        primaryImageOfPage: {
+          "@type": "ImageObject",
+          "@id": `${pageUrl}#primaryimage`,
+          url: PERSON_IMAGE_URL,
+          contentUrl: PERSON_IMAGE_URL,
+          caption: "Zohaib Qaiser, also known as Drake Qaiser, at SA Gardens FC"
+        }
+      } : {}),
       inLanguage: "en",
       isPartOf: { "@id": `${SITE_URL}/#website` },
       mainEntity: { "@id": personId }

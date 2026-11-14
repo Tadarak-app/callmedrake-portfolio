@@ -141,8 +141,12 @@
 .profile-code-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px;margin:14px 0 0;padding:0;list-style:none}
 .profile-code-list a,.profile-internal-links a{color:var(--gold-pale);font-size:11px;line-height:1.8}
 .profile-internal-links{display:flex;flex-wrap:wrap;gap:10px 22px;margin:0}
+.profile-portrait-grid{display:grid;grid-template-columns:repeat(2,minmax(0,390px));gap:15px;margin:24px 0 28px}
+.profile-portrait{min-width:0;margin:0;padding:10px;border:1px solid rgba(212,175,55,.3);background:rgba(22,34,47,.65)}
+.profile-portrait img{display:block;width:100%;height:auto;aspect-ratio:481/648;object-fit:contain}
+.profile-portrait figcaption{padding:10px 4px 2px;color:#aab5af;font-size:10px;line-height:1.65}
 @media(max-width:1080px){.main-nav a{height:42px;font-size:11px}}
-@media(max-width:720px){.main-nav a{font-size:10px}.site-footer{justify-content:center;gap:12px}.footer-socials{order:3;width:100%;justify-content:center}.footer-home{margin-left:auto}.reader-header{height:70px}.reader-article{margin:28px auto 42px;padding:19px}.reader-pdf{height:70svh;min-height:460px}.reader-author{line-height:1.6}.paper-cta{justify-content:flex-start}.paper-reader-page{padding:0 16px}.profile-evidence-grid,.profile-code-list{grid-template-columns:1fr}.profile-evidence-card{min-height:130px}.profile-link-card{min-height:90px}}
+@media(max-width:720px){.main-nav a{font-size:10px}.site-footer{justify-content:center;gap:12px}.footer-socials{order:3;width:100%;justify-content:center}.footer-home{margin-left:auto}.reader-header{height:70px}.reader-article{margin:28px auto 42px;padding:19px}.reader-pdf{height:70svh;min-height:460px}.reader-author{line-height:1.6}.paper-cta{justify-content:flex-start}.paper-reader-page{padding:0 16px}.profile-evidence-grid,.profile-code-list,.profile-portrait-grid{grid-template-columns:1fr}.profile-evidence-card{min-height:130px}.profile-link-card{min-height:90px}.profile-portrait-grid{max-width:390px}}
 @media(prefers-reduced-motion:reduce){.ocean-lines::before{animation:none;transform:none;will-change:auto}.footer-socials a{transition:none}}
 
 .brand-mark img{display:block;width:27px;height:27px;object-fit:contain}

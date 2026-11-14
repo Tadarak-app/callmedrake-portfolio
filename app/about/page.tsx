@@ -2,12 +2,12 @@ import Link from "next/link";
 import { SiteFooter } from "@/components/site-footer";
 import { StructuredData } from "@/components/structured-data";
 import { profile } from "@/lib/content";
-import { pageMetadata } from "@/lib/seo";
+import { pageMetadata, PERSON_IMAGE_PATH } from "@/lib/seo";
 
 const title = "Zohaib Qaiser (Drake Qaiser) — Public Profile & Biography";
 const description = "Zohaib Qaiser, also known as Drake Qaiser and Call Me Drake, is a Lahore-based developer, policy researcher, MUN leader, and Pakistan Today columnist.";
 
-export const metadata = pageMetadata(title, description, "/about");
+export const metadata = pageMetadata(title, description, "/about", PERSON_IMAGE_PATH, "Zohaib Qaiser, also known as Drake Qaiser, at SA Gardens FC");
 
 const identityProfiles = [
   { label: "LinkedIn", href: profile.links.linkedin, detail: "Professional profile" },
@@ -58,6 +58,10 @@ export default function AboutPage() {
       <h1>Zohaib Qaiser <em>(Drake Qaiser)</em></h1>
       <p className="reader-author">Also known online as Drake and Call Me Drake</p>
       <p className="reader-summary">Zohaib Qaiser is a Lahore-based software developer, international policy researcher, and Model United Nations participant. His public work spans digital products, youth policy, diplomacy, civic campaigns, football, and writing. This page brings his public profiles and third-party records together so readers can verify the work and find the correct Zohaib Qaiser.</p>
+      <div className="profile-portrait-grid" aria-label="Zohaib Qaiser's SA Gardens FC player recognitions">
+        <figure className="profile-portrait"><img src={PERSON_IMAGE_PATH} alt="Zohaib Qaiser at SA Gardens FC after receiving Player of the Month recognition." width={481} height={648} fetchPriority="high"/><figcaption>Zohaib Qaiser (Drake Qaiser), shown in the SA Gardens FC Player of the Month recognition post.</figcaption></figure>
+        <figure className="profile-portrait"><img src="/images/zohaib-qaiser-sa-gardens-best-player.webp" alt="Zohaib Qaiser holding his SA Gardens FC Best Player award." width={481} height={748}/><figcaption>Zohaib Qaiser with the SA Gardens FC Best Player recognition.</figcaption></figure>
+      </div>
 
       <section className="profile-evidence-section" aria-labelledby="public-records-heading">
         <p className="eyebrow">INDEPENDENT PUBLIC RECORDS</p>

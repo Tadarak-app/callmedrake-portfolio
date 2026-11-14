@@ -2,7 +2,7 @@ import { existsSync, statSync } from "node:fs";
 import { join } from "node:path";
 import type { MetadataRoute } from "next";
 import { paperSlug, papers } from "@/lib/content";
-import { SITE_URL } from "@/lib/seo";
+import { PERSON_IMAGE_URLS, SITE_URL } from "@/lib/seo";
 
 const sectionPaths = ["/", "/about", "/services", "/experience", "/societies", "/research", "/hall-of-fame", "/contact"];
 
@@ -10,7 +10,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const builtAt = new Date();
   const sections: MetadataRoute.Sitemap = sectionPaths.map((path) => ({
     url: new URL(path, SITE_URL).toString(),
-    lastModified: builtAt
+    lastModified: builtAt,
+    ...(path === "/about" ? { images: PERSON_IMAGE_URLS } : {})
   }));
 
   const published: MetadataRoute.Sitemap = papers.flatMap((paper) => {

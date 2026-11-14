@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://callmedrake.vercel.app").replace(/\/$/, "");
 export const SITE_NAME = "Call Me Drake";
+export const PERSON_IMAGE_PATH = "/images/zohaib-qaiser-drake-qaiser-sa-gardens-player-of-the-month.webp";
+export const PERSON_IMAGE_URL = `${SITE_URL}${PERSON_IMAGE_PATH}`;
+export const PERSON_IMAGE_URLS = [PERSON_IMAGE_URL, `${SITE_URL}/images/zohaib-qaiser-sa-gardens-best-player.webp`];
 export const HOME_TITLE = "Zohaib Qaiser (Drake Qaiser) | Call Me Drake";
 export const HOME_DESCRIPTION = "Zohaib Qaiser, also known as Drake Qaiser and Call Me Drake, is a Lahore-based developer, policy researcher, MUN leader, and Pakistan Today columnist.";
 export const SEO_KEYWORDS = [
@@ -27,9 +30,9 @@ export const SOCIAL_SAME_AS = [
   "https://www.pakistantoday.com.pk/author/cmu0368is016pmsi7x1z9t9b1"
 ];
 
-export function pageMetadata(title: string, description: string, path: string): Metadata {
+export function pageMetadata(title: string, description: string, path: string, imagePath = PERSON_IMAGE_PATH, imageAlt = "Zohaib Qaiser, known as Drake Qaiser, at SA Gardens FC"): Metadata {
   const url = new URL(path, SITE_URL).toString();
-  const image = `${SITE_URL}/zohaib-matchday.webp`;
+  const image = `${SITE_URL}${imagePath}`;
   return {
     title: { absolute: title },
     description,
@@ -53,7 +56,7 @@ export function pageMetadata(title: string, description: string, path: string): 
       description,
       url,
       locale: "en_US",
-      images: [{ url: image, width: 1200, height: 630, alt: "Zohaib Qaiser, known as Drake, in Lahore, Pakistan" }]
+      images: [{ url: image, width: 481, height: 648, alt: imageAlt }]
     },
     twitter: {
       card: "summary_large_image",

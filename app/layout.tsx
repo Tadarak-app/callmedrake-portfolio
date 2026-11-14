@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { PwaRegistration } from "@/components/pwa-registration";
-import { HOME_DESCRIPTION, HOME_TITLE, SEO_KEYWORDS, SITE_NAME, SITE_URL } from "@/lib/seo";
+import { HOME_DESCRIPTION, HOME_TITLE, PERSON_IMAGE_PATH, SEO_KEYWORDS, SITE_NAME, SITE_URL } from "@/lib/seo";
 import "leaflet/dist/leaflet.css";
 import "./globals.css";
 
@@ -46,13 +46,13 @@ export const metadata: Metadata = {
     description: HOME_DESCRIPTION,
     url: SITE_URL,
     locale: "en_US",
-    images: [{ url: "/zohaib-matchday.webp", width: 1200, height: 630, alt: "Zohaib Qaiser, known as Drake, in Lahore, Pakistan" }]
+    images: [{ url: PERSON_IMAGE_PATH, width: 481, height: 648, alt: "Zohaib Qaiser at SA Gardens FC after earning Player of the Month recognition" }]
   },
   twitter: {
     card: "summary_large_image",
     title: HOME_TITLE,
     description: HOME_DESCRIPTION,
-    images: ["/zohaib-matchday.webp"]
+    images: [PERSON_IMAGE_PATH]
   }
 };
 
