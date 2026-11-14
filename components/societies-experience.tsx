@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { footballMilestones, reconHighlights, reconLoadout, societies } from "@/lib/content";
+import { RadarTransition } from "@/components/radar-transition";
 
 type Project = {
   id: string;
@@ -37,8 +38,54 @@ const teamImages: FootballImage[] = [
   { id: "winning-team", name: "SA Gardens FC · winning team", label: "CLUB · WINNING TEAM", image: "/societies/football-winning-team.webp", alt: "SA Gardens FC winning team graphic featuring Zohaib and teammates" }
 ];
 
-const tacticalImageAvailable = false;
-const rifleImageAvailable = false;
+const codeSnippet = [
+  "while not agi.converged():",
+  "    world_model = agi.perceive(environment)",
+  "    agi.weights = agi.rewrite_architecture(world_model)",
+  "    agi.bootstrap()"
+].join("\n");
+
+function LiveCodeCard() {
+  const [typed, setTyped] = useState("");
+  useEffect(() => {
+    let index = 0;
+    let deleting = false;
+    let pauseUntil = 0;
+    const timer = window.setInterval(() => {
+      if (!deleting) {
+        if (index < codeSnippet.length) {
+          index += 1;
+          setTyped(codeSnippet.slice(0, index));
+        } else if (!pauseUntil) {
+          pauseUntil = Date.now() + 1450;
+        } else if (Date.now() >= pauseUntil) {
+          deleting = true;
+        }
+      } else if (index > 0) {
+        index = Math.max(0, index - 3);
+        setTyped(codeSnippet.slice(0, index));
+      } else {
+        deleting = false;
+        pauseUntil = 0;
+      }
+    }, 38);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  return <div className="live-code-card">
+    <h2>Programming</h2>
+    <div className="live-code-terminal" aria-label="Python code typing animation">
+      <pre aria-hidden="true"><code>{typed}<span className="live-code-cursor"/></code></pre>
+    </div>
+  </div>;
+}
+
+const lifeAtLacasCards = [
+  { title: "LACAS Burki A-Levels Futsal Squad", image: "/societies/lacas-burki-futsal-squad.jpg", alt: "LACAS Burki A-Levels futsal squad poster" },
+  { title: "Batch of 2027", image: "/societies/batch-of-2027.jpg", alt: "Formal group photo of the Batch of 2027" },
+  { title: "Sports Medals at AL JT LACAS", image: "/societies/lacas-burki-medals.jpg", alt: "Zohaib holding sports medals at AL JT LACAS" },
+  { title: "Student Council Gown", image: "/societies/lacas-burki-gown.jpg", alt: "Mirror photo wearing a black academic gown with red trim" }
+];
 
 function Arrow() {
   return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>;
@@ -147,6 +194,61 @@ function FootballBoard() {
   </section>;
 }
 
+function LifeAtLacas() {
+  return <section className="society-module lacas-module" aria-labelledby="lacas-title">
+    <div className="module-heading">
+      <div><p className="hud-kicker"><span/> 03 / COMMUNITY · LACAS BURKI</p><h2 id="lacas-title">Life at <em>LACAS Burki.</em></h2></div>
+      <p>School, sport, and the people who make the day memorable.</p>
+    </div>
+    <div className="lacas-gallery">
+      {lifeAtLacasCards.map((card, index) => <figure className="lacas-card" key={card.title}>
+        <div className="lacas-image"><img src={card.image} alt={card.alt} loading="lazy"/></div>
+        <figcaption><span>0{index + 1} · LACAS BURKI</span><b>{card.title}</b></figcaption>
+      </figure>)}
+    </div>
+  </section>;
+}
+
+function BestGoalTrajectory() {
+  return <section className="society-module goal-module" aria-labelledby="goal-title">
+    <div className="module-heading">
+      <div><p className="hud-kicker"><span/> 04 / PLAY · HEIGHT VS DISTANCE</p><h2 id="goal-title">My Best Goal <em>Ever Recorded.</em></h2></div>
+      <p>A lob over the defender, a mid-air volley at three metres, and the finish into the goal.</p>
+    </div>
+    <div className="goal-visuals">
+      <figure className="goal-graph">
+        <figcaption>RICARDINHO’S IMPOSSIBLE FUTSAL GOAL · TRAJECTORY</figcaption>
+        <img src="/societies/best-goal-trajectory.png" alt="Ball-height-versus-distance trajectory graph showing the lob clearing a 1.8-metre defender at 1.5 metres, dropping to a mid-air volley strike at 3.0 metres, then rising into the goal" loading="lazy"/>
+      </figure>
+      <figure className="goal-pitch-figure">
+        <figcaption>FIELD RECONSTRUCTION · SIDE VIEW</figcaption>
+        <svg className="goal-pitch" viewBox="0 0 760 300" role="img" aria-label="Futsal pitch side view: the ball rises over a 1.8 metre defender at 1.5 metres, drops to a mid-air volley at 3 metres, and travels into the goal">
+          <defs>
+            <linearGradient id="goalField" x1="0" x2="1"><stop stopColor="#12392f"/><stop offset="1" stopColor="#0a241f"/></linearGradient>
+            <linearGradient id="goalPath" x1="0" x2="1"><stop stopColor="#f0d788"/><stop offset="1" stopColor="#df825f"/></linearGradient>
+          </defs>
+          <rect x="22" y="28" width="716" height="238" rx="2" fill="url(#goalField)" stroke="#d4af37" strokeOpacity=".55"/>
+          <path d="M22 148H738M380 28V266" stroke="#d4af37" strokeOpacity=".2" fill="none"/>
+          <circle cx="380" cy="148" r="51" fill="none" stroke="#d4af37" strokeOpacity=".2"/>
+          <path d="M22 86h82v124H22M738 86h-82v124h82" fill="none" stroke="#d4af37" strokeOpacity=".34"/>
+          <path d="M80 222 C145 208 190 92 285 76 C365 62 431 207 510 204 C586 201 635 117 701 86" fill="none" stroke="url(#goalPath)" strokeWidth="5" strokeLinecap="round" strokeDasharray="9 8"/>
+          <circle cx="285" cy="76" r="7" fill="#f1dfaa" stroke="#0b131a" strokeWidth="3"/>
+          <circle cx="510" cy="204" r="8" fill="#e78f6c" stroke="#0b131a" strokeWidth="3"/>
+          <circle cx="701" cy="86" r="7" fill="#f1dfaa" stroke="#0b131a" strokeWidth="3"/>
+          <path d="M267 76v153m-8-153h16m-16 153h16" stroke="#f1dfaa" strokeOpacity=".8" strokeWidth="1.5"/>
+          <path d="M656 79v136m-8-136h15m-15 136h15" stroke="#d4af37" strokeOpacity=".7" strokeWidth="2"/>
+          <path d="M656 80h51v135h-51m8-128v121m8-121v121m8-121v121m8-121v121m8-121v121" stroke="#d4af37" strokeOpacity=".24" fill="none"/>
+          <text x="220" y="48">1.5 m · CLEARS 1.8 m DEFENDER</text>
+          <text x="444" y="242">3.0 m · MID-AIR VOLLEY</text>
+          <text x="660" y="65">GOAL</text>
+          <text x="36" y="250">LOB</text>
+        </svg>
+        <div className="goal-legend"><span><i className="goal-legend-lob"/> Initial lob</span><span><i className="goal-legend-volley"/> Volley strike · 3.0 m</span><span><i className="goal-legend-goal"/> Goal</span></div>
+      </figure>
+    </div>
+  </section>;
+}
+
 function OpportunityHorizon() {
   const railRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -191,13 +293,13 @@ function LoadoutBench({ onOpenTactical }: { onOpenTactical: () => void }) {
   return <section className="society-module loadout-module" aria-labelledby="loadout-title">
     <div className="module-heading">
       <div><p className="hud-kicker"><span/> 04 / COMPETE · VS RECON LOADOUT</p><h2 id="loadout-title">The customization <em>bench.</em></h2></div>
-      <p>Precision equipment notes for the existing 7.62 NATO build. Asset slots are ready for the screenshot and rifle image you’ll send later.</p>
+      <p>Precision equipment notes for the existing 7.62 NATO build, with the supplied VS Recon sniper image integrated below.</p>
     </div>
     <div className="loadout-workbench">
       <div className="weapon-stage">
         <div className="weapon-stage-grid" aria-hidden="true"/>
         <div className="weapon-ring weapon-ring-one" aria-hidden="true"/><div className="weapon-ring weapon-ring-two" aria-hidden="true"/>
-        {rifleImageAvailable ? <img className="weapon-render" src="/societies/vs-recon-rifle.png" alt="VS Recon rifle build"/> : <div className="weapon-pending"><span className="pending-crosshair" aria-hidden="true">⌖</span><small>VISUAL ASSET SLOT</small><b>RIFLE CUTOUT<br/>AWAITING UPLOAD</b><span>TRANSPARENT PNG PREFERRED</span></div>}
+        <img className="weapon-render" src="/societies/vs-recon-rifle.jpg" alt="VS Recon one-shot sniper weapon build"/>
         <div className="weapon-stage-corner weapon-corner-top">VS RECON / 7.62 NATO</div><div className="weapon-stage-corner weapon-corner-bottom">BLUEPRINT BAY · 01</div>
         <div className="weapon-stage-scan" aria-hidden="true"/>
       </div>
@@ -212,7 +314,7 @@ function LoadoutBench({ onOpenTactical }: { onOpenTactical: () => void }) {
         <div className="loadout-highlights"><span>BUILD HIGHLIGHTS</span>{reconHighlights.map((highlight) => <b key={highlight}>{highlight}</b>)}</div>
       </div>
     </div>
-    <div className="tactical-access-row"><div><span>SEALED RECORD · ESPORTS</span><p>Unlock the high-kill capture when its image is added.</p></div><button type="button" className="tactical-access-button" onClick={onOpenTactical}>[ ACCESS_TACTICAL_DATA ] <Arrow/></button></div>
+    <div className="tactical-access-row"><div><span>SEALED RECORD · ESPORTS</span><p>Open the PlayStation profile capture showing the highest-kills record.</p></div><button type="button" className="tactical-access-button" onClick={onOpenTactical}>[ ACCESS_TACTICAL_DATA ] <Arrow/></button></div>
   </section>;
 }
 
@@ -229,8 +331,8 @@ function TacticalDialog({ open, onClose }: { open: boolean; onClose: () => void 
     <section className="tactical-dialog" role="dialog" aria-modal="true" aria-labelledby="tactical-dialog-title">
       <button type="button" className="tactical-close" aria-label="Close tactical file" onClick={onClose}>×</button>
       <p className="tactical-alert"><i/> CRITICAL PERFORMANCE DETECTED</p>
-      <h2 id="tactical-dialog-title">Tactical data <em>sealed.</em></h2>
-      {tacticalImageAvailable ? <img className="tactical-screenshot" src="/societies/highest-kills.webp" alt="Highest-kills gaming screenshot"/> : <div className="tactical-image-pending"><span>IMAGE SLOT · 01</span><b>HIGH-KILL SCREENSHOT<br/>AWAITING UPLOAD</b><small>The reveal animation is ready; your capture will complete this file.</small></div>}
+      <h2 id="tactical-dialog-title">Highest-kills <em>record.</em></h2>
+      <img className="tactical-screenshot" src="/societies/highest-kills-scoreboard.jpg" alt="PlayStation profile and Team Deathmatch scoreboard showing the highest-kills record"/>
       <button type="button" className="tactical-dismiss" onClick={onClose}>CLOSE FILE <span>ESC</span></button>
     </section>
   </div>;
@@ -238,7 +340,13 @@ function TacticalDialog({ open, onClose }: { open: boolean; onClose: () => void 
 
 export function SocietiesExperience() {
   const [tacticalOpen, setTacticalOpen] = useState(false);
-  const onCloseTactical = () => setTacticalOpen(false);
+  const [radarActive, setRadarActive] = useState(false);
+  const onCloseTactical = useCallback(() => setTacticalOpen(false), []);
+  const onRadarComplete = useCallback(() => {
+    setRadarActive(false);
+    setTacticalOpen(true);
+  }, []);
+  const onOpenTactical = useCallback(() => setRadarActive(true), []);
 
   return <div className="societies-command" onPointerMove={(event) => {
     if (event.pointerType === "touch") return;
@@ -252,11 +360,22 @@ export function SocietiesExperience() {
     <div className="societies-ambient-grid" aria-hidden="true"/><div className="societies-scanlines" aria-hidden="true"/>
     <div className="section-heading societies-heading"><div><p className="eyebrow"><span className="eyebrow-line"/> PEOPLE · PRACTICE · PLAY</p><h1>The societies <em>that shape us.</em></h1></div><p className="section-intro">Different arenas. The same instinct to build, compete, and show up for the team.</p></div>
     <div className="societies-status-strip"><span><i/> FIELD SYSTEM ONLINE</span><span>LAHORE · PAKISTAN</span><span>03 ARENAS / 01 COURSE</span></div>
-    <div className="society-grid society-overview">{societies.map((item, index) => <article className={`society-card society-${item.id}`} key={item.id}><div className="card-topline"><span>{item.eyebrow}</span><span>0{index + 1} / 03</span></div><div className="society-emblem">{item.id === "programming" ? <span>⌘</span> : item.id === "esports" ? <span>✳</span> : <span>◈</span>}</div><p className="eyebrow">{item.accent}</p><h2>{item.title}</h2><p className="card-copy">{item.text}</p><div className="tag-row">{item.tags.map((tag) => <span key={tag}>{tag}</span>)}</div></article>)}</div>
+    <div className="society-grid society-overview">{societies.map((item, index) => <article className={`society-card society-${item.id}`} key={item.id}>
+      {item.id !== "programming" && <img className="society-card-art" src={item.id === "sports" ? "/societies/futsal-football-card.jpg" : "/societies/task-force-141-soap.png"} alt="" aria-hidden="true"/>}
+      {item.id === "programming" ? <LiveCodeCard/> : <>
+        <div className="card-topline"><span>{item.eyebrow}</span><span>0{index + 1} / 03</span></div>
+        <div className="society-emblem">{item.id === "esports" ? <span>✳</span> : <span>◈</span>}</div>
+        <p className="eyebrow">{item.accent}</p><h2>{item.title}</h2><p className="card-copy">{item.text}</p>
+        <div className="tag-row">{item.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
+      </>}
+    </article>)}</div>
     <ProjectTerminal/>
     <FootballBoard/>
+    <LifeAtLacas/>
+    <BestGoalTrajectory/>
     <OpportunityHorizon/>
-    <LoadoutBench onOpenTactical={() => setTacticalOpen(true)}/>
+    <LoadoutBench onOpenTactical={onOpenTactical}/>
+    <RadarTransition active={radarActive} onComplete={onRadarComplete}/>
     <TacticalDialog open={tacticalOpen} onClose={onCloseTactical}/>
   </div>;
 }

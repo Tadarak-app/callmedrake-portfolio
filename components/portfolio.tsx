@@ -1,10 +1,12 @@
 "use client";
 
-import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
+import { FormEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { SiteFooter } from "@/components/site-footer";
 import { HallOfFameScene } from "@/components/hall-of-fame-scene";
 import { SocietiesExperience } from "@/components/societies-experience";
+import { RadarTransition } from "@/components/radar-transition";
 import {
   credentials,
   drakeNarrative,
@@ -144,6 +146,7 @@ function Reis() {
 }
 
 export function Portfolio({ initialView = "home" }: { initialView?: ViewId }) {
+  const router = useRouter();
   const [active, setActive] = useState<ViewId>(initialView);
   useEffect(() => setActive(initialView), [initialView]);
   const [installPrompt, setInstallPrompt] = useState<any>(null);
@@ -155,6 +158,7 @@ export function Portfolio({ initialView = "home" }: { initialView?: ViewId }) {
   const [sending, setSending] = useState(false);
   const [formStatus, setFormStatus] = useState("");
   const [productsOpen, setProductsOpen] = useState(false);
+  const [mapRadarActive, setMapRadarActive] = useState(false);
   const productsWidgetRef = useRef<HTMLDivElement>(null);
   const selected = locations.find((place) => place.id === selectedPlace);
   const categories = useMemo(() => ["All notes", ...paperCategories], []);
@@ -199,6 +203,10 @@ export function Portfolio({ initialView = "home" }: { initialView?: ViewId }) {
   }, [productsOpen]);
 
   const install = async () => { if (!installPrompt) return; await installPrompt.prompt(); setInstallPrompt(null); };
+  const completeMapRadar = useCallback(() => {
+    setMapRadarActive(false);
+    router.push("/experience");
+  }, [router]);
   const copyEmail = async () => {
     try { await navigator.clipboard.writeText(profile.email); setCopied(true); window.setTimeout(() => setCopied(false), 2000); }
     catch { window.location.href = `mailto:${profile.email}`; }
@@ -248,11 +256,11 @@ export function Portfolio({ initialView = "home" }: { initialView?: ViewId }) {
             <img className="award-note-logo" src="/harvard-mun-official-logo.png" alt="" aria-hidden="true"/>
             <div className="award-note-copy">
               <p className="award-note-kicker">AWARDED WAVE II</p>
-              <h2>HARVARD IRC · OFFICIAL DISTINCTION</h2>
+              <h2>HARVARD MUN ONLINE 2026 · WAVE II</h2>
               <p>Selected by the Harvard International Relations Council Secretariat for financial aid following review of my submitted documentation and demonstrated financial need.</p>
             </div>
           </a>
-          <div className="hero-actions"><Link className="button-gold" href="/experience">Trace my course <Icon name="arrow"/></Link><Link className="button-quiet" href="/contact">Send a message <span>↗</span></Link></div>
+          <div className="hero-actions"><button className="button-gold" type="button" onClick={() => setMapRadarActive(true)}>Map my MUNs <Icon name="arrow"/></button><Link className="button-quiet" href="/contact">Send a message <span>↗</span></Link></div>
           <div className="hero-secondary-actions">
             <Link className="client-cta" href="/services"><Icon name="briefcase"/>Are You a Client??</Link>
             <div className="products-widget" ref={productsWidgetRef}>
@@ -298,7 +306,7 @@ export function Portfolio({ initialView = "home" }: { initialView?: ViewId }) {
       </section>}
 
       {active === "map" && <section className="content-view map-view">
-        <div className="section-heading"><div><p className="eyebrow"><span className="eyebrow-line"/> LOGBOOK · 01</p><h1>Coordinates <em>of experience.</em></h1></div><p className="section-intro">Twenty-six-plus conferences, ten countries, four continents. A growing record of diplomacy, research, and work across borders.</p></div>
+        <div className="section-heading"><div><p className="eyebrow"><span className="eyebrow-line"/> LOGBOOK · 01</p><h1>Coordinates <em>of experience.</em></h1></div><p className="section-intro">Twenty-seven-plus Model UN conferences, including Harvard MUN Online 2026 (HMUN Wave II), across ten countries and four continents. The map marks recorded locations.</p></div>
         <CoordinatesMap onSelect={setSelectedPlace}/>
         <div className="location-list">{locations.map((place, index) => <button key={place.id} className="location-row" onClick={() => setSelectedPlace(place.id)}><span className="row-number">{String(index + 1).padStart(2, "0")}</span><span className="row-city">{place.city}<small>{place.country}</small></span><span className="row-role">{place.role}</span><span className="row-arrow">↗</span></button>)}</div>
         {selected && <div className="modal-backdrop" role="presentation" onClick={() => setSelectedPlace(null)}><article className="place-modal" role="dialog" aria-modal="true" aria-label={`${selected.city}, ${selected.country} conference note`} onClick={(event) => event.stopPropagation()}><button className="modal-close" onClick={() => setSelectedPlace(null)} aria-label="Close">×</button><p className="eyebrow">{selected.city.toUpperCase()} · {selected.country.toUpperCase()}</p><h2>{selected.city}<em>, {selected.country}</em></h2><p className="place-role">{selected.role}</p><h3>Contribution</h3><p>{selected.contribution}</p><h3>Diplomatic focus</h3><p>{selected.context}</p></article></div>}
@@ -329,6 +337,7 @@ export function Portfolio({ initialView = "home" }: { initialView?: ViewId }) {
       </section>}
     </div>
 
+    <RadarTransition active={mapRadarActive} onComplete={completeMapRadar}/>
     <SiteFooter />
     <Reis />
   </main>;
