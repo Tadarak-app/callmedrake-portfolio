@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://callmedrake.vercel.app").replace(/\/$/, "");
 export const SITE_NAME = "Call Me Drake";
-export const HOME_TITLE = 'Zohaib Qaiser ("Drake") — Portfolio & Command Center | Call Me Drake';
-export const HOME_DESCRIPTION = "Zohaib Qaiser is a Lahore-based independent software developer and international policy researcher, known as Drake Qaiser, Drake, and Call Me Drake. Explore his MUN experience, Tadarak, Vista Royal, technology projects, and public policy work.";
+export const HOME_TITLE = "Zohaib Qaiser (Drake Qaiser) | Call Me Drake";
+export const HOME_DESCRIPTION = "Zohaib Qaiser, also known as Drake Qaiser and Call Me Drake, is a Lahore-based developer, policy researcher, MUN leader, and Pakistan Today columnist.";
 export const SEO_KEYWORDS = [
   "Zohaib Qaiser Lahore",
   "Drake Qaiser policy researcher",
@@ -22,7 +22,9 @@ export const SEO_KEYWORDS = [
 export const SOCIAL_SAME_AS = [
   "https://www.linkedin.com/in/drake-qaiser/",
   "https://x.com/Bravo7116",
-  "https://www.facebook.com/share/1DGdVUi8xD/"
+  "https://github.com/Tadarak-app",
+  "https://mymun.com/profile/391153/cv",
+  "https://www.pakistantoday.com.pk/author/cmu0368is016pmsi7x1z9t9b1"
 ];
 
 export function pageMetadata(title: string, description: string, path: string): Metadata {

@@ -4,7 +4,7 @@ import { HOME_DESCRIPTION, HOME_TITLE, pageMetadata } from "@/lib/seo";
 
 export const metadata = {
   ...pageMetadata(HOME_TITLE, HOME_DESCRIPTION, "/"),
-  title: { absolute: "Call Me Drake - Zohaib Qaiser" }
+  title: { absolute: HOME_TITLE }
 };
 
 export default function HomePage() {

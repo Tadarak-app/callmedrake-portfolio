@@ -31,7 +31,10 @@ export const profile = {
     mymun: "https://mymun.com/profile/391153/cv",
     x: "https://x.com/Bravo7116",
     linkedin: "https://www.linkedin.com/in/drake-qaiser/",
-    facebook: "https://www.facebook.com/share/1DGdVUi8xD/"
+    github: "https://github.com/Tadarak-app",
+    pakistanTodayAuthor: "https://www.pakistantoday.com.pk/author/cmu0368is016pmsi7x1z9t9b1",
+    pakistanTodayArticle: "https://www.pakistantoday.com.pk/2026/09/13/pakistan-needs-a-protection-screen-before-it-deports/",
+    mmunsEvent: "https://mymun.com/conferences/mmuns-2026"
   }
 };
 
