@@ -27,6 +27,7 @@ export const profile = {
   ],
   links: {
     tadarak: "https://tadarak-app.vercel.app",
+    vistaRoyal: "https://vista-royal.vercel.app/",
     mymun: "https://mymun.com/profile/391153/cv",
     x: "https://x.com/Bravo7116",
     linkedin: "https://www.linkedin.com/in/drake-qaiser/",

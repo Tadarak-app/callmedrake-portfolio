@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { footballMilestones, reconHighlights, reconLoadout, societies } from "@/lib/content";
+import { footballMilestones, profile, reconHighlights, reconLoadout, societies } from "@/lib/content";
 import { RadarTransition } from "@/components/radar-transition";
 
 type Project = {
@@ -12,6 +12,7 @@ type Project = {
   href: string;
   description: string;
   previewImage: string;
+  previewAlt?: string;
 };
 
 type FootballImage = {
@@ -25,7 +26,8 @@ type FootballImage = {
 const projects: Project[] = [
   { id: "tadarak", name: "Tadarak", slug: "tadarak", domain: "tadarak-app.vercel.app", href: "https://tadarak-app.vercel.app", description: "Modern Qadha prayer tracker", previewImage: "/societies/project-tadarak.webp" },
   { id: "faiconomics", name: "Faiconomics.edu", slug: "faiconomics", domain: "faiconomics.vercel.app", href: "https://faiconomics.vercel.app", description: "Cambridge and Edexcel economics mentorship", previewImage: "/societies/project-faiconomics.webp" },
-  { id: "penzo-lovat", name: "Penzo Mart", slug: "penzo-lovat", domain: "penzo-lovat.vercel.app", href: "https://penzo-lovat.vercel.app", description: "Neighbourhood grocery storefront and delivery", previewImage: "/societies/project-penzo-mart.webp" }
+  { id: "penzo-lovat", name: "Penzo Mart", slug: "penzo-lovat", domain: "penzo-lovat.vercel.app", href: "https://penzo-lovat.vercel.app", description: "Neighbourhood grocery storefront and delivery", previewImage: "/societies/project-penzo-mart.webp" },
+  { id: "vista-royal", name: "Vista Royal", slug: "vista-royal", domain: "vista-royal.vercel.app", href: profile.links.vistaRoyal, description: "Pakistani boutique fashion and luxury ladies wear", previewImage: "/societies/project-vista-royal.webp", previewAlt: "Editorial fabric detail from Vista Royal's luxury ladies-wear website" }
 ];
 
 const footballImages: FootballImage[] = [
@@ -93,7 +95,7 @@ function Arrow() {
 }
 
 function ProjectTerminal() {
-  const [selectedId, setSelectedId] = useState(projects[0].id);
+  const [selectedId, setSelectedId] = useState("vista-royal");
   const project = projects.find((item) => item.id === selectedId) ?? projects[0];
   const log = useMemo(() => [
     `drake@field-kit:~/projects/${project.slug} $ connect --target ${project.domain}`,
@@ -119,11 +121,11 @@ function ProjectTerminal() {
   return <section className="society-module build-module" aria-labelledby="build-title">
     <div className="module-heading">
       <div><p className="hud-kicker"><span/> 01 / BUILD · PROJECT DIRECTORY</p><h2 id="build-title">Programming <em>society.</em></h2></div>
-      <p>Three live builds. Select a directory to inspect its route, then open the deployed project.</p>
+      <p>Four live builds. Select a directory to inspect its route, then open the deployed project.</p>
     </div>
     <div className="ide-frame">
       <aside className="ide-sidebar" aria-label="Programming project directory">
-        <div className="ide-sidebar-top"><span>EXPLORER</span><span>03 TARGETS</span></div>
+        <div className="ide-sidebar-top"><span>EXPLORER</span><span>04 TARGETS</span></div>
         <p className="ide-folder">⌄ &nbsp; /root/projects</p>
         <div className="project-tree">
           {projects.map((item, index) => <button key={item.id} type="button" className={`project-tree-item ${item.id === project.id ? "is-selected" : ""}`} aria-pressed={item.id === project.id} onClick={() => setSelectedId(item.id)}>
@@ -140,7 +142,7 @@ function ProjectTerminal() {
           <p className="terminal-note" role="status">Selected target: <b>{project.name}</b>. The portfolio links to the live deployment; project source details are not assumed.</p>
         </div>
         <div className="project-preview">
-          <div className="preview-screenshot"><img src={project.previewImage} alt={`Live homepage preview of ${project.name}`} loading="lazy"/></div>
+          <div className="preview-screenshot"><img src={project.previewImage} alt={project.previewAlt ?? `Live homepage preview of ${project.name}`} loading="lazy"/></div>
           <div className="preview-copy"><span>DEPLOYED PROJECT · {project.id.toUpperCase()}</span><h3>{project.name}</h3><p>{project.description}</p><p className="preview-domain">{project.domain}</p></div>
           <a className="preview-open" href={project.href} target="_blank" rel="noopener noreferrer" aria-label={`Open ${project.name} in a new tab`}>OPEN LIVE <Arrow/></a>
         </div>

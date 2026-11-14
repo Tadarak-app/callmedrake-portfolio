@@ -51,7 +51,8 @@ const quotes = [
 const digitalProducts = [
   { number: "01", title: "Economics Companion", detail: "Cambridge GCE Economics syllabus", domain: "faiconomics.vercel.app", href: "https://faiconomics.vercel.app" },
   { number: "02", title: "Tadarak Qadah Tracker", detail: "Track Qadah fasts with Tadarak", domain: "tadarak-app.vercel.app", href: "https://tadarak-app.vercel.app" },
-  { number: "03", title: "Penzo Mart", detail: "Visit the Penzo Mart storefront", domain: "penzo-lovat.vercel.app", href: "https://penzo-lovat.vercel.app" }
+  { number: "03", title: "Penzo Mart", detail: "Visit the Penzo Mart storefront", domain: "penzo-lovat.vercel.app", href: "https://penzo-lovat.vercel.app" },
+  { number: "04", title: "Vista Royal", detail: "Pakistani boutique fashion for the modern woman", domain: "vista-royal.vercel.app", href: profile.links.vistaRoyal }
 ];
 
 function Icon({ name }: { name: string }) {
@@ -264,11 +265,11 @@ export function Portfolio({ initialView = "home" }: { initialView?: ViewId }) {
             <Link className="client-cta" href="/services"><Icon name="briefcase"/>Are You a Client??</Link>
             <div className="products-widget" ref={productsWidgetRef}>
               <button id="digital-products-trigger" className="products-trigger" type="button" aria-expanded={productsOpen} aria-controls="digital-products-panel" onClick={() => setProductsOpen((open) => !open)}>
-                <span>See my digital products</span><span className="products-count">03 PRODUCTS</span><Icon name="arrow"/>
+                <span>See my digital products</span><span className="products-count">04 PRODUCTS</span><Icon name="arrow"/>
               </button>
               {productsOpen && <div className="products-panel" id="digital-products-panel" role="region" aria-label="Digital products">
                 <div className="products-panel-header">
-                  <div><p className="products-panel-eyebrow">THE DIGITAL SHELF · 03</p><h2>Find your next useful tool.</h2></div>
+                  <div><p className="products-panel-eyebrow">THE DIGITAL SHELF · 04</p><h2>Find your next useful tool.</h2></div>
                   <button className="products-close" type="button" aria-label="Close digital products" onClick={() => setProductsOpen(false)}>×</button>
                 </div>
                 <div className="products-list">
