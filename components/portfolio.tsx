@@ -11,7 +11,6 @@ import { SocietiesExperience } from "@/components/societies-experience";
 import { RadarTransition } from "@/components/radar-transition";
 import {
   credentials,
-  drakeNarrative,
   locations,
   paperSlug,
   papers,
@@ -329,7 +328,7 @@ export function Portfolio({ initialView = "home" }: { initialView?: ViewId }) {
       {active === "hall" && <section className="content-view hall-view">
         <div className="section-heading"><div><p className="eyebrow"><span className="eyebrow-line"/> HISTORY · NAVIGATION · INSPIRATION</p><h1>Hall of Fame <em>& the name Drake.</em></h1></div><p className="section-intro">Four figures whose lives crossed strategy, exploration, and command of the sea.</p></div>
         <HallOfFameScene/>
-        <section className="drake-story"><p className="eyebrow">THE NAME · DRAKE</p><h2>A course of <em>bold exploration.</em></h2><blockquote><span>“{drakeNarrative.slice(0, drakeNarrative.indexOf(", I adopted"))},</span><span>I adopted{drakeNarrative.split(", I adopted")[1]}”</span></blockquote></section>
+        <section className="drake-story"><p className="eyebrow">THE NAME · DRAKE</p><h2>“In order to see the boundaries of probability, we must attempt the impossible.”</h2><blockquote><span>“Rooted in Arabic Idrak (إدراك - divine insight) and the heraldic Romanian ‘dragon’ of protection, ‘Drake’ honors my love to Islam and its legends: the Great Mehmed Fatih Khan, conqueror of Islambol who fulfilled the prophecy (Ar-Risalah, Vol. 31, p. 287); Baba Oruç, shield of Andalusian Muslims; and Khizr Reis, victor of Preveza.”</span></blockquote></section>
       </section>}
 
       {active === "contact" && <section className="content-view contact-view"><div className="contact-left"><p className="eyebrow"><span className="eyebrow-line"/> COMMUNICATION BAY · OPEN CHANNEL</p><h1>Have a mission <em>in mind?</em></h1><p className="contact-lead">For admissions, thoughtful technical questions, or a project worth building together — my inbox is open.</p><button className="email-copy" onClick={copyEmail}><span className="email-icon">✉</span><span><small>WRITE DIRECTLY</small><b>{profile.email}</b></span><span className="copy-label">{copied ? "COPIED ✓" : "COPY ↗"}</span></button><div className="social-ledger"><span>THE SOCIAL LEDGER</span><div><a href={profile.links.x} target="_blank" rel="noreferrer" aria-label="X profile">X</a><a href={profile.links.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn profile">in</a><a href={profile.links.github} target="_blank" rel="noreferrer" aria-label="GitHub profile">gh</a></div></div></div>
