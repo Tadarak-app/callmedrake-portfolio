@@ -2,6 +2,7 @@ export type ViewId = "home" | "services" | "map" | "societies" | "legal" | "hall
 export type PaperCategory = "Employment & Skills" | "Tax Policy & Equity" | "Treaties & Model UN" | "Human Rights" | "Disaster Risk Reduction" | "Maritime Law";
 export type Paper = {
   title: string;
+  slug?: string;
   category: PaperCategory;
   date: string;
   summary: string;
@@ -199,16 +200,18 @@ export const papers: Paper[] = [
   },
   {
     title: "Treaty of Islamabad: Kashmir, the Indus Waters, and Counter-Terrorism Cooperation",
+    slug: "treaty-of-islamabad",
     category: "Treaties & Model UN",
     date: "2026",
     summary: "A Model United Nations simulation treaty prepared under the MMUN 2026 Pakistan–India Bilateral Track. It proposes a negotiated framework addressing Kashmir, Indus water governance, and counter-terrorism cooperation; it is a simulation document, not an official treaty between governments.",
-    pdf: "/papers/treaty-of-islamabad.pdf",
+    pdf: "/papers/treaty-of-islamabad-2026.pdf",
     source: "MMUN 2026 — Pakistan–India Bilateral Track",
     featured: true
   }
 ];
 
 export function paperSlug(paper: Paper): string {
+  if (paper.slug) return paper.slug;
   const filename = paper.pdf.split("/").pop() ?? "";
   return filename.replace(/\.pdf$/i, "").toLowerCase().replace(/[^a-z0-9-]+/g, "-").replace(/-{2,}/g, "-").replace(/^-|-$/g, "");
 }

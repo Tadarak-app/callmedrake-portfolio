@@ -1,4 +1,4 @@
-const CACHE = "callmedrake-shell-v6";
+const CACHE = "callmedrake-shell-v7";
 const SHELL = [
   "/",
   "/services",
