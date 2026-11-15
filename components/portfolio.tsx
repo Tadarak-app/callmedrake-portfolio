@@ -15,7 +15,6 @@ import {
   locations,
   paperSlug,
   papers,
-  paperCategories,
   profile,
   serviceOffers,
   type Paper,
@@ -24,7 +23,7 @@ import {
 
 const nav: { id: ViewId; label: string; roman: string }[] = [
   { id: "home", label: "Home", roman: "I" },
-  { id: "services", label: "Services I offer", roman: "II" },
+  { id: "services", label: "Services", roman: "II" },
   { id: "societies", label: "Societies", roman: "III" },
   { id: "legal", label: "Legal & Policy", roman: "IV" },
   { id: "hall", label: "Hall of Fame", roman: "V" },
@@ -149,6 +148,7 @@ export function Portfolio({ initialView = "home" }: { initialView?: ViewId }) {
   const [selectedPlace, setSelectedPlace] = useState<string | null>(null);
   const [selectedPaper, setSelectedPaper] = useState<Paper | null>(null);
   const [category, setCategory] = useState("All notes");
+  const [paperSearch, setPaperSearch] = useState("");
   const [selectedServices, setSelectedServices] = useState<string[]>([]);
   const [copied, setCopied] = useState(false);
   const [sending, setSending] = useState(false);
@@ -157,8 +157,13 @@ export function Portfolio({ initialView = "home" }: { initialView?: ViewId }) {
   const [mapRadarActive, setMapRadarActive] = useState(false);
   const productsWidgetRef = useRef<HTMLDivElement>(null);
   const selected = locations.find((place) => place.id === selectedPlace);
-  const categories = useMemo(() => ["All notes", ...paperCategories], []);
-  const visiblePapers = papers.filter((paper) => category === "All notes" || paper.category === category);
+  const categories = useMemo(() => ["All notes", ...Array.from(new Set(papers.map((paper) => paper.category)))], []);
+  const visiblePapers = papers.filter((paper) => {
+    const matchesCategory = category === "All notes" || paper.category === category;
+    const query = paperSearch.trim().toLocaleLowerCase();
+    const matchesSearch = !query || `${paper.title} ${paper.category} ${paper.summary} ${paper.date}`.toLocaleLowerCase().includes(query);
+    return matchesCategory && matchesSearch;
+  });
   const selectedServiceNames = serviceOffers.filter((offer) => selectedServices.includes(offer.id)).map((offer) => offer.title);
   const quoteBody = `Hello Zohaib,\n\nI am interested in getting a budget quote for the following selected service(s):\n${selectedServiceNames.map((name) => `- ${name}`).join("\n")}\n\nMy Details:\n- Name: (Optional)\n- Email / Contact: (Optional)\n- Project Message / Details: (Optional)`;
   const quoteMailto = `mailto:${profile.email}?subject=${encodeURIComponent("Project Inquiry / Budget Quote Request - Drake Digital Labs")}&body=${encodeURIComponent(quoteBody)}`;
@@ -260,7 +265,7 @@ export function Portfolio({ initialView = "home" }: { initialView?: ViewId }) {
             <span className="map-cta-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="12"/><path d="M4 16h24M16 4a18 18 0 0 1 0 24M16 4a18 18 0 0 0 0 24M7.5 8.5c5.7 3.6 11.3 3.6 17 0M7.5 23.5c5.7-3.6 11.3-3.6 17 0"/></svg></span>
             <span className="map-cta-copy"><strong>Map my MUNs</strong><small>Explore the interactive conference globe</small></span>
             <span className="map-cta-stat"><b>27+</b><small>MUNs</small><Icon name="arrow"/></span>
-          </button><Link className="button-quiet" href="/contact">Send a message <span>↗</span></Link><Link className="button-quiet" href="/about">Public profile &amp; records <span>↗</span></Link></div>
+          </button></div>
           <div className="hero-secondary-actions">
             <Link className="client-cta" href="/services"><Icon name="briefcase"/>Are You a Client??</Link>
             <div className="products-widget" ref={productsWidgetRef}>
@@ -317,13 +322,11 @@ export function Portfolio({ initialView = "home" }: { initialView?: ViewId }) {
       </section>}
 
       {active === "legal" && <section className="content-view">
-        <div className="section-heading"><div><p className="eyebrow"><span className="eyebrow-line"/> RESEARCH LIBRARY · 01</p><h1>Law, policy <em>& the public good.</em></h1></div><p className="section-intro">A read-only library of research papers and policy briefs. Open a title to read its full PDF.</p></div>
-        <a className="columnist-link" href="https://www.pakistantoday.com.pk/author/cmu0368is016pmsi7x1z9t9b1" target="_blank" rel="noopener noreferrer"><strong>Columnist in Pakistan Today</strong><span aria-hidden="true">↗</span></a>
-        <div className="credential-band"><div className="credential-lead"><span className="eyebrow">FIELD OF PRACTICE</span><b>Youth, peace &amp; human security.</b><p>UNICEF · UNITAR · UNSSC · Amnesty International</p></div><div className="credential-list">{credentials.slice(0, 4).map((item) => <div key={item.title}><b>{item.title}</b><span>{item.organization}</span></div>)}</div></div>
-        <div className="impact-note"><span>CLIMATE &amp; CIVIC ACTION</span><p>Greenpeace volunteer with the <b>“Protect the Oceans”</b> campaign; petition drives contributed to a global mobilization that secured 5.5 million additional supporters.</p><span>THINK TANK ENGAGEMENT · HUDSON INSTITUTE · ATLANTIC COUNCIL · FREEDOM HOUSE</span></div>
-        <div className="paper-controls"><span className="library-count">{String(visiblePapers.length).padStart(2, "0")} DOCUMENTS</span><div className="filter-list" role="group" aria-label="Filter papers by category">{categories.map((item) => <button type="button" className={category === item ? "selected" : ""} key={item} onClick={() => setCategory(item)}>{item}</button>)}</div></div>
-        {visiblePapers.length ? <div className="paper-list">{visiblePapers.map((paper, index) => <article className="paper-row" key={`${paper.title}-${index}`}><span className="paper-index">{String(index + 1).padStart(2, "0")}</span><div className="paper-meta"><span>{paper.category} · {paper.date}</span><h2>{paper.title}</h2><p>{paper.summary}</p></div><div className="paper-cta"><Link className="paper-open" href={`/research/${paperSlug(paper)}`}>Read Full PDF / Policy Brief <Icon name="arrow"/></Link><button className="paper-preview" type="button" onClick={() => setSelectedPaper(paper)}>Quick preview</button></div></article>)}</div> : <div className="empty-library"><span className="empty-icon">⌑</span><h2>No briefs have been published yet.</h2><p>The reading room is quiet for now. Published research papers and policy briefs will appear here when available.</p><div className="filter-hint">LIBRARY CATEGORIES {paperCategories.map((item) => <span key={item}>{item}</span>)}</div></div>}
-        {selectedPaper && <div className="modal-backdrop paper-backdrop" role="presentation" onClick={() => setSelectedPaper(null)}><section className="paper-modal" role="dialog" aria-modal="true" aria-label={`Reading ${selectedPaper.title}`} onClick={(event) => event.stopPropagation()}><header className="paper-modal-header"><div><p className="eyebrow">{selectedPaper.category} · {selectedPaper.date}</p><h2>{selectedPaper.title}</h2></div><div className="paper-modal-actions"><a href={selectedPaper.pdf} target="_blank" rel="noreferrer">Open PDF ↗</a><button className="modal-close" onClick={() => setSelectedPaper(null)} aria-label="Close reader">×</button></div></header><iframe className="paper-viewer" src={`${selectedPaper.pdf}#toolbar=0&navpanes=0`} title={`PDF reader: ${selectedPaper.title}`}/></section></div>}
+        <div className="section-heading"><div><p className="eyebrow"><span className="eyebrow-line"/> FIELD NOTES · RESEARCH ARCHIVE</p><h1>Law, policy <em>& the public good.</em></h1></div><p className="section-intro">Research and commentary on the questions shaping public life. Choose a subject or search the notes, then open any paper to read it here.</p></div>
+        <div className="paper-controls"><label className="paper-search-label"><span className="library-count">SEARCH THE ARCHIVE</span><input className="paper-search" type="search" value={paperSearch} onChange={(event) => setPaperSearch(event.target.value)} placeholder="Title, topic, or keyword…" aria-label="Search research papers"/></label><span className="library-count">{String(visiblePapers.length).padStart(2, "0")} OF {String(papers.length).padStart(2, "0")} NOTES</span><div className="filter-list" role="group" aria-label="Filter papers by category">{categories.map((item) => <button type="button" className={category === item ? "selected" : ""} key={item} onClick={() => setCategory(item)}>{item}</button>)}</div></div>
+        {visiblePapers.length ? <div className="paper-list">{visiblePapers.map((paper, index) => <article className="paper-row" key={`${paper.title}-${index}`}><span className="paper-index">{String(index + 1).padStart(2, "0")}</span><div className="paper-meta"><span>{paper.category} · {paper.date}</span><h2>{paper.title}</h2><p>{paper.summary}</p></div><div className="paper-cta"><Link className="paper-open" href={`/research/${paperSlug(paper)}`}>Read paper <Icon name="arrow"/></Link><button className="paper-preview" type="button" onClick={() => setSelectedPaper(paper)}>Quick preview</button></div></article>)}</div> : <div className="empty-library"><span className="empty-icon">⌑</span><h2>No matching notes.</h2><p>Try a different title, topic, or category.</p></div>}
+        {selectedPaper && <div className="modal-backdrop paper-backdrop" role="presentation" onClick={() => setSelectedPaper(null)}><section className="paper-modal" role="dialog" aria-modal="true" aria-label={`Reading ${selectedPaper.title}`} onClick={(event) => event.stopPropagation()}><header className="paper-modal-header"><div><p className="eyebrow">{selectedPaper.category} · {selectedPaper.date}</p><h2>{selectedPaper.title}</h2></div><div className="paper-modal-actions"><a href={selectedPaper.pdf} target="_blank" rel="noreferrer">Open PDF ↗</a><button className="modal-close" onClick={() => setSelectedPaper(null)} aria-label="Close reader">×</button></div></header><iframe className="paper-viewer" src={`${selectedPaper.pdf}#toolbar=1&navpanes=0&view=FitH`} title={`PDF reader: ${selectedPaper.title}`}/></section></div>}
+        <details className="research-credentials"><summary>Author &amp; field credentials <span>View credentials</span></summary><div className="credential-band"><div className="credential-lead"><span className="eyebrow">FIELD OF PRACTICE</span><b>Youth, peace &amp; human security.</b><p>UNICEF · UNITAR · UNSSC · Amnesty International</p><a className="credential-external" href="https://www.pakistantoday.com.pk/author/cmu0368is016pmsi7x1z9t9b1" target="_blank" rel="noopener noreferrer">Pakistan Today columnist profile ↗</a></div><div className="credential-list">{credentials.slice(0, 4).map((item) => <div key={item.title}><b>{item.title}</b><span>{item.organization}</span></div>)}</div></div><div className="impact-note"><span>CLIMATE &amp; CIVIC ACTION</span><p>Greenpeace volunteer with the <b>“Protect the Oceans”</b> campaign; petition drives contributed to a global mobilization that secured 5.5 million additional supporters.</p><span>THINK TANK ENGAGEMENT · HUDSON INSTITUTE · ATLANTIC COUNCIL · FREEDOM HOUSE</span></div></details>
       </section>}
 
       {active === "hall" && <section className="content-view hall-view">

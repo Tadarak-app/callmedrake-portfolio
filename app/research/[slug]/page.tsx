@@ -45,7 +45,7 @@ export default async function PaperReaderPage({ params }: PageProps) {
       <p className="reader-author">{paper.author ? `By ${paper.author}` : paper.source ? `Prepared under ${paper.source} · individual contributors are not named in the PDF` : "Individual author attribution is not specified in the source PDF"}</p>
       <p className="reader-summary">{paper.summary}</p>
       <div className="reader-actions"><a className="button-gold" href={paper.pdf} download>Download PDF <span aria-hidden="true">↓</span></a><a className="reader-open" href={paper.pdf} target="_blank" rel="noreferrer">Open PDF in a new tab ↗</a></div>
-      <iframe className="reader-pdf" src={paper.pdf} title={`Full PDF reader: ${paper.title}`} loading="lazy"/>
+      <iframe className="reader-pdf" src={`${paper.pdf}#toolbar=1&navpanes=0&view=FitH`} title={`Full PDF reader: ${paper.title}`} loading="eager"/>
     </article>
     <SiteFooter />
   </main>;

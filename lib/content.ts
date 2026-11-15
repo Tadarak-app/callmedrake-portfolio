@@ -1,5 +1,5 @@
 export type ViewId = "home" | "services" | "map" | "societies" | "legal" | "hall" | "contact";
-export type PaperCategory = "#DisasterReduction" | "#HumanRights" | "#MaritimeLaw" | "#ModelUN";
+export type PaperCategory = "Employment & Skills" | "Tax Policy & Equity" | "Treaties & Model UN" | "Human Rights" | "Disaster Risk Reduction" | "Maritime Law";
 export type Paper = {
   title: string;
   category: PaperCategory;
@@ -11,7 +11,7 @@ export type Paper = {
   source?: string;
 };
 
-export const paperCategories: PaperCategory[] = ["#DisasterReduction", "#HumanRights", "#MaritimeLaw", "#ModelUN"];
+export const paperCategories: PaperCategory[] = ["Employment & Skills", "Tax Policy & Equity", "Treaties & Model UN", "Human Rights", "Disaster Risk Reduction", "Maritime Law"];
 
 export const profile = {
   name: "Zohaib Qaiser",
@@ -181,8 +181,25 @@ export const drakeNarrative = "Inspired by the relentless spirit of exploration 
 // Add a PDF under public/papers/ and a record here; set author only when the source identifies the author(s).
 export const papers: Paper[] = [
   {
+    title: "The Trap of the ‘Paper Degree’: Inside Pakistan’s Broken Youth Employment Engine",
+    category: "Employment & Skills",
+    date: "2026",
+    summary: "Why credentials alone do not create productive work—and how foundational learning, portable skills, paid apprenticeships, and stronger demand from firms can connect young Pakistanis to lasting jobs.",
+    pdf: "/papers/employment-paradox-youth-jobs.pdf",
+    author: "Zohaib Qaiser",
+    featured: true
+  },
+  {
+    title: "Why Does the Taxman Find Some Pakistanis and Miss Others?",
+    category: "Tax Policy & Equity",
+    date: "2026",
+    summary: "A look at Pakistan’s uneven tax reach, the difference between informal livelihoods and deliberate non-reporting, and practical ways to widen the tax base through simpler registration, fair enforcement, and visible public value.",
+    pdf: "/papers/taxman-tax-base-pakistan.pdf",
+    author: "Zohaib Qaiser"
+  },
+  {
     title: "Treaty of Islamabad: Kashmir, the Indus Waters, and Counter-Terrorism Cooperation",
-    category: "#ModelUN",
+    category: "Treaties & Model UN",
     date: "2026",
     summary: "A Model United Nations simulation treaty prepared under the MMUN 2026 Pakistan–India Bilateral Track. It proposes a negotiated framework addressing Kashmir, Indus water governance, and counter-terrorism cooperation; it is a simulation document, not an official treaty between governments.",
     pdf: "/papers/treaty-of-islamabad.pdf",

@@ -21,7 +21,7 @@ export function SiteFooter() {
       {socials.map((item) => <a key={item.network} href={item.href} target="_blank" rel="me noreferrer" aria-label={item.label} title={item.label}><SocialMark network={item.network}/></a>)}
     </nav>
     <Link className="footer-compass" href="/"><img src="/icon.svg" alt=""/> BUILT TO FIND THE WAY</Link>
-    <Link className="footer-home" href="/about">PUBLIC PROFILE</Link>
+    <Link className="footer-home" href="/about">ABOUT &amp; SELECTED WORK</Link>
     <Link className="footer-home" href="/">BACK TO THE BEGINNING ↑</Link>
   </footer>;
 }
