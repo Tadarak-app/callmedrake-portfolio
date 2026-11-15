@@ -39,6 +39,9 @@ const tooltipLabels: Record<NoteId, string> = {
 
 export function DrakeStory() {
   const sectionRef = useRef<HTMLElement>(null);
+  const astrolabeRef = useRef<SVGSVGElement>(null);
+  const quoteLineRefs = useRef<Array<HTMLSpanElement | null>>([]);
+  const storyCopyRef = useRef<HTMLParagraphElement>(null);
   const tooltipRef = useRef<HTMLDivElement>(null);
   const triggerRefs = useRef(new Map<NoteId, HTMLButtonElement>());
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -116,7 +119,11 @@ export function DrakeStory() {
     setPortalReady(true);
 
     const section = sectionRef.current;
-    if (!section || typeof IntersectionObserver === "undefined") return;
+    if (!section) return;
+    if (typeof IntersectionObserver === "undefined") {
+      setInView(true);
+      return;
+    }
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -129,6 +136,62 @@ export function DrakeStory() {
     );
     observer.observe(section);
     return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+
+    let frame = 0;
+    const clamp = (value: number) => Math.min(1, Math.max(0, value));
+    const easeBetween = (value: number, start: number, end: number) => {
+      const progress = clamp((value - start) / (end - start));
+      return progress * progress * (3 - 2 * progress);
+    };
+    const updateScrollMotion = () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(() => {
+        frame = 0;
+        const rect = section.getBoundingClientRect();
+        const scrollRange = Math.max(1, window.innerHeight + rect.height);
+        const progress = clamp((window.innerHeight - rect.top) / scrollRange);
+        const quoteOne = easeBetween(progress, 0.01, 0.23);
+        const quoteTwo = easeBetween(progress, 0.05, 0.28);
+        const body = easeBetween(progress, 0.12, 0.34);
+
+        if (astrolabeRef.current) {
+          const angle = -9 + progress * 150;
+          astrolabeRef.current.style.transform = `translateY(-50%) rotate(${angle.toFixed(2)}deg)`;
+        }
+
+        const firstLine = quoteLineRefs.current[0];
+        const secondLine = quoteLineRefs.current[1];
+        if (firstLine) {
+          firstLine.style.opacity = String(quoteOne);
+          firstLine.style.transform = `translateX(${(-24 * (1 - quoteOne)).toFixed(2)}px)`;
+        }
+        if (secondLine) {
+          secondLine.style.opacity = String(quoteTwo);
+          secondLine.style.transform = `translateX(${(24 * (1 - quoteTwo)).toFixed(2)}px)`;
+        }
+        if (storyCopyRef.current) {
+          storyCopyRef.current.style.opacity = String(body);
+          storyCopyRef.current.style.transform = `translateY(${(14 * (1 - body)).toFixed(2)}px)`;
+        }
+      });
+    };
+
+    window.addEventListener("scroll", updateScrollMotion, { passive: true });
+    window.addEventListener("resize", updateScrollMotion, { passive: true });
+    updateScrollMotion();
+
+    return () => {
+      window.removeEventListener("scroll", updateScrollMotion);
+      window.removeEventListener("resize", updateScrollMotion);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
   }, []);
 
   useLayoutEffect(() => {
@@ -224,6 +287,7 @@ export function DrakeStory() {
       aria-labelledby="drake-story-label"
     >
       <svg
+        ref={astrolabeRef}
         className="drake-astrolabe"
         viewBox="0 0 240 240"
         focusable="false"
@@ -271,15 +335,15 @@ export function DrakeStory() {
           THE NAME · DRAKE
         </p>
         <h2 aria-label="“In order to see the boundaries of probability, we must attempt the impossible.”">
-          <span className="drake-quote-line" aria-hidden="true">
+          <span ref={(node) => { quoteLineRefs.current[0] = node; }} className="drake-quote-line" aria-hidden="true">
             “In order to see the boundaries of probability,
           </span>
-          <span className="drake-quote-line" aria-hidden="true">
+          <span ref={(node) => { quoteLineRefs.current[1] = node; }} className="drake-quote-line" aria-hidden="true">
             we must attempt the impossible.”
           </span>
         </h2>
         <blockquote>
-          <p className="drake-story-copy">
+          <p ref={storyCopyRef} className="drake-story-copy">
             <span>“Rooted in Arabic </span>
             {historyTrigger("idrak", "Idrak (إدراك")}
             <span>

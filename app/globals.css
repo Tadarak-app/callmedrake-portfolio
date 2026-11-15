@@ -459,11 +459,11 @@
 .drake-story{position:relative;isolation:isolate;overflow:visible;background:radial-gradient(ellipse at 80% 20%,rgba(212,175,55,.08),transparent 55%),linear-gradient(145deg,rgba(22,34,47,.9),rgba(11,19,26,.8))}
 .drake-story-content{position:relative;z-index:1}
 .drake-astrolabe,.drake-calligraphy{position:absolute;z-index:0;pointer-events:none;overflow:visible;color:var(--gold-pale)}
-.drake-astrolabe{top:50%;right:clamp(8px,7vw,76px);width:min(360px,48vw);height:auto;transform:translateY(-50%) rotate(-9deg);opacity:.065;fill:none;stroke:currentColor;stroke-width:.62;stroke-linecap:round;stroke-linejoin:round}
+.drake-astrolabe{top:50%;right:clamp(8px,7vw,76px);width:min(360px,48vw);height:auto;transform:translateY(-50%) rotate(-9deg);opacity:.075;fill:none;stroke:currentColor;stroke-width:.62;stroke-linecap:round;stroke-linejoin:round;will-change:transform}
 .drake-astrolabe-ticks{stroke-width:1.15;opacity:.78}
 .drake-astrolabe-crosshair{stroke-width:.48;opacity:.44}
 .drake-astrolabe-center{fill:currentColor;stroke:none}
-.drake-calligraphy{top:clamp(7px,1.6vw,18px);right:clamp(10px,6vw,72px);width:clamp(170px,29vw,310px);height:auto;opacity:.055;transform:rotate(-6deg);overflow:visible}
+.drake-calligraphy{top:clamp(7px,1.6vw,18px);right:clamp(10px,6vw,72px);width:clamp(170px,29vw,310px);height:auto;opacity:.11;transform:rotate(-6deg);overflow:visible}
 .drake-calligraphy path{fill:rgba(212,175,55,.1);fill-opacity:0;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1000;stroke-dashoffset:1000;transition:stroke-dashoffset 2.8s cubic-bezier(.22,.75,.22,1),fill-opacity .85s ease 2.25s}
 .drake-story.is-in-view .drake-calligraphy path{stroke-dashoffset:0;fill-opacity:.48}
 .drake-story .eyebrow{position:relative;z-index:1;margin-bottom:11px}
@@ -478,23 +478,14 @@
 .drake-tooltip-kicker{color:#ad9854;font-size:8px;letter-spacing:.17em;text-transform:uppercase}
 .drake-tooltip-copy{color:#d6d0bd}
 
-@supports (animation-timeline:view()){
-  .drake-astrolabe{animation-name:drake-astrolabe-turn;animation-duration:auto;animation-timing-function:linear;animation-fill-mode:both;animation-timeline:view(block);animation-range:entry 0% exit 100%;will-change:transform}
-  .drake-quote-line:first-child{animation:drake-quote-left linear both;animation-duration:auto;animation-timeline:view(block);animation-range:entry 0% entry 64%}
-  .drake-quote-line:nth-child(2){animation:drake-quote-right linear both;animation-duration:auto;animation-timeline:view(block);animation-range:entry 4% entry 70%}
-  .drake-story-copy{animation:drake-copy-rise linear both;animation-duration:auto;animation-timeline:view(block);animation-range:entry 12% entry 74%}
-}
-@keyframes drake-astrolabe-turn{from{transform:translateY(-50%) rotate(-9deg)}to{transform:translateY(-50%) rotate(34deg)}}
-@keyframes drake-quote-left{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:translateX(0)}}
-@keyframes drake-quote-right{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:translateX(0)}}
-@keyframes drake-copy-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+/* Transform/opacity progress is updated from the actual page scroll in the component. */
 
 @media(max-width:720px){
   .drake-story{padding:clamp(20px,6vw,28px)}
   .drake-story h2{max-width:100%;font-size:clamp(23px,6vw,30px)}
   .drake-story blockquote{margin-top:19px;padding-left:13px;font-size:clamp(14px,4vw,16px)}
   .drake-astrolabe{right:-28px;width:min(280px,66vw);opacity:.055}
-  .drake-calligraphy{top:8px;right:-5px;width:clamp(160px,48vw,235px);opacity:.045}
+  .drake-calligraphy{top:8px;right:-5px;width:clamp(160px,48vw,235px);opacity:.09}
   .drake-history-tooltip{padding:13px 14px 14px;font-size:12px}
 }
 
