@@ -38,6 +38,9 @@ export function pageMetadata(title: string, description: string, path: string, i
     description,
     keywords: SEO_KEYWORDS,
     alternates: { canonical: url },
+    verification: {
+      google: "SA4g-G3kkP3HsRTfK1KNKSt1XdL_f-jGbmuq_Xm7bzw"
+    },
     robots: {
       index: true,
       follow: true,
