@@ -266,6 +266,7 @@ export function Portfolio({ initialView = "home" }: { initialView?: ViewId }) {
             <span className="map-cta-copy"><strong>Map my MUNs</strong><small>Explore the interactive conference globe</small></span>
             <span className="map-cta-stat"><b>27+</b><small>MUNs</small><Icon name="arrow"/></span>
           </button></div>
+          <p className="map-record-link"><Link href="/experience">Read the public conference field notes</Link></p>
           <div className="hero-secondary-actions">
             <Link className="client-cta" href="/services"><Icon name="briefcase"/>Are You a Client??</Link>
             <div className="products-widget" ref={productsWidgetRef}>
@@ -314,6 +315,19 @@ export function Portfolio({ initialView = "home" }: { initialView?: ViewId }) {
         <div className="section-heading"><div><p className="eyebrow"><span className="eyebrow-line"/> LOGBOOK · 01</p><h1>Coordinates <em>of experience.</em></h1></div><p className="section-intro">Twenty-seven-plus Model UN conferences, including Harvard MUN Online 2026 (HMUN Wave II), across ten countries and four continents. The map shows real city-centre points; HMUN Online is pinned at Harvard Yard only as a Cambridge reference.</p></div>
         <CoordinatesMap onSelect={setSelectedPlace}/>
         <div className="location-list">{locations.map((place, index) => <button key={place.id} className="location-row" onClick={() => setSelectedPlace(place.id)}><span className="row-number">{String(index + 1).padStart(2, "0")}</span><span className="row-city">{place.city}<small>{place.country}</small></span><span className="row-role">{place.role}</span><span className="row-arrow">↗</span></button>)}</div>
+        <section className="conference-text-index" aria-labelledby="conference-text-index-title">
+          <h2 id="conference-text-index-title">Conference field notes</h2>
+          <p>This page includes 12 mapped city-level notes from a record of 27+ Model UN conferences. They are selected location notes, not a claim that every conference took place in a different city. See the <a href={profile.links.mymun} target="_blank" rel="noopener noreferrer">public MyMUN conference and award record</a> for the itemized profile.</p>
+          <details>
+            <summary>Read the full descriptions for all 12 mapped locations</summary>
+            <ol>{locations.map((place) => <li key={place.id}>
+              <h3>{place.city}, {place.country}</h3>
+              <p><strong>Record:</strong> {place.role}</p>
+              <p><strong>Contribution:</strong> {place.contribution}</p>
+              <p><strong>Focus:</strong> {place.context}</p>
+            </li>)}</ol>
+          </details>
+        </section>
         {selected && <PlaceModal place={selected} onClose={() => setSelectedPlace(null)}/>}
       </section>}
 

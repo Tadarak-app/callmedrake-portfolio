@@ -374,6 +374,26 @@ export function SocietiesExperience() {
     <BestGoalTrajectory/>
     <OpportunityHorizon/>
     <LoadoutBench onOpenTactical={onOpenTactical}/>
+    <details className="society-text-index">
+      <summary>Read all project links, football recognitions, and VS Recon specifications</summary>
+      <section aria-labelledby="society-project-directory-title">
+        <h2 id="society-project-directory-title">Public project directory</h2>
+        <ul>{projects.map((project) => <li key={project.id}><a href={project.href} target="_blank" rel="noopener noreferrer">{project.name} — {project.description} ({project.domain})</a></li>)}</ul>
+      </section>
+      <section aria-labelledby="society-recognition-record-title">
+        <h2 id="society-recognition-record-title">Football recognition and team photographs</h2>
+        <ul>{footballImages.map((image) => <li key={image.id}><a href={image.image}>{image.name} — {image.alt}</a></li>)}{teamImages.map((image) => <li key={image.id}><a href={image.image}>{image.name} — {image.alt}</a></li>)}</ul>
+      </section>
+      <section aria-labelledby="society-loadout-record-title">
+        <h2 id="society-loadout-record-title">Complete VS Recon attachment specifications</h2>
+        <ul>{reconLoadout.map((attachment) => <li key={attachment.slot}><strong>{attachment.slot}: {attachment.name}.</strong> {attachment.effect}</li>)}</ul>
+        <p>Build highlights: {reconHighlights.join("; ")}.</p>
+      </section>
+      <section aria-labelledby="society-esports-record-title">
+        <h2 id="society-esports-record-title">Esports record image</h2>
+        <p><a href="/societies/highest-kills-scoreboard.jpg">Open the public PlayStation profile and Team Deathmatch scoreboard image showing the highest-kills record.</a></p>
+      </section>
+    </details>
     <RadarTransition active={radarActive} onComplete={onRadarComplete}/>
     <TacticalDialog open={tacticalOpen} onClose={onCloseTactical}/>
   </div>;

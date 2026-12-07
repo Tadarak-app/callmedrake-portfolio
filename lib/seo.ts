@@ -30,7 +30,7 @@ export const SOCIAL_SAME_AS = [
   "https://www.pakistantoday.com.pk/author/cmu0368is016pmsi7x1z9t9b1"
 ];
 
-export function pageMetadata(title: string, description: string, path: string, imagePath = PERSON_IMAGE_PATH, imageAlt = "Zohaib Qaiser, known as Drake Qaiser, at SA Gardens FC"): Metadata {
+export function pageMetadata(title: string, description: string, path: string, imagePath = PERSON_IMAGE_PATH, imageAlt = "Zohaib Qaiser, known as Drake Qaiser, at SA Gardens FC", openGraphType: "website" | "article" = "website"): Metadata {
   const url = new URL(path, SITE_URL).toString();
   const image = `${SITE_URL}${imagePath}`;
   return {
@@ -53,7 +53,7 @@ export function pageMetadata(title: string, description: string, path: string, i
       }
     },
     openGraph: {
-      type: "website",
+      type: openGraphType,
       siteName: SITE_NAME,
       title,
       description,

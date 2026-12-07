@@ -4,7 +4,7 @@ type Props = {
   path: string;
   title: string;
   description: string;
-  article?: { title: string; summary: string; datePublished: string; url: string; author?: string };
+  article?: { title: string; summary: string; datePublished: string; url: string; pdfUrl: string; author?: string; category?: string };
 };
 
 export function StructuredData({ path, title, description, article }: Props) {
@@ -60,15 +60,22 @@ export function StructuredData({ path, title, description, article }: Props) {
 
   if (article) {
     graph.push({
-      "@type": "ScholarlyArticle",
+      "@type": "Article",
       "@id": `${pageUrl}#article`,
-      url: article.url,
+      url: new URL(article.url, SITE_URL).toString(),
       headline: article.title,
       description: article.summary,
       datePublished: article.datePublished,
-      ...(article.author ? { author: article.author } : {}),
+      ...(article.category ? { articleSection: article.category } : {}),
+      ...(article.author ? { author: { "@type": "Person", "@id": personId, name: article.author } } : {}),
       isAccessibleForFree: true,
-      mainEntityOfPage: pageUrl
+      mainEntityOfPage: { "@type": "WebPage", "@id": pageUrl },
+      encoding: {
+        "@type": "MediaObject",
+        contentUrl: new URL(article.pdfUrl, SITE_URL).toString(),
+        fileFormat: "application/pdf",
+        name: `${article.title} — original PDF`
+      }
     });
   }
 
