@@ -14,6 +14,22 @@ function findPaper(slug: string) {
   return papers.find((paper) => paperSlug(paper) === slug);
 }
 
+function authorLabel(paper: (typeof papers)[number]) {
+  return paper.author === "Zohaib Qaiser" ? "Zohaib Qaiser (Drake Qaiser)" : paper.author;
+}
+
+function pageTitle(paper: (typeof papers)[number]) {
+  const author = authorLabel(paper);
+  const attribution = author ? ` | ${author}` : paper.source ? ` | ${paper.source}` : "";
+  return `${paper.title}${attribution} | Call Me Drake`;
+}
+
+function pageDescription(paper: (typeof papers)[number]) {
+  const author = authorLabel(paper);
+  const attribution = author ? `By ${author}. ` : paper.source ? `Simulation document prepared under ${paper.source}. ` : "";
+  return `${attribution}${paper.summary}`;
+}
+
 export function generateStaticParams() {
   return papers.map((paper) => ({ slug: paperSlug(paper) }));
 }
@@ -22,8 +38,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { slug } = await params;
   const paper = findPaper(slug);
   if (!paper) return { title: "Research paper not found | Call Me Drake", robots: { index: false, follow: true } };
-  const title = `Zohaib Qaiser ("Drake") — ${paper.title} | Call Me Drake`;
-  const description = `${paper.summary} Published ${paper.date}; category ${paper.category}.`;
+  const title = pageTitle(paper);
+  const description = pageDescription(paper);
   return pageMetadata(title, description, `/research/${slug}`, undefined, undefined, "article");
 }
 
@@ -31,8 +47,8 @@ export default async function PaperReaderPage({ params }: PageProps) {
   const { slug } = await params;
   const paper = findPaper(slug);
   if (!paper) notFound();
-  const title = `Zohaib Qaiser ("Drake") — ${paper.title} | Call Me Drake`;
-  const description = `${paper.summary} Published ${paper.date}; category ${paper.category}.`;
+  const title = pageTitle(paper);
+  const description = pageDescription(paper);
   const pagePath = `/research/${slug}`;
   const transcript = readFileSync(join(process.cwd(), "public", "papers", "text", `${slug}.txt`), "utf8");
   const transcriptBlocks = transcript.trim().split(/\n\s*\n/).filter(Boolean);
@@ -46,7 +62,7 @@ export default async function PaperReaderPage({ params }: PageProps) {
     <article className="reader-article">
       <p className="eyebrow">{paper.category} · {paper.date}</p>
       <h1>{paper.title}</h1>
-      <p className="reader-author">{paper.author ? `By ${paper.author}` : paper.source ? `Prepared under ${paper.source} · individual contributors are not named in the PDF` : "Individual author attribution is not specified in the source PDF"}</p>
+      <p className="reader-author">{authorLabel(paper) ? `By ${authorLabel(paper)}` : paper.source ? `Prepared under ${paper.source} · individual contributors are not named in the PDF` : "Individual author attribution is not specified in the source PDF"}</p>
       <p className="reader-summary">{paper.summary}</p>
       <div className="reader-actions"><a className="button-gold" href={paper.pdf} download>Download PDF <span aria-hidden="true">↓</span></a><a className="reader-open" href={paper.pdf} target="_blank" rel="noreferrer">Open PDF in a new tab ↗</a><a className="reader-open" href={`/papers/text/${slug}.txt`} download>Download plain text ↗</a></div>
       <section className="paper-full-text" aria-labelledby="paper-full-text-heading">
