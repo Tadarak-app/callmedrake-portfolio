@@ -295,6 +295,28 @@ export function Portfolio({ initialView = "home" }: { initialView?: ViewId }) {
           <div className="metric-row">{profile.metrics.map((metric) => <div key={metric.label}><b>{metric.value}</b><span>{metric.label}</span></div>)}</div>
         </div>
         <div className="hero-art hero-photo-art"><div className="chart-stamp">ZOHAIB QAISER<br/><span>LAHORE · PAKISTAN</span></div><div className="portrait-frame"><img src="/zohaib-matchday.webp" alt="Zohaib Qaiser's shirt displayed in the Paris Saint-Germain locker room" fetchPriority="high"/><span className="portrait-corner portrait-top-left"/><span className="portrait-corner portrait-bottom-right"/><div className="portrait-caption"><b>What are your choices when someone puts a gun to your head? You take the gun, or you pull out a bigger one. <em>Or, you call their bluff</em></b><span>01 / ON THE FIELD</span></div></div><div className="photo-compass"><Icon name="compass"/></div><div className="chart-caption"><span>LEADERSHIP · SPORT · SERVICE</span><span>LAHORE → THE WORLD</span></div></div>
+        <section className="home-research-index" id="featured-research" aria-labelledby="featured-research-title">
+          <div className="home-research-heading">
+            <div>
+              <p className="eyebrow"><span className="eyebrow-line"/> RESEARCH &amp; PUBLIC WRITING</p>
+              <h2 id="featured-research-title">Research and articles</h2>
+              <p className="home-research-intro">Policy articles by Zohaib Qaiser (Drake Qaiser), alongside a separately sourced MMUN 2026 simulation document.</p>
+            </div>
+            <Link className="home-research-library" href="/research">Browse the full research library <Icon name="arrow"/></Link>
+          </div>
+          <div className="home-research-grid">
+            {papers.map((paper) => {
+              const paperUrl = `/research/${paperSlug(paper)}`;
+              return <article className="home-research-card" key={paperSlug(paper)}>
+                <p className="home-research-category">{paper.category} · {paper.date}</p>
+                <h3><Link href={paperUrl}>{paper.title}</Link></h3>
+                <p className="home-research-byline">{paper.author ? `By ${paper.author} (Drake Qaiser)` : `Source: ${paper.source ?? "Model United Nations simulation"}`}</p>
+                <p className="home-research-summary">{paper.summary}</p>
+                <Link className="home-research-read" href={paperUrl}>Read the full text <Icon name="arrow"/></Link>
+              </article>;
+            })}
+          </div>
+        </section>
       </section>}
 
       {active === "services" && <section className="content-view services-view">

@@ -1,9 +1,10 @@
 # Zohaib Qaiser — Call Me Drake
 
-> Official public portfolio of Zohaib Qaiser, also known as Drake Qaiser, Drake, and Call Me Drake. The public logbook covers his biography, services, Model United Nations experience, societies, historical inspirations, research, credentials, projects, and contact details. Interactive sections have expandable text directories in their page HTML.
+> Official public portfolio of Zohaib Qaiser, also known as Drake Qaiser, Drake, and Call Me Drake. The public logbook covers his biography, services, Model United Nations experience, societies, historical inspirations, research, credentials, projects, and contact details. Key interactive sections also include expandable text directories in their page HTML.
 
 ## Public logbook routes
 - [Home](https://callmedrake.vercel.app/): Profile, public identity, and current work.
+- [Research and articles on the homepage](https://callmedrake.vercel.app/#featured-research): Article summaries, authorship, and direct links to each research page.
 - [Digital product directory](https://callmedrake.vercel.app/#digital-products-index): Direct links and descriptions for the four public digital products.
 - [About Zohaib Qaiser](https://callmedrake.vercel.app/about): Biography, public records, credentials, and profile links.
 - [Services](https://callmedrake.vercel.app/services): Software and digital services.

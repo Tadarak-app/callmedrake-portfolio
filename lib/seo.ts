@@ -6,7 +6,7 @@ export const PERSON_IMAGE_PATH = "/images/zohaib-qaiser-drake-qaiser-sa-gardens-
 export const PERSON_IMAGE_URL = `${SITE_URL}${PERSON_IMAGE_PATH}`;
 export const PERSON_IMAGE_URLS = [PERSON_IMAGE_URL, `${SITE_URL}/images/zohaib-qaiser-sa-gardens-best-player.webp`];
 export const HOME_TITLE = "Zohaib Qaiser (Drake Qaiser) | Call Me Drake";
-export const HOME_DESCRIPTION = "Zohaib Qaiser, also known as Drake Qaiser and Call Me Drake, is a Lahore-based developer, policy researcher, MUN leader, and Pakistan Today columnist.";
+export const HOME_DESCRIPTION = "Zohaib Qaiser (Drake Qaiser) is a Lahore-based policy researcher and Pakistan Today columnist. Read his articles on youth employment and Pakistan's tax policy.";
 export const SEO_KEYWORDS = [
   "Zohaib Qaiser Lahore",
   "Drake Qaiser policy researcher",
