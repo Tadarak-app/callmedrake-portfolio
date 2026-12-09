@@ -19,10 +19,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     const pdfPath = paper.pdf.replace(/^\/+/, "");
     const absoluteFile = join(process.cwd(), "public", pdfPath);
     if (!slug || !existsSync(absoluteFile)) return [];
-    const lastModified = statSync(absoluteFile).mtime;
+    const pdfLastModified = statSync(absoluteFile).mtime;
     return [
-      { url: new URL(`/research/${slug}`, SITE_URL).toString(), lastModified },
-      { url: new URL(`/${pdfPath}`, SITE_URL).toString(), lastModified }
+      { url: new URL(`/research/${slug}`, SITE_URL).toString(), lastModified: builtAt },
+      { url: new URL(`/${pdfPath}`, SITE_URL).toString(), lastModified: pdfLastModified }
     ];
   });
 

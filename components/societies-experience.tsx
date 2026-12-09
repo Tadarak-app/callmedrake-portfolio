@@ -374,8 +374,26 @@ export function SocietiesExperience() {
     <BestGoalTrajectory/>
     <OpportunityHorizon/>
     <LoadoutBench onOpenTactical={onOpenTactical}/>
-    <details className="society-text-index">
-      <summary>Read all project links, football recognitions, and VS Recon specifications</summary>
+    <details className="society-text-index" id="society-text-index">
+      <summary>Read the interactive records and direct links as text</summary>
+      <section aria-labelledby="society-profile-index-title">
+        <h2 id="society-profile-index-title">Society profiles and programming-card text</h2>
+        <ul>{societies.map((item) => <li key={item.id}><strong>{item.title} — {item.accent}.</strong> {item.text} Focus: {item.tags.join(", ")}.</li>)}</ul>
+        <p>The programming card's animated text:</p>
+        <pre><code>{codeSnippet}</code></pre>
+      </section>
+      <section aria-labelledby="society-milestones-index-title">
+        <h2 id="society-milestones-index-title">Football milestones</h2>
+        <ul>{footballMilestones.map((milestone) => <li key={milestone}>{milestone}</li>)}</ul>
+      </section>
+      <section aria-labelledby="society-lacas-index-title">
+        <h2 id="society-lacas-index-title">School and community photographs</h2>
+        <ul>{lifeAtLacasCards.map((card) => <li key={card.title}><a href={card.image}>{card.title} — {card.alt}</a></li>)}</ul>
+      </section>
+      <section aria-labelledby="society-goal-index-title">
+        <h2 id="society-goal-index-title">Futsal goal reconstruction</h2>
+        <p>The sequence is an initial lob over the defender, a mid-air volley, then a finish into the goal. The illustration marks the lob at 1.5 m and the volley at 3.0 m.</p>
+      </section>
       <section aria-labelledby="society-project-directory-title">
         <h2 id="society-project-directory-title">Public project directory</h2>
         <ul>{projects.map((project) => <li key={project.id}><a href={project.href} target="_blank" rel="noopener noreferrer">{project.name} — {project.description} ({project.domain})</a></li>)}</ul>

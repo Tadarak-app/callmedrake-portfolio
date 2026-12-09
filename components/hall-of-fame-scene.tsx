@@ -170,7 +170,7 @@ export function HallOfFameScene() {
       })}
       <span className={styles.stageCoordinates} aria-hidden="true">THE MEDITERRANEAN · 1492—1588</span>
     </div>
-    <details className="hall-text-index">
+    <details className="hall-text-index" id="hall-of-fame-text-index">
       <summary>Read all four portrait stories as text</summary>
       <ol>{portraits.map((portrait) => {
         const figure = figureByName.get(portrait.name);

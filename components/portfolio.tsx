@@ -288,6 +288,10 @@ export function Portfolio({ initialView = "home" }: { initialView?: ViewId }) {
               </div>}
             </div>
           </div>
+          <details className="product-text-index" id="digital-products-index">
+            <summary>Read the public digital product directory</summary>
+            <ul>{digitalProducts.map((product) => <li key={product.href}><a href={product.href} target="_blank" rel="noopener noreferrer"><strong>{product.title}</strong> — {product.detail} ({product.domain})</a></li>)}</ul>
+          </details>
           <div className="metric-row">{profile.metrics.map((metric) => <div key={metric.label}><b>{metric.value}</b><span>{metric.label}</span></div>)}</div>
         </div>
         <div className="hero-art hero-photo-art"><div className="chart-stamp">ZOHAIB QAISER<br/><span>LAHORE · PAKISTAN</span></div><div className="portrait-frame"><img src="/zohaib-matchday.webp" alt="Zohaib Qaiser's shirt displayed in the Paris Saint-Germain locker room" fetchPriority="high"/><span className="portrait-corner portrait-top-left"/><span className="portrait-corner portrait-bottom-right"/><div className="portrait-caption"><b>What are your choices when someone puts a gun to your head? You take the gun, or you pull out a bigger one. <em>Or, you call their bluff</em></b><span>01 / ON THE FIELD</span></div></div><div className="photo-compass"><Icon name="compass"/></div><div className="chart-caption"><span>LEADERSHIP · SPORT · SERVICE</span><span>LAHORE → THE WORLD</span></div></div>

@@ -10,6 +10,14 @@ type Props = {
 export function StructuredData({ path, title, description, article }: Props) {
   const pageUrl = new URL(path, SITE_URL).toString();
   const personId = `${SITE_URL}/#zohaib-qaiser`;
+  const isProfilePage = path === "/" || path === "/about";
+  const pageNodeId = isProfilePage ? `${pageUrl}#profile-page` : pageUrl;
+  const breadcrumbItems = path === "/" ? [] : [
+    { name: "Call Me Drake", path: "/" },
+    ...(article
+      ? [{ name: "Research", path: "/research" }, { name: article.title, path }]
+      : [{ name: title, path }])
+  ];
   const graph: Record<string, unknown>[] = [
     {
       "@type": "WebSite",
@@ -38,8 +46,8 @@ export function StructuredData({ path, title, description, article }: Props) {
       knowsAbout: ["Software development", "International policy research", "Model United Nations", "Youth advocacy", "Maritime law", "Tadarak", "Vista Royal"]
     },
     {
-      "@type": "ProfilePage",
-      "@id": `${pageUrl}#profile-page`,
+      "@type": isProfilePage ? "ProfilePage" : "WebPage",
+      "@id": pageNodeId,
       url: pageUrl,
       name: title,
       description,
@@ -54,9 +62,22 @@ export function StructuredData({ path, title, description, article }: Props) {
       } : {}),
       inLanguage: "en",
       isPartOf: { "@id": `${SITE_URL}/#website` },
-      mainEntity: { "@id": personId }
+      ...(article ? { mainEntity: { "@id": `${pageUrl}#article` } } : { mainEntity: { "@id": personId } })
     }
   ];
+
+  if (breadcrumbItems.length > 1) {
+    graph.push({
+      "@type": "BreadcrumbList",
+      "@id": `${pageUrl}#breadcrumbs`,
+      itemListElement: breadcrumbItems.map((item, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: item.name,
+        item: new URL(item.path, SITE_URL).toString()
+      }))
+    });
+  }
 
   if (article) {
     graph.push({
@@ -69,7 +90,7 @@ export function StructuredData({ path, title, description, article }: Props) {
       ...(article.category ? { articleSection: article.category } : {}),
       ...(article.author ? { author: { "@type": "Person", "@id": personId, name: article.author } } : {}),
       isAccessibleForFree: true,
-      mainEntityOfPage: { "@type": "WebPage", "@id": pageUrl },
+      mainEntityOfPage: { "@id": pageUrl },
       encoding: {
         "@type": "MediaObject",
         contentUrl: new URL(article.pdfUrl, SITE_URL).toString(),

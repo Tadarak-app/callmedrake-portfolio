@@ -1,25 +1,24 @@
 # Zohaib Qaiser — Call Me Drake
 
-> Official public portfolio of Zohaib Qaiser, also known as Drake Qaiser, Drake, and Call Me Drake. This site contains his biography, projects, services, public credentials, Model United Nations experience, societies, publications, and contact details.
+> Official public portfolio of Zohaib Qaiser, also known as Drake Qaiser, Drake, and Call Me Drake. The public logbook covers his biography, services, Model United Nations experience, societies, historical inspirations, research, credentials, projects, and contact details. Interactive sections have expandable text directories in their page HTML.
 
-## Primary identity and biography
-- [Home](https://callmedrake.vercel.app/): Public profile overview and identity summary.
-- [About Zohaib Qaiser](https://callmedrake.vercel.app/about): Biography, public records, credentials, and verified profile links.
+## Public logbook routes
+- [Home](https://callmedrake.vercel.app/): Profile, public identity, and current work.
+- [Digital product directory](https://callmedrake.vercel.app/#digital-products-index): Direct links and descriptions for the four public digital products.
+- [About Zohaib Qaiser](https://callmedrake.vercel.app/about): Biography, public records, credentials, and profile links.
+- [Services](https://callmedrake.vercel.app/services): Software and digital services.
+- [MUN and global experience](https://callmedrake.vercel.app/experience): Conference map and [text descriptions for all 12 mapped locations](https://callmedrake.vercel.app/experience#conference-text-index-title).
+- [Societies](https://callmedrake.vercel.app/societies): Programming, football, esports, school, and community records; [expandable interactive-content directory](https://callmedrake.vercel.app/societies#society-text-index).
+- [Hall of Fame](https://callmedrake.vercel.app/hall-of-fame): Historical figures and the origin story behind the name Drake; [portrait stories in text](https://callmedrake.vercel.app/hall-of-fame#hall-of-fame-text-index) and [historical notes in text](https://callmedrake.vercel.app/hall-of-fame#historical-note-index).
 - [Contact](https://callmedrake.vercel.app/contact): Public contact methods.
 
-## Public work and experience
-- [Services](https://callmedrake.vercel.app/services): Software and digital services.
-- [MUN and global experience](https://callmedrake.vercel.app/experience): Conference locations and field notes.
-- [Societies](https://callmedrake.vercel.app/societies): Programming projects, football, esports, and related public work.
-- [Hall of Fame](https://callmedrake.vercel.app/hall-of-fame): Historical figures and the origin story behind the name Drake.
-
 ## Research and publications
-- [Research library](https://callmedrake.vercel.app/research): Searchable index of papers and public research credentials.
+- [Research library](https://callmedrake.vercel.app/research): Searchable index of papers and public research credentials; [author credentials and field work](https://callmedrake.vercel.app/research#research-credentials-title).
 - [The Trap of the ‘Paper Degree’: Inside Pakistan’s Broken Youth Employment Engine](https://callmedrake.vercel.app/research/employment-paradox-youth-jobs): Article page with full HTML text, plus [plain text](https://callmedrake.vercel.app/papers/text/employment-paradox-youth-jobs.txt) and [PDF](https://callmedrake.vercel.app/papers/employment-paradox-youth-jobs.pdf).
 - [Why Does the Taxman Find Some Pakistanis and Miss Others?](https://callmedrake.vercel.app/research/taxman-tax-base-pakistan): Article page with full HTML text, plus [plain text](https://callmedrake.vercel.app/papers/text/taxman-tax-base-pakistan.txt) and [PDF](https://callmedrake.vercel.app/papers/taxman-tax-base-pakistan.pdf).
 - [Treaty of Islamabad: Kashmir, the Indus Waters, and Counter-Terrorism Cooperation](https://callmedrake.vercel.app/research/treaty-of-islamabad): Model United Nations simulation document page with full HTML text, plus [plain text](https://callmedrake.vercel.app/papers/text/treaty-of-islamabad.txt) and [PDF](https://callmedrake.vercel.app/papers/treaty-of-islamabad-2026.pdf). It is a simulation document, not an official treaty between governments.
 
-## Discovery
+## Discovery files
 - [XML sitemap](https://callmedrake.vercel.app/sitemap.xml)
 - [Crawler rules](https://callmedrake.vercel.app/robots.txt)
 

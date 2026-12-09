@@ -37,6 +37,8 @@ const tooltipLabels: Record<NoteId, string> = {
   khizr: "Khizr Reis",
 };
 
+const historicalNoteOrder: NoteId[] = ["idrak", "mehmed", "oruc", "khizr"];
+
 export function DrakeStory() {
   const sectionRef = useRef<HTMLElement>(null);
   const astrolabeRef = useRef<SVGSVGElement>(null);
@@ -283,6 +285,7 @@ export function DrakeStory() {
   return (
     <section
       ref={sectionRef}
+      id="drake-story"
       className={`drake-story${inView ? " is-in-view" : ""}`}
       aria-labelledby="drake-story-label"
     >
@@ -361,6 +364,10 @@ export function DrakeStory() {
             <span>, victor of Preveza.”</span>
           </p>
         </blockquote>
+        <details className="drake-story-text-index" id="historical-note-index">
+          <summary>Read the historical notes as text</summary>
+          <ol>{historicalNoteOrder.map((note) => <li key={note}><h3>{tooltipLabels[note]}</h3><p>{historicalNotes[note]}</p></li>)}</ol>
+        </details>
       </div>
 
       {portalReady && activeNote &&
